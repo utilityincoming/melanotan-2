@@ -1,10 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
-import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
+import { DISCOUNT_CODE, DISCOUNT_PCT, SITE_NAME } from "../config";
 ---
 
-<Base noindex title="Page Not Found — Melanotan-2 Reference" description="The page you requested was not found.">
+<Base noindex title={`Page Not Found — ${SITE_NAME}`} description="The page you requested was not found.">
   <div class="py-20 text-center">
     <h1 class="text-6xl font-bold text-bronze">404</h1>
     <p class="mt-4 text-sand-muted text-lg">This page doesn't exist.</p>

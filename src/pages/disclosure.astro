@@ -1,10 +1,11 @@
 ---
+import { SITE_NAME } from "../config";
 import { REGULATORY } from "../content/claims";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 
-const title = "Affiliate Disclosure — Melanotan-2 Reference";
-const description = "See how Amino Club referral links and discount codes work and when Melanotan-2 Reference may earn a commission.";
+const title = `Affiliate Disclosure — ${SITE_NAME}`;
+const description = `See how Amino Club referral links and discount codes work and when ${SITE_NAME} may earn a commission.`;
 ---
 
 <Base title={title} description={description} ogSlug="disclosure">
@@ -14,7 +15,7 @@ const description = "See how Amino Club referral links and discount codes work a
   <SectionHeading title="Affiliate Relationship" id="relationship" />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      Melanotan-2 Reference participates in the Amino Club affiliate program. When you click
+      {SITE_NAME} participates in the Amino Club affiliate program. When you click
       an affiliate link on this site and make a purchase, this site receives a commission at
       no additional cost to you.
     </p>

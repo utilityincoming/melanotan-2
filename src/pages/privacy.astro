@@ -1,9 +1,10 @@
 ---
+import { SITE_NAME } from "../config";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 
-const title = "Privacy Policy — Melanotan-2 Reference";
-const description = "Learn how hosting logs, cookies, and affiliate links are handled when you visit Melanotan-2 Reference or follow a supplier link.";
+const title = `Privacy Policy — ${SITE_NAME}`;
+const description = `Learn how hosting logs, cookies, and affiliate links are handled when you visit ${SITE_NAME} or follow a supplier link.`;
 ---
 
 <Base title={title} description={description} ogSlug="privacy">
@@ -13,7 +14,7 @@ const description = "Learn how hosting logs, cookies, and affiliate links are ha
   <SectionHeading title="No Personal Data Collection" id="no-collection" />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      Melanotan-2 Reference does not collect, store, or process personal data. There are no
+      {SITE_NAME} does not collect, store, or process personal data. There are no
       user accounts, no contact forms, no newsletter signups, no comment sections, and no
       analytics scripts that track individual visitors.
     </p>
