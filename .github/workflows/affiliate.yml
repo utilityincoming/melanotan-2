@@ -1,0 +1,16 @@
+name: Affiliate destination
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 7 * * *'
+permissions:
+  contents: read
+jobs:
+  destination:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/check-affiliate.mjs
