@@ -1,7 +1,8 @@
 ---
-import { affiliateUrl, DISCOUNT_CODE } from "../config";
+import { affiliateUrl, DISCOUNT_CODE, NET_PRICE } from "../config";
+import { money } from "../lib/format";
 const visible = Astro.props.visible ?? false;
-const label = Astro.props.label ?? "Get Melanotan 2";
+const label = Astro.props.label ?? (Astro.url.pathname === "/" ? `Buy — ${money(NET_PRICE)}` : "Get Melanotan 2");
 const source = Astro.props.source ?? "sticky-bar";
 ---
 
@@ -13,6 +14,6 @@ const source = Astro.props.source ?? "sticky-bar";
     class="flex items-center justify-center gap-2 bg-bronze text-ink font-semibold rounded-md px-6 py-3 text-base hover:bg-hot transition-colors glow-cta w-full max-w-md mx-auto active:scale-[0.98] transition-transform"
   >
     {label}
-    <span class="text-xs opacity-70 hidden sm:inline">&mdash; {DISCOUNT_CODE}</span>
+    <span class="text-xs hidden sm:inline">with code {DISCOUNT_CODE}</span>
   </a>
 </div>

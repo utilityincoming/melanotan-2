@@ -52,7 +52,7 @@ const href = affiliateUrl(source);
       rel="sponsored noopener"
       target="_blank"
       class={[
-        "inline-flex items-center justify-center rounded-md transition-all duration-200",
+        "inline-flex flex-col items-center justify-center rounded-md transition-all duration-200",
         "active:scale-[0.98]",
         variantClasses[variant],
         sizeClasses[size],
@@ -61,8 +61,8 @@ const href = affiliateUrl(source);
     >
       <span>{label}</span>
       {showSuffix && (
-        <span class="ml-2 text-xs opacity-60 hidden sm:inline">
-          &mdash; code {DISCOUNT_CODE}
+        <span class="text-xs">
+          {DISCOUNT_PCT}% off with code {DISCOUNT_CODE}
         </span>
       )}
     </a>

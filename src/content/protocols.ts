@@ -7,5 +7,5 @@ export const protocol = {
   trialSource: { ...references.dorr1996, pmid: PMIDS.dorr1996 },
   practiceDose: null as string | null,
   practiceSchedule: null as string | null,
-  practiceNote: "The cited pilot did not measure how often researchers use a loading dose or a maintenance schedule. A typical regimen cannot be inferred from its results.",
+  practiceNote: "The cited pilot did not measure how often researchers use a loading dose or a maintenance schedule. Its pigmentation findings do not establish a routine schedule.",
 } as const;
