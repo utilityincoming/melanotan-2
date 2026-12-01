@@ -1,5 +1,6 @@
 ---
 import { money, doseCost, perMonth } from "../lib/format";
+import DoseScale from "../components/viz/DoseScale.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
@@ -17,6 +18,7 @@ const title = "Melanotan 2 Cost Per Dose — Price Breakdown & Calculator";
 const description =
   "Melanotan 2 cost per dose calculator: vial price, discount, reconstitution, and per-dose economics. Transparent pricing. Research use only.";
 
+const monthlyExampleDoses = 12;
 const vialMcg = DOSES_PER_VIAL * DOSE_MCG;
 const comparisons = [250, 500, 1000].map(mcg => ({
   label: mcg === 1000 ? "1000 mcg (1 mg)" : `${mcg} mcg`,
@@ -78,10 +80,11 @@ const comparisons = [250, 500, 1000].map(mcg => ({
   </div>
 
   <SectionHeading title="How Costs Compare" id="compare" />
+  <DoseScale total={DOSES_PER_VIAL} consumed={Math.min(monthlyExampleDoses, DOSES_PER_VIAL)} />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
       At {money(COST_PER_DOSE)} per {DOSE_MCG} mcg dose, MT-2 costs roughly {perMonth(COST_PER_DOSE, 30)} per month
-      during the loading phase (daily administration) and under {perMonth(COST_PER_DOSE, 12)} per month
+      during the loading phase (daily administration) and under {perMonth(COST_PER_DOSE, monthlyExampleDoses)} per month
       during maintenance (2–3× per week).
     </p>
     <p>
