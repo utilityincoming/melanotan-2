@@ -1,0 +1,16 @@
+name: Homepage prerequisite
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  homepage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:prereq
+      - run: npx --yes --package=@lhci/cli@0.15.1 lhci autorun --config=.github/homepage-lighthouse.cjs

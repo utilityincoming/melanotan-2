@@ -14,7 +14,8 @@
     "check:claims": "node scripts/check-claims.mjs",
     "prebuild": "npm run check:claims && npm run check:links && npm run check:headers",
     "check:stale": "node scripts/check-stale.mjs",
-    "check:headers": "node scripts/check-headers.mjs"
+    "check:headers": "node scripts/check-headers.mjs",
+    "check:prereq": "npm run build && node scripts/check-prereq.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

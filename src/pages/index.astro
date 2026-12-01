@@ -14,6 +14,7 @@ import TrustBar from "../components/TrustBar.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import TimelineRail from "../components/viz/TimelineRail.astro";
 import SideEffectTable from "../components/SideEffectTable.astro";
+import DecisionBlock from "../components/DecisionBlock.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
 import FaqList from "../components/FaqList.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
@@ -104,18 +105,18 @@ export const lastReviewed = "2026-11-30";
   }}
 >
   <!-- Hero -->
-  <section data-hero class="relative md:pr-[35%] pt-6 pb-10 md:pt-10 md:pb-16 overflow-hidden">
+  <section id="vial" data-hero class="relative md:pr-[35%] pt-6 pb-10 md:pt-10 md:pb-16 overflow-hidden">
 
 
     <h1 class="text-balance relative">
-      Melanotan 2 for research<br />
+      Melanotan 2, 10 mg. Sixty cents a dose.</h1>
+    <p class="mt-3 text-xl font-semibold">
       <span class="text-hot">{money(NET_PRICE)}</span>{" "}
-      <span class="text-sand-muted text-xl font-normal font-[system-ui] align-middle ml-2">per 10 mg vial</span>
-    </h1>
+      <span class="text-sand-muted text-xl font-normal font-[system-ui] align-middle ml-2">per vial with code {DISCOUNT_CODE}</span>
+    </p>
     <p class="mt-5 text-sand-muted text-base md:text-lg prose text-balance">
-      Explore the research behind Melanotan 2 (MT-2), a synthetic peptide available from Amino Club as a 10 mg lyophilized vial for laboratory use.
-      Start with the <a class="underline" href="/testing-and-coa/">guide to reading a batch report</a>, or see how MT-2{" "}
-      <a class="underline" href="/mt-1-vs-mt-2/">differs from afamelanotide</a>.
+      Melanotan 2 is a synthetic cyclic analogue of α-MSH. Human studies examined pigmentation, appetite and erectile response.
+      The price example divides one lyophilized research vial into {DOSES_PER_VIAL} portions of {DOSE_MCG} mcg.
     </p>
 
     <!-- Quick stats strip -->
@@ -131,9 +132,10 @@ export const lastReviewed = "2026-11-30";
     </div>
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
-      <AffiliateCta source="hero" label="Buy from Amino Club" size="lg" />
+      <AffiliateCta source="hero" label={`Get the vial — ${money(NET_PRICE)}`} size="lg" />
       <CodeCopy code={DISCOUNT_CODE} />
     </div>
+    <p class="mt-4 text-sm">Start here · <a class="underline" href="/testing-and-coa/">Read a batch report</a> · <a class="underline" href="/mt-1-vs-mt-2/">Compare MT-1 and MT-2</a></p>
     <div class="mx-auto w-full max-w-[210px] mt-5 md:mt-0 md:max-w-[320px] md:absolute md:right-0 md:top-6 md:w-1/3">
       <PhotoSlot alt="Illustrated specimen vial" w={560} h={440} priority />
       <LotBadge />
@@ -181,7 +183,7 @@ export const lastReviewed = "2026-11-30";
   </div>
 
   <!-- Why 10mg -->
-  <SectionHeading title="Why the 10 mg Vial Is Standard" id="why-10mg" />
+  <SectionHeading title="Why 10 mg?" id="why-10mg" />
 
   <div class="grid sm:grid-cols-2 gap-4 mb-6">
     <StatBlock value={DOSES_PER_VIAL} label="Doses per vial" detail={`at ${DOSE_MCG} mcg each`} />
@@ -196,24 +198,27 @@ export const lastReviewed = "2026-11-30";
   <TimelineRail events={timingEvents} />
 
   <!-- Protocol -->
-  <SectionHeading title="Research protocols" id="protocol" />
+  <SectionHeading title="What a research cycle tested" id="protocol" />
   <ProvenanceBlock />
   <p class="mt-4"><a class="underline" href="/protocol/#loading">Read the study methods and sources</a>.</p>
   <div class="mt-6 flex justify-center">
-    <AffiliateCta source="protocol-home" label={`Buy from Amino Club — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
+    <AffiliateCta source="protocol-home" label="Order a vial" size="md" />
   </div>
 
   <!-- Side Effects -->
-  <SectionHeading title="Reported effects and evidence limits" id="side-effects" subtitle="Findings from small clinical trials and a dermatology case report." />
+  <SectionHeading title="What the trials reported" id="side-effects" subtitle="Findings from small clinical trials and a dermatology case report." />
   <SideEffectTable rows={sideEffectRows} />
   <p class="mt-4 text-sand-muted text-sm prose">
     Sources: <a href="/side-effects" class="text-hot underline underline-offset-2">Full side effects page</a>
   </p>
 
+  <a class="underline" href="#vial">Start with one vial</a>
+
   <!-- Comparison -->
   <SectionHeading title="MT-1 vs MT-2" id="comparison" subtitle="Two melanocortin peptides, different receptor profiles." />
   <ComparisonSplit />
   <ComparisonTable rows={comparisonRows} />
+  <DecisionBlock />
   <p class="mt-4 text-center">
     <a href="/mt-1-vs-mt-2" class="text-hot underline underline-offset-2 text-sm">Full comparison &rarr;</a>
   </p>
@@ -244,7 +249,7 @@ export const lastReviewed = "2026-11-30";
   </p>
 
   <!-- Limitations -->
-  <SectionHeading title="Limitations &amp; Honest Caveats" id="limitations" />
+  <SectionHeading title="What it won't do" id="limitations" />
 
   <div class="space-y-3">
     <div class="warning-card prose text-sand-muted text-sm">
@@ -282,14 +287,14 @@ export const lastReviewed = "2026-11-30";
 
   <!-- Final CTA -->
   <div class="mt-20 -mx-4 px-4 py-16 text-center bg-ink-soft border-y hairline">
-    <h2 class="text-sand">Ready to research?</h2>
+    <h2 class="text-sand">One vial. Check the lot before you order.</h2>
     <p class="mt-3 text-sand-muted text-lg prose mx-auto">
       Melanotan 2 10mg &middot; {money(NET_PRICE)} with code {DISCOUNT_CODE} &middot; {DOSES_PER_VIAL} doses
     </p>
     <div class="mt-6 flex flex-col items-center gap-3">
-      <AffiliateCta source="final-cta" label="Buy from Amino Club" size="lg" />
+      <AffiliateCta source="final-cta" label={`Buy Melanotan 2 — ${money(NET_PRICE)}`} size="lg" />
       <p class="text-sand-muted text-xs">
-        {DISCOUNT_PCT}% off at checkout &middot; no subscription
+        Check the discount in your supplier cart.
       </p>
     </div>
   </div>

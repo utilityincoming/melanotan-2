@@ -1,19 +1,20 @@
 ---
-import LotBadge from "./viz/LotBadge.astro";
+import { references } from "../content/references";
+import { DISCOUNT_PCT, DISCOUNT_CODE } from "../config";
 const items = [
   {
     label: "Batch testing",
-    batch: true,
+    detail: "Match the report to the vial",
     icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>`,
   },
   {
     label: "Published research",
-    detail: "5 peer-reviewed studies",
+    detail: `${Object.keys(references).length} cited publications`,
     icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
   },
   {
-    label: "20% off",
-    detail: "Code MELANOTAN",
+    label: `${DISCOUNT_PCT}% off`,
+    detail: `Code ${DISCOUNT_CODE}`,
     icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8"/><path d="M9 8.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/><path d="M15 15.5a.5.5 0 1 0 0 1 .5.5 0 0 0 0-1z"/></svg>`,
   },
   {
@@ -29,7 +30,7 @@ const items = [
     <div class="trust-stat">
       <span class="trust-stat-icon" set:html={item.icon} />
       <p class="text-sand font-semibold text-sm">{item.label}</p>
-      {item.batch ? <LotBadge /> : <p class="text-sand-muted text-xs mt-0.5">{item.detail}</p>}
+      <p class="text-sand-muted text-xs mt-0.5">{item.detail}</p>
     </div>
   ))}
 </div>

@@ -1,0 +1,1 @@
+- [ ] Run `npm run check:prereq` on the current base before extending homepage copy.
