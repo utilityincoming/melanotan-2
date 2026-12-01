@@ -6,47 +6,38 @@ export interface Props {
 const { code } = Astro.props;
 ---
 
-<div class="card flex items-center justify-between gap-3">
+<div data-copy-card class="card flex items-center justify-between gap-3">
   <div class="min-w-0 flex-1">
     <span class="text-sand-muted text-xs uppercase tracking-wider">Discount Code</span>
-    <p class="text-hot font-mono text-lg font-semibold mt-0.5" id="discount-code">{code}</p>
+    <p class="text-hot font-mono text-lg font-semibold mt-0.5" data-copy-value>{code}</p>
+    <p role="status" class="text-xs text-sand-muted" data-copy-status></p>
   </div>
   <button
     type="button"
-    data-code={code}
     class="copy-btn shrink-0 rounded-md border border-bronze/40 px-3 py-1.5 text-xs text-bronze hover:bg-bronze hover:text-ink transition-colors"
   >
     Copy
   </button>
 </div>
 
-<style>
-  .copy-btn.copied {
-    background: var(--color-bronze);
-    color: var(--color-ink);
-  }
-</style>
-
 <script>
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const code = (btn as HTMLElement).dataset.code ?? "";
+  document.querySelectorAll<HTMLElement>("[data-copy-card]").forEach((card) => {
+    const button = card.querySelector<HTMLButtonElement>("button");
+    const value = card.querySelector<HTMLElement>("[data-copy-value]");
+    const status = card.querySelector<HTMLElement>("[data-copy-status]");
+    if (!button || !value || !status) return;
+
+    button.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(code);
-        btn.classList.add("copied");
-        btn.textContent = "Copied!";
-        setTimeout(() => {
-          btn.classList.remove("copied");
-          btn.textContent = "Copy";
-        }, 2000);
+        await navigator.clipboard.writeText(value.textContent.trim());
+        status.textContent = "Code copied.";
       } catch {
-        const el = document.getElementById("discount-code");
-        if (el) {
-          const range = document.createRange();
-          range.selectNode(el);
-          window.getSelection()?.removeAllRanges();
-          window.getSelection()?.addRange(range);
-        }
+        const range = document.createRange();
+        range.selectNodeContents(value);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.textContent = "Copy the code manually.";
       }
     });
   });
