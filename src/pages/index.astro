@@ -1,4 +1,5 @@
 ---
+import ReceptorFigure from "../components/ReceptorFigure.astro";
 import Base from "../layouts/Base.astro";
 import PriceCard from "../components/PriceCard.astro";
 import TrustBar from "../components/TrustBar.astro";
@@ -105,7 +106,7 @@ const comparisonRows = [
     </h1>
 
     <p class="mt-5 text-sand-muted text-base md:text-lg prose text-balance">
-      A synthetic \u03b1-MSH analogue studied in five peer-reviewed human trials. Broad
+      A synthetic α-MSH analogue studied in five peer-reviewed human trials. Broad
       melanocortin receptor agonism. Published data on tanning, dosing, and side effects.
       Research use only.
     </p>
@@ -128,11 +129,12 @@ const comparisonRows = [
     </div>
   </section>
 
-  <PriceCard />
   <TrustBar />
 
   <!-- Mechanism -->
   <SectionHeading title="How MT-2 Works" id="mechanism" subtitle="Melanocortin receptor agonism in plain language." />
+
+  <ReceptorFigure />
 
   <div class="grid md:grid-cols-2 gap-5">
     <div class="card prose text-sand-muted text-sm leading-relaxed space-y-3">
@@ -141,7 +143,7 @@ const comparisonRows = [
         MC1R &mdash; Tanning
       </h3>
       <p>
-        MC1R activation on melanocytes triggers cAMP-dependent melanogenesis \u2014 the
+        MC1R activation on melanocytes triggers cAMP-dependent melanogenesis — the
         production of eumelanin, the dark pigment behind tanning. Dorr 1996 confirmed
         dose-dependent skin darkening within the first week.
       </p>
@@ -153,15 +155,19 @@ const comparisonRows = [
       </h3>
       <p>
         MC4R activation produces appetite suppression and spontaneous erections.
-        Wessells 1998: ~80% of male subjects experienced erections 1\u20135 hours
+        Wessells 1998: ~80% of male subjects experienced erections 1–5 hours
         post-administration.
       </p>
     </div>
   </div>
   <p class="mt-4 text-sand-muted text-sm prose">
-    MT-2 is a cyclic heptapeptide analogue of \u03b1-MSH. It binds MC1R, MC3R, MC4R, and MC5R.
+    MT-2 is a cyclic heptapeptide analogue of α-MSH. It binds MC1R, MC3R, MC4R, and MC5R.
     Melanotan 1 (afamelanotide) is MC1R-selective and lacks the erectile and appetite effects.
   </p>
+
+  <div class="mt-8">
+    <PriceCard />
+  </div>
 
   <!-- Why 10mg -->
   <SectionHeading title="Why the 10 mg Vial Is Standard" id="why-10mg" />
@@ -178,14 +184,14 @@ const comparisonRows = [
       <p class="text-sand-muted text-xs mt-0.5">at net price ${NET_PRICE}</p>
     </div>
     <div class="card text-center">
-      <p class="text-3xl font-bold font-[Fraunces] text-hot">3\u20134 mo</p>
+      <p class="text-3xl font-bold font-[Fraunces] text-hot">3–4 mo</p>
       <p class="text-sand-muted text-xs mt-1 uppercase tracking-wider">Per vial</p>
       <p class="text-sand-muted text-xs mt-0.5">maintenance cadence</p>
     </div>
   </div>
   <p class="text-sand-muted text-sm prose">
-    A 10 mg lyophilized vial yields {DOSES_PER_VIAL} doses at {DOSE_MCG} mcg \u2014 roughly 5\u20136 weeks
-    of daily loading, or 3\u20134 months at maintenance. Smaller formats cost more per milligram.
+    A 10 mg lyophilized vial yields {DOSES_PER_VIAL} doses at {DOSE_MCG} mcg — roughly 5–6 weeks
+    of daily loading, or 3–4 months at maintenance. Smaller formats cost more per milligram.
   </p>
 
   <!-- Timeline -->
@@ -196,7 +202,7 @@ const comparisonRows = [
   <SectionHeading title="Dosing Protocol" id="protocol" subtitle="Derived from published clinical protocols. Not medical guidance." />
   <DoseTable rows={doseRows} />
   <div class="mt-6 flex justify-center">
-    <AffiliateCta source="protocol-home" label={`Buy from Amino Club \u2014 ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
+    <AffiliateCta source="protocol-home" label={`Buy from Amino Club — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
   </div>
 
   <!-- Side Effects -->
@@ -219,7 +225,7 @@ const comparisonRows = [
   <div class="grid sm:grid-cols-2 gap-4">
     <div class="card prose text-sand-muted text-sm leading-relaxed space-y-2">
       <h3 class="text-hot !text-base">HPLC Purity</h3>
-      <p>High-performance liquid chromatography separates and quantifies sample components. \u226598% purity is standard for research-grade peptides.</p>
+      <p>High-performance liquid chromatography separates and quantifies sample components. ≥98% purity is standard for research-grade peptides.</p>
     </div>
     <div class="card prose text-sand-muted text-sm leading-relaxed space-y-2">
       <h3 class="text-hot !text-base">Mass Spectrometry</h3>
