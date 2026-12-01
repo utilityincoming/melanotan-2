@@ -1,0 +1,26 @@
+---
+interface Props { decorative?: boolean }
+const { decorative = false } = Astro.props;
+const id = crypto.randomUUID();
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" class="block w-full h-auto" role={decorative ? undefined : "img"} aria-hidden={decorative || undefined} aria-labelledby={decorative ? undefined : id} aria-describedby={decorative ? undefined : id+"-desc"}>
+  {!decorative && <title id={id}>Melanotan 2 specimen vial illustration</title>}
+  {!decorative && <desc id={id+"-desc"}>A crimp-capped glass vial with a sample label and a layer of lyophilised material at its base.</desc>}
+  <g stroke="var(--diagram-muted)" stroke-width="var(--viz-stroke-fine)" fill="none">
+    <path d="M20 28v-8h8m224 0h8v8M20 192v8h8m224 0h8v-8" />
+    <path d="M76 196h128" opacity=".45" />
+  </g>
+  <g stroke="var(--diagram-ink)" stroke-width="var(--viz-stroke-main)" stroke-linejoin="round">
+    <path fill="var(--color-ink-soft)" d="M113 52h54v15c0 10 20 11 20 26v89q0 11-12 12h-70q-12-1-12-12V93c0-15 20-16 20-26z"/>
+    <path d="M98 171q12-5 25-2t26 0q17-4 33 0v12q0 8-9 8h-66q-9 0-9-8z" fill="var(--diagram-muted)" stroke="none"/>
+    <path d="M109 33q31-7 62 0v20q-30 7-62 0z" fill="var(--diagram-muted)"/>
+    <ellipse cx="140" cy="33" rx="31" ry="5" fill="var(--color-ink-soft)"/>
+    <path d="M117 40v10m5-9v10m38-11v10m5-11v10" stroke="var(--color-ink-soft)"/>
+    <path d="M100 93v66" opacity=".45"/>
+    <path d="M94 98q46 5 92 0v59q-46 5-92 0z" fill="var(--color-ink)" stroke="var(--diagram-accent)"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui" fill="var(--diagram-ink)">
+    <text x="140" y="127" font-size="22" font-weight="600">MT-2</text>
+    <text x="140" y="147" font-size="12" fill="var(--diagram-muted)">LOT — —</text>
+  </g>
+</svg>

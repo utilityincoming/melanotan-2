@@ -46,3 +46,11 @@ src/
 Push to `main`. Cloudflare Pages auto-deploys from `dist/` via `npm run build`.
 
 Set env vars in Cloudflare dashboard: none required (fully static).
+
+### Homepage photography
+
+Place matched JPG, AVIF and WebP exports in `public/photos/` with the same basename.
+Set the slot's `src` to the JPG path (for example `/photos/vial.jpg`), set the
+intrinsic dimensions and supply the photo description. For the COA crop, replace
+the caption's batch placeholder with the lot printed on the report. Omit `src`
+to render the inline vial illustration.

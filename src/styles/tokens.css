@@ -207,3 +207,15 @@ thead th {
   );
   pointer-events: none;
 }
+
+:root {
+  --stroke-1: 1px;
+  --stroke-2: 1.5px;
+  --diagram-ink: var(--color-sand);
+  --diagram-accent: var(--color-bronze);
+  --diagram-muted: var(--color-sand-muted);
+  --viz-stroke-fine: var(--stroke-1);
+  --viz-stroke-main: var(--stroke-2);
+  --viz-node-sm: 3px;
+  --viz-node-lg: 6px;
+}

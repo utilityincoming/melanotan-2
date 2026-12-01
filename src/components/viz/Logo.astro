@@ -1,0 +1,8 @@
+---
+import { monogram } from "../../lib/brand";
+interface Props { monochrome?: boolean }
+const { monochrome = false } = Astro.props;
+---
+<span class="inline-flex items-center gap-2"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 32 32" fill="none" stroke={monochrome ? "currentColor" : "var(--diagram-accent)"} stroke-width="var(--viz-stroke-main)">
+  <path d={monogram}/>
+</svg>Melanotan-2</span>
