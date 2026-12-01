@@ -7,7 +7,7 @@ import PhotoSlot from "../components/viz/PhotoSlot.astro";
 import StatBlock from "../components/viz/StatBlock.astro";
 import TrustBar from "../components/TrustBar.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import Timeline from "../components/Timeline.astro";
+import TimelineRail from "../components/viz/TimelineRail.astro";
 import DoseTable from "../components/DoseTable.astro";
 import SideEffectTable from "../components/SideEffectTable.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
@@ -43,6 +43,7 @@ const timingEvents = [
   },
   {
     date: "1996",
+    featured: true,
     title: "MT-2 Phase I trial",
     description:
       "Dorr et al. publish the first Phase I clinical study, documenting tanning, side effects, and dose-response. (Dorr 1996)",
@@ -191,7 +192,7 @@ const comparisonRows = [
 
   <!-- Timeline -->
   <SectionHeading title="Research Timeline" id="timeline" subtitle="Key publications in MT-2 research history." />
-  <Timeline events={timingEvents} />
+  <TimelineRail events={timingEvents} />
 
   <!-- Protocol -->
   <SectionHeading title="Dosing Protocol" id="protocol" subtitle="Derived from published clinical protocols. Not medical guidance." />
