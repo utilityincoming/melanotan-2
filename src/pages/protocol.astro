@@ -1,6 +1,7 @@
 ---
 import { protocolEvidence } from "../content/study-findings";
 import { PMIDS, REGULATORY } from "../content/claims";
+import ProvenanceBlock from "../components/ProvenanceBlock.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import SyringeRuler from "../components/viz/SyringeRuler.astro";
@@ -39,9 +40,17 @@ const mcgPerU100Unit = concentrationMgPerMl * 1000 / 100;
     <ReconstitutionDiagram volumeMl={volumeMl} />
   </div>
 
-  <SectionHeading title="What the pilot tested" id="loading" />
-  <p class="text-sand-muted">{protocolEvidence.pilot} <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>Dorr et al., 1996</a></p>
-
+  <SectionHeading title="Trial and practice schedules" id="loading" />
+  <ProvenanceBlock>
+    <table class="mt-3 w-full text-left">
+      <caption class="text-left">Evidence for commonly described phases</caption>
+      <thead><tr><th scope="col">Phase</th><th scope="col">Evidence in the cited pilot</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Loading</th><td>No loading regimen established.</td></tr>
+        <tr><th scope="row">Maintenance</th><td>No maintenance regimen established.</td></tr>
+      </tbody>
+    </table>
+  </ProvenanceBlock>
   <div class="mt-8 flex justify-center">
     <AffiliateCta source="protocol-loading" label={`Get MT-2 — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
   </div>
@@ -50,9 +59,23 @@ const mcgPerU100Unit = concentrationMgPerMl * 1000 / 100;
   <p class="text-sand-muted">{protocolEvidence.comparison} {protocolEvidence.limit}
     <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.levine1991}/`}>Levine et al., 1991</a>
   </p>
-  <SectionHeading title="Storage and stability" id="storage" />
-  <p class="text-sand-muted">These clinical studies do not establish a shelf life for a supplier’s vial after reconstitution. Check the stability documentation for the specific formulation.</p>
+  <SectionHeading title="Injection technique" id="technique" />
+  <p>General guidance for prescribed subcutaneous medicines comes from <a class="underline" href="https://medlineplus.gov/ency/patientinstructions/000430.htm">MedlinePlus</a>. It does not establish a technique or needle gauge for MT-2.</p>
+  <ul class="list-disc ml-5 space-y-2">
+    <li>Rotate injection sites. Clean the skin with an alcohol pad before injection.</li>
+    <li>The guide describes pinching a skin fold and using a 90° angle, or 45° when there is little fatty tissue.</li>
+    <li>After injection, apply pressure with clean gauze if the site bleeds.</li>
+  </ul>
 
+  <SectionHeading title="Storage and stability" id="storage" />
+  <table class="w-full text-left">
+    <caption class="text-left">Storage after reconstitution · formulation-specific guidance</caption>
+    <thead><tr><th scope="col">Property</th><th scope="col">Source to check</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Temperature</th><td>Confirm the refrigeration range on the supplier’s documentation for the exact formulation.</td></tr>
+      <tr><th scope="row">Shelf life</th><td>Check for stability data after mixing. The cited pilot does not establish a discard date for this vial.</td></tr>
+    </tbody>
+  </table>
   <div class="mt-12 flex justify-center">
     <AffiliateCta source="protocol-bottom" label="Buy Melanotan 2 10mg" size="lg" />
   </div>
