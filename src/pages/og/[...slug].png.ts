@@ -1,3 +1,4 @@
+import { faqItems } from "../../content/faq";
 import { SITE_NAME } from "../../config";
 import type { APIRoute, GetStaticPaths } from "astro";
 import { Resvg } from "@resvg/resvg-js";
@@ -49,7 +50,7 @@ const pages: Record<string, { title: string; subtitle: string }> = {
   },
   faq: {
     title: "Melanotan 2 FAQ",
-    subtitle: "11 questions answered from published clinical data",
+    subtitle: `${faqItems.length} questions about MT-2 research`,
   },
   about: {
     title: `About ${SITE_NAME}`,

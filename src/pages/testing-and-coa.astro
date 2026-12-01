@@ -1,6 +1,7 @@
 ---
 import CoaExample from "../components/CoaExample.astro";
 import ReviewDate from "../components/ReviewDate.astro";
+import LotBadge from "../components/viz/LotBadge.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
@@ -37,6 +38,7 @@ export const lastReviewed = "2026-11-30";
   </div>
 
   <SectionHeading title="What a COA Contains" id="coa-contents" />
+  <LotBadge />
   <CoaExample />
   <div class="text-sand-muted leading-relaxed space-y-4">
     <div class="card">
