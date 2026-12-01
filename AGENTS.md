@@ -35,7 +35,7 @@ npm run dev
 | `Footer.astro` | — | Copyright, compliance links |
 | `SectionHeading.astro` | `title`, `id?`, `subtitle?` | Headings with gradient rule |
 | `TrustBar.astro` | — | 4 trust signals inline |
-| `Timeline.astro` | `events: TimelineEvent[]` | Vertical timeline |
+| `TimelineRail.astro` | `events: TimelineEvent[]` | Horizontal milestone rail |
 | `DoseTable.astro` | `rows: DoseRow[]` | Protocol table |
 | `ComparisonTable.astro` | `rows: ComparisonRow[]` | MT-1 vs MT-2 |
 | `SideEffectTable.astro` | `rows: SideEffectRow[]` | Side effects table |

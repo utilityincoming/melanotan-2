@@ -1,0 +1,54 @@
+---
+interface TimelineEvent {
+  date: string;
+  title: string;
+  description: string;
+  featured?: boolean;
+}
+interface Props { events: TimelineEvent[] }
+const { events } = Astro.props;
+---
+<div class="timeline-rail">
+  <nav aria-label="Research milestones" class="relative flex justify-around">
+    <svg aria-hidden="true" class="track" width="100%" height="2">
+      <line x1="0" x2="100%" y1="1" y2="1" pathLength="1" />
+    </svg>
+    {events.map(event => (
+      <a href={`#study-${event.date}`} class="milestone text-sm text-sand" data-featured={event.featured}>
+        <span aria-hidden="true"></span>{event.date}
+      </a>
+    ))}
+  </nav>
+  <div class="mt-5 grid gap-5 sm:grid-cols-2">
+    {events.map(event => (
+      <section id={`study-${event.date}`} tabindex="-1" class="border-t hairline pt-3 scroll-mt-6">
+        <p class="text-xs text-bronze">{event.date}</p>
+        <h3 class="text-base mt-1">{event.title}</h3>
+        <p class="mt-1 text-sm text-sand-muted">{event.description}</p>
+      </section>
+    ))}
+  </div>
+</div>
+<style>
+  .track { position: absolute; top: 14px; left: 0; stroke: var(--diagram-muted); stroke-width: var(--viz-stroke-fine); }
+  .milestone { position: relative; display: grid; grid-template-rows: 28px auto; justify-items: center; align-items: center; min-height: 44px; }
+  .milestone span { width: calc(2 * var(--viz-node-sm)); aspect-ratio: 1; border-radius: 50%; background: var(--diagram-accent); outline: 2px solid var(--color-ink); }
+  .milestone[data-featured] span { width: calc(2 * var(--viz-node-lg)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .draw line { stroke-dasharray: 1; animation: trace 400ms ease-out; }
+    @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  }
+</style>
+<script>
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("draw");
+          observer.unobserve(entry.target);
+        }
+      }
+    });
+    document.querySelectorAll(".timeline-rail").forEach(rail => observer.observe(rail));
+  }
+</script>
