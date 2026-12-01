@@ -1,0 +1,8 @@
+---
+interface Props { x: number; y: number; scale?: number; active?: boolean }
+const { x, y, scale = 1, active = true } = Astro.props;
+---
+<g transform={`translate(${x} ${y}) scale(${scale})`} fill="none" stroke={active ? "var(--diagram-accent)" : "var(--diagram-muted)"} stroke-linecap="round">
+  <path d="M-18 8l3-16 3 16 3-16 3 16 3-16 3 16 3-16 3 16 3-16 3 16 3-16 3 16 3-16" stroke-width="var(--viz-stroke-fine)"/>
+  {Array.from({length: 7}, (_, i) => <path d={`M${-18+i*6} 8l3-16`} stroke-width="3"/>)}
+</g>
