@@ -1,4 +1,5 @@
-import { uvStudy } from "./study-findings";
+import { DOSES_PER_VIAL, DOSE_MCG } from "../config";
+import { protocolEvidence, uvStudy } from "./study-findings";
 import { REGULATORY, regulatoryRow } from "./claims";
 
 export interface FaqItem {
@@ -23,9 +24,9 @@ export const faqItems: FaqItem[] = [
       "MT-2 is typically supplied as a lyophilized powder requiring reconstitution with bacteriostatic water. It is administered via subcutaneous injection. Vials commonly contain 10 mg of peptide, reconstituted to a concentration allowing for measured microgram dosing.",
   },
   {
-    question: "What dose is typical in research protocols?",
+    question: "Do the published studies establish a dosing schedule for MT-2?",
     answer:
-      "Published protocols describe loading phases of 250\u2013500 mcg daily, followed by maintenance dosing of 250\u2013500 mcg 2\u20133 times per week. These figures come from Dorr 1996 and Levine 1991. Individual protocols vary.",
+      `${protocolEvidence.pilot} ${protocolEvidence.comparison} ${protocolEvidence.limit}`,
   },
   {
     question: "What side effects have been documented?",
@@ -40,7 +41,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "How long does a vial last?",
     answer:
-      "A 10 mg vial reconstituted to a typical concentration yields approximately 40 doses at 250 mcg each. At a loading-phase cadence of daily administration, one vial lasts roughly 5\u20136 weeks. Maintenance use extends this significantly. Lyophilized powder stored at -20\u00b0C is stable; reconstituted peptide should be refrigerated and used within 30 days.",
+      `The price example divides a 10 mg vial into ${DOSES_PER_VIAL} portions of ${DOSE_MCG} mcg. That calculation gives a portion count. It does not establish a duration of use or a shelf life.`,
   },
   {
     question: "Can Melanotan 2 be used with other peptides?",

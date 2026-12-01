@@ -28,8 +28,8 @@ const pages: Record<string, { title: string; subtitle: string }> = {
     subtitle: "Research-grade peptide data. No hype.",
   },
   protocol: {
-    title: "Melanotan 2 Dosing Protocol",
-    subtitle: "Reconstitution, loading, and maintenance schedules",
+    title: "Melanotan 2 Research Protocols",
+    subtitle: "What the early studies tested and how to read concentration units",
   },
   "mt-1-vs-mt-2": {
     title: "Melanotan 1 vs Melanotan 2",

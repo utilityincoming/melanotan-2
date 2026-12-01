@@ -9,3 +9,9 @@ export const sideEffectRows = [
   { effect: "Erections", notes: erectionFinding, source: "Wessells 1998", pmid: PMIDS.wessells1998 },
   { effect: "Drowsiness and fatigue", notes: "One participant experienced both symptoms at the highest dose tested in the pilot.", source: "Dorr 1996", pmid: PMIDS.dorr1996 },
 ];
+
+export const protocolEvidence = {
+  pilot: "Dorr and colleagues studied MT-2 in a short, placebo-controlled pilot. They calculated doses by body weight and alternated MT-2 with saline.",
+  comparison: "Levine and colleagues studied a different peptide, MT-1 (NDP-α-MSH), in 28 men.",
+  limit: "Neither paper establishes a loading or maintenance schedule for MT-2.",
+} as const;

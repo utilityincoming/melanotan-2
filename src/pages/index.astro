@@ -1,5 +1,5 @@
 ---
-import { sideEffectRows, uvStudy, erectionFinding } from "../content/study-findings";
+import { protocolEvidence, sideEffectRows, uvStudy, erectionFinding } from "../content/study-findings";
 import { FORMAT_COST, REGULATORY, regulatoryRow, PMIDS, SUBJECT_COUNT } from "../content/claims";
 import { money } from "../lib/format";
 import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
@@ -12,7 +12,6 @@ import StatBlock from "../components/viz/StatBlock.astro";
 import TrustBar from "../components/TrustBar.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import TimelineRail from "../components/viz/TimelineRail.astro";
-import DoseTable from "../components/DoseTable.astro";
 import SideEffectTable from "../components/SideEffectTable.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
 import FaqList from "../components/FaqList.astro";
@@ -66,10 +65,6 @@ const timingEvents = [
   },
 ];
 
-const doseRows = [
-  { phase: "Loading", dose: `${DOSE_MCG}\u2013500 mcg`, frequency: "Daily", duration: "2\u20134 weeks" },
-  { phase: "Maintenance", dose: `${DOSE_MCG}\u2013500 mcg`, frequency: "2\u20133\u00d7 per week", duration: "Ongoing" },
-];
 
 
 const comparisonRows = [
@@ -172,14 +167,12 @@ const comparisonRows = [
   <!-- Why 10mg -->
   <SectionHeading title="Why the 10 mg Vial Is Standard" id="why-10mg" />
 
-  <div class="grid sm:grid-cols-3 gap-4 mb-6">
+  <div class="grid sm:grid-cols-2 gap-4 mb-6">
     <StatBlock value={DOSES_PER_VIAL} label="Doses per vial" detail={`at ${DOSE_MCG} mcg each`} />
     <StatBlock value={money(COST_PER_DOSE)} label="Per dose" detail={`at net price ${money(NET_PRICE)}`} />
-    <StatBlock value="3–4" unit="mo" label="Per vial" detail="maintenance cadence" />
   </div>
   <p class="text-sand-muted text-sm prose">
-    A 10 mg lyophilized vial yields {DOSES_PER_VIAL} doses at {DOSE_MCG} mcg — roughly 5–6 weeks
-    of daily loading, or 3–4 months at maintenance.{FORMAT_COST.value === true && " Smaller formats cost more per milligram."}
+    The price example divides a 10 mg vial into {DOSES_PER_VIAL} portions of {DOSE_MCG} mcg.{FORMAT_COST.value === true && " Smaller formats cost more per milligram."}
   </p>
 
   <!-- Timeline -->
@@ -187,8 +180,8 @@ const comparisonRows = [
   <TimelineRail events={timingEvents} />
 
   <!-- Protocol -->
-  <SectionHeading title="Dosing Protocol" id="protocol" subtitle="Derived from published clinical protocols. Not medical guidance." />
-  <DoseTable rows={doseRows} />
+  <SectionHeading title="Research protocols" id="protocol" />
+  <p class="text-sand-muted">{protocolEvidence.pilot} {protocolEvidence.comparison} {protocolEvidence.limit} <a class="underline" href="/protocol/#loading">Read the study methods and sources</a>.</p>
   <div class="mt-6 flex justify-center">
     <AffiliateCta source="protocol-home" label={`Buy from Amino Club — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
   </div>

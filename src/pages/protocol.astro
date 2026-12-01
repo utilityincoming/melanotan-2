@@ -1,29 +1,24 @@
 ---
-import { REGULATORY } from "../content/claims";
-import { money } from "../lib/format";
+import { protocolEvidence } from "../content/study-findings";
+import { PMIDS, REGULATORY } from "../content/claims";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import SyringeRuler from "../components/viz/SyringeRuler.astro";
 import ReconstitutionDiagram from "../components/viz/ReconstitutionDiagram.astro";
-import DoseTable from "../components/DoseTable.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
-import { DOSE_MCG, DISCOUNT_CODE, DISCOUNT_PCT, NET_PRICE, COST_PER_DOSE } from "../config";
+import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
-const title = "Melanotan 2 Dosage & Reconstitution Protocol";
+const title = "Melanotan 2 Research Protocols and Concentration Examples";
 const description = "Review terminology used for Melanotan 2 concentrations and schedules, and the limits of applying early research to personal use.";
 
 const volumeMl = 2;
 const concentrationMgPerMl = 10 / volumeMl;
 const mcgPerU100Unit = concentrationMgPerMl * 1000 / 100;
 
-const doseRows = [
-  { phase: "Loading", dose: `${DOSE_MCG}–500 mcg`, frequency: "Daily", duration: "2–4 weeks" },
-  { phase: "Maintenance", dose: `${DOSE_MCG}–500 mcg`, frequency: "2–3× per week", duration: "Ongoing" },
-];
 ---
 
 <Base title={title} description={description} ogSlug="protocol">
-  <h1>Melanotan 2 Dosing Protocol</h1>
+  <h1>Melanotan 2 Research Protocols</h1>
   <p class="mt-3 text-sand-muted text-lg">
     The concentration example below explains the units used on this page. MT-2 regulatory status: {REGULATORY.mt2.status}. Early studies do not establish a dosing schedule for personal use.
   </p>
@@ -31,9 +26,7 @@ const doseRows = [
   <SectionHeading title="Reconstitution" id="reconstitution" />
   <div class="text-sand-muted leading-relaxed space-y-4">
     <p>
-      MT-2 is supplied as a lyophilized powder in a sterile vial. Reconstitute with
-      bacteriostatic water (BAC water). The most common dilution for a 10 mg vial is {volumeMl} mL
-      of BAC water, producing a concentration of {concentrationMgPerMl} mg/mL, i.e. {mcgPerU100Unit} mcg per unit mark on a U-100 syringe — 5 units delivers {5 * mcgPerU100Unit} mcg.
+      In this arithmetic example, a 10 mg vial at a final volume of {volumeMl} mL has a concentration of {concentrationMgPerMl} mg/mL, i.e. {mcgPerU100Unit} mcg per unit mark on a U-100 syringe — 5 units delivers {5 * mcgPerU100Unit} mcg.
     </p>
     <SyringeRuler mcgPerUnit={mcgPerU100Unit} />
     <ol class="list-decimal ml-5 space-y-2">
@@ -41,59 +34,24 @@ const doseRows = [
       <li>Draw {volumeMl} mL of bacteriostatic water into a sterile syringe.</li>
       <li>Insert the needle through the stopper at an angle, aiming the stream at the glass wall — not directly at the powder.</li>
       <li>Gently roll the vial between palms. Do not shake. Let it sit for 5–10 minutes if cloudy.</li>
-      <li>Store reconstituted peptide at 2–8°C (refrigerated). Use within 30 days.</li>
+      <li>Store reconstituted peptide at 2–8°C (refrigerated).</li>
     </ol>
     <ReconstitutionDiagram volumeMl={volumeMl} />
   </div>
 
-  <SectionHeading title="Loading Phase" id="loading" />
-  <DoseTable rows={doseRows} />
-  <div class="mt-4 text-sand-muted text-sm leading-relaxed space-y-2">
-    <p>
-      The loading phase saturates melanocortin receptors. Dorr 1996 used daily doses of
-      250–500 mcg in the Phase I trial. Most protocols run 2–4 weeks before transitioning
-      to maintenance.
-    </p>
-    <p>
-      Some researchers begin at {DOSE_MCG} mcg for the first 3–5 days to assess nausea
-      tolerance before escalating.
-    </p>
-  </div>
+  <SectionHeading title="What the pilot tested" id="loading" />
+  <p class="text-sand-muted">{protocolEvidence.pilot} <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>Dorr et al., 1996</a></p>
 
   <div class="mt-8 flex justify-center">
     <AffiliateCta source="protocol-loading" label={`Get MT-2 — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
   </div>
 
-  <SectionHeading title="Maintenance Phase" id="maintenance" />
-  <div class="text-sand-muted leading-relaxed space-y-4">
-    <p>
-      After the loading phase, researchers typically reduce frequency to 2–3 injections
-      per week at the same dose. The maintenance phase preserves melanogenesis without
-      the receptor-saturating loading cadence.
-    </p>
-    <p>
-      At {DOSE_MCG} mcg per dose and 2–3 doses per week, a single 10 mg vial ({money(NET_PRICE)})
-      yields {Math.round(40 / 3)}–{Math.round(40 / 2)} weeks of maintenance use.
-    </p>
-  </div>
-
-  <SectionHeading title="Injection Technique" id="technique" />
-  <div class="text-sand-muted leading-relaxed space-y-3">
-    <p>Subcutaneous injection into abdominal fat is standard. Rotate sites to avoid lipodystrophy.</p>
-    <ul class="list-disc ml-5 space-y-1">
-      <li>Use an insulin syringe (29–31G, 0.5 mL or 1 mL).</li>
-      <li>Pinch a fold of skin; inject at 45–90° depending on body fat.</li>
-      <li>Aspiration is unnecessary for subcutaneous injection.</li>
-      <li>Alcohol swab the site before and after.</li>
-    </ul>
-  </div>
-
-  <SectionHeading title="Storage & Stability" id="storage" />
-  <div class="text-sand-muted leading-relaxed space-y-3">
-    <p>Lyophilized powder: store at -20°C. Stable for months to years.</p>
-    <p>Reconstituted solution: store at 2–8°C. Use within 30 days. Do not freeze after reconstitution — freeze-thaw cycles degrade the peptide.</p>
-    <p>Protect from light. Amber vials or foil wrapping extends shelf life.</p>
-  </div>
+  <SectionHeading title="Limits of the evidence" id="maintenance" />
+  <p class="text-sand-muted">{protocolEvidence.comparison} {protocolEvidence.limit}
+    <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.levine1991}/`}>Levine et al., 1991</a>
+  </p>
+  <SectionHeading title="Storage and stability" id="storage" />
+  <p class="text-sand-muted">These clinical studies do not establish a shelf life for a supplier’s vial after reconstitution. Check the stability documentation for the specific formulation.</p>
 
   <div class="mt-12 flex justify-center">
     <AffiliateCta source="protocol-bottom" label="Buy Melanotan 2 10mg" size="lg" />
