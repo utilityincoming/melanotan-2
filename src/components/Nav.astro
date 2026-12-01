@@ -10,7 +10,7 @@ const pages = [
   { href: "/faq", label: "FAQ" },
 ];
 
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <nav class="w-full border-b hairline relative" aria-label="Main navigation">
@@ -24,6 +24,7 @@ const currentPath = Astro.url.pathname;
       {pages.map((p) => (
         <a
           href={p.href}
+          aria-current={currentPath === p.href ? "page" : undefined}
           class:list={[
             "transition-colors hover:text-hot",
             currentPath === p.href
@@ -42,6 +43,7 @@ const currentPath = Astro.url.pathname;
       class="mobile-menu-btn p-2 -mr-2 text-sand-muted hover:text-hot transition-colors"
       aria-label="Toggle menu"
       aria-expanded="false"
+      aria-controls="mobile-menu"
       id="menu-toggle"
     >
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -53,10 +55,12 @@ const currentPath = Astro.url.pathname;
   </div>
 
   <!-- Mobile menu overlay -->
-  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation menu">
+  <dialog class="mobile-menu" id="mobile-menu" aria-label="Navigation menu">
+    <button type="button" class="absolute right-4 top-4 p-2" autofocus>Close menu</button>
     {pages.map((p) => (
       <a
         href={p.href}
+          aria-current={currentPath === p.href ? "page" : undefined}
         class:list={[currentPath === p.href && "active"]}
       >
         {p.label}
@@ -68,24 +72,26 @@ const currentPath = Astro.url.pathname;
       <a href="/privacy" class:list={[currentPath === "/privacy" && "active"]}>Privacy</a>
       <a href="/about" class:list={[currentPath === "/about" && "active"]}>About</a>
     </div>
-  </div>
+  </dialog>
 </nav>
 
 <script>
   const btn = document.getElementById("menu-toggle");
   const menu = document.getElementById("mobile-menu");
-  if (btn && menu) {
+  if (btn && menu instanceof HTMLDialogElement) {
     btn.addEventListener("click", () => {
-      const open = menu.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(open));
-      document.body.style.overflow = open ? "hidden" : "";
+      menu.showModal();
+      btn.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
     });
-    menu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        menu.classList.remove("open");
-        btn.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-      });
+    menu.querySelector("button")?.addEventListener("click", () => menu.close());
+    menu.addEventListener("close", () => {
+      btn.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
     });
+    matchMedia("(min-width: 768px)").addEventListener("change", event => {
+      if (event.matches && menu.open) menu.close();
+    });
+    window.addEventListener("pageshow", () => { if (menu.open) menu.close(); });
   }
 </script>

@@ -177,7 +177,13 @@ thead th {
   background: var(--color-ink);
   padding: 5rem 1.5rem 2rem;
 }
-.mobile-menu.open {
+.mobile-menu[open] {
+  color: var(--color-sand);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow-y: auto;
   display: block;
 }
 .mobile-menu a {
@@ -218,4 +224,9 @@ thead th {
   --viz-stroke-main: var(--stroke-2);
   --viz-node-sm: 3px;
   --viz-node-lg: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth { scroll-behavior: auto; }
+  .sticky-bar { transition: none; }
 }
