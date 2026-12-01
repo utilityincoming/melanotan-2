@@ -1,0 +1,8 @@
+---
+import { BATCH } from "../../content/batch";
+---
+<div class="text-center text-xs font-mono text-sand-muted">
+  {BATCH.lot
+    ? <a class="underline underline-offset-2" href="/testing-and-coa/#coa-contents">LOT {BATCH.lot}</a>
+    : <span>LOT PENDING</span>}
+</div>
