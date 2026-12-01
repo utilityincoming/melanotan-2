@@ -5,7 +5,7 @@ const id = crypto.randomUUID();
 ---
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" class="block w-full h-auto" role={decorative ? undefined : "img"} aria-hidden={decorative || undefined} aria-labelledby={decorative ? undefined : id} aria-describedby={decorative ? undefined : id+"-desc"}>
   {!decorative && <title id={id}>Melanotan 2 specimen vial illustration</title>}
-  {!decorative && <desc id={id+"-desc"}>A small upright peptide vial with a bronze flip-off seal, a silver crimp, and a thin disc of lyophilised material above its thick glass heel.</desc>}
+  {!decorative && <desc id={id+"-desc"}>A slender glass aliquot vial angled across a dark field. Fine reflections trace its shoulders, a satin crimp closes the neck, and a trace of pale material rests in the heel.</desc>}
   <defs>
     <linearGradient id={id+"-glass"}>
       <stop stop-color="var(--color-ink-soft)" />
@@ -21,38 +21,31 @@ const id = crypto.randomUUID();
       <stop offset=".32" stop-color="var(--diagram-ink)" /><stop offset=".68" stop-color="var(--diagram-muted)" />
       <stop offset="1" stop-color="var(--color-ink-soft)" />
     </linearGradient>
-    <linearGradient id={id+"-paper"}>
-      <stop stop-color="var(--diagram-muted)" /><stop offset=".25" stop-color="var(--diagram-ink)" />
-      <stop offset=".7" stop-color="var(--color-sand)" /><stop offset="1" stop-color="var(--diagram-muted)" />
-    </linearGradient>
   </defs>
-  <g stroke-linejoin="round">
-    <!-- Short neck and rounded heel of a small tubular serum vial. -->
-    <path d="M116 48h48v10c0 7 26 9 26 24v105q0 11-10 14c-18 4-62 4-80 0q-10-3-10-14V82c0-15 26-17 26-24z"
-      fill={`url(#${id}-glass)`} stroke="var(--diagram-muted)" stroke-width="var(--viz-stroke-main)" />
-    <path d="M120 49h40v8q-19 4-40 0z" fill="var(--color-ink-soft)" opacity=".9"/>
-    <g fill="none" stroke="var(--diagram-ink)" stroke-linecap="round">
-      <path d="M119 58c-1 9-24 11-24 25v18m0 60v20" stroke-width="var(--viz-stroke-main)" opacity=".8"/>
-      <path d="M126 64q-18 5-22 11m81 8v12m0 68v16" opacity=".5"/>
-      <path d="M96 193c5 9 80 9 88 0" opacity=".62"/>
+  <g transform="rotate(24 140 110)" stroke-linejoin="round">
+    <!-- Tubular glass with a narrow neck and a fire-rounded heel. -->
+    <path d="M127 39h26v16c0 10 17 13 17 29v105q0 10-8 12c-12 3-32 3-44 0q-8-2-8-12V84c0-16 17-19 17-29z"
+      fill={`url(#${id}-glass)`} stroke="var(--diagram-muted)" stroke-width="var(--viz-stroke-fine)"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M130 44v12c0 11-16 16-16 29v84" stroke="var(--diagram-ink)" opacity=".78"/>
+      <path d="M119 80c3-7 9-10 12-15m34 19v52m0 18v32" stroke="var(--diagram-muted)" opacity=".55"/>
+      <path d="M115 193q4 8 25 8t25-8" stroke="var(--diagram-ink)" opacity=".72"/>
     </g>
-    <!-- The dried cake is a shallow disc inside the glass heel. -->
-    <path d="M97 181q4-5 15-4l11-1 10 1 14-2 11 1 10-1q10 0 15 4v8c-1 7-85 9-86 0z" fill="var(--diagram-muted)"/>
-    <path d="M97 181q4-5 15-4l11-1 10 1 14-2 11 1 10-1q10 0 15 4c-8 6-72 8-86 2z" fill="var(--diagram-ink)"/>
-    <path d="M115 178l7 2 5-1m22 0 4 1 7-2" fill="none" stroke="var(--diagram-muted)" opacity=".7"/>
-    <!-- A rolled aluminium ferrule sits under the intact flip-off button. -->
-    <path d="M108 32h64v16q0 6-32 6t-32-6z" fill={`url(#${id}-metal)`} stroke="var(--diagram-muted)" />
-    <path d="M109 46q30 7 62 0m-62 3q31 7 62 0" stroke="var(--color-ink-soft)" opacity=".55" fill="none"/>
-    <path d="M104 24q36-6 72 0v7q0 6-36 6t-36-6z" fill="var(--diagram-accent)" stroke="var(--color-ink-soft)"/>
-    <ellipse cx="140" cy="24" rx="36" ry="6" fill="var(--diagram-accent)" stroke="var(--color-hot)"/>
-    <ellipse cx="140" cy="24" rx="23" ry="2.8" fill="none" stroke="var(--color-ink-soft)" opacity=".38"/>
-    <!-- Narrow label leaves both shoulder and cake visible. -->
-    <path d="M91 101q49 7 98 0v54q-49 8-98 0z" fill={`url(#${id}-paper)`}/>
-    <path d="M97 102l4 .5v53l-4-.5z" fill="var(--diagram-accent)"/>
-    <g fill="var(--color-ink)">
-      <text x="107" y="132" font-family="system-ui" font-weight="650" font-size="24">MT-2</text>
-      <path d="M107 138q33 2 68 0" fill="none" stroke="var(--color-ink)" opacity=".32"/>
-      <text x="108" y="152" font-size="12" font-family="monospace">LOT — —</text>
+    <!-- A fine irregular edge catches the light on the dry aliquot. -->
+    <path d="M116 189q6-2 12-1l7-1 9 1 7-1 8 1 5-1v5c-3 6-43 7-48 0z" fill="var(--diagram-muted)"/>
+    <path d="M116 189q6-2 12-1l7-1 9 1 7-1 8 1 5-1q-11 6-48 2z" fill="var(--diagram-ink)"/>
+    <!-- Low-profile ferrule with a rolled lip and inset seal. -->
+    <path d="M122 25q18-3 36 0v16q-18 5-36 0z" fill={`url(#${id}-metal)`} stroke="var(--diagram-muted)"/>
+    <ellipse cx="140" cy="25" rx="18" ry="3.6" fill="var(--diagram-muted)" stroke="var(--diagram-ink)"/>
+    <ellipse cx="140" cy="25" rx="9" ry="1.8" fill="var(--color-ink-soft)"/>
+    <path d="M123 37q16 4 34 0" fill="none" stroke="var(--color-ink-soft)" opacity=".55"/>
+    <path d="M123 40q16 4 34 0" fill="none" stroke="var(--diagram-accent)"/>
+    <!-- Longitudinal specimen ticket keeps most of the glass exposed. -->
+    <g transform="translate(126 166) rotate(-90)">
+      <rect width="81" height="28" rx="1" fill="var(--color-sand)"/>
+      <path d="M8 5v18" stroke="var(--diagram-accent)" stroke-width="var(--viz-stroke-main)"/>
+      <text x="14" y="21" font-family="Fraunces, Georgia, serif" font-size="20" fill="var(--color-ink)">MT-2</text>
     </g>
+    <text x="147" y="180" text-anchor="middle" font-family="monospace" font-size="12" fill="var(--diagram-ink)">LOT —</text>
   </g>
 </svg>
