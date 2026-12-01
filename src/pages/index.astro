@@ -1,5 +1,6 @@
 ---
-import ReceptorFigure from "../components/ReceptorFigure.astro";
+import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
+import ComparisonSplit from "../components/viz/ComparisonSplit.astro";
 import Base from "../layouts/Base.astro";
 import PriceCard from "../components/PriceCard.astro";
 import PhotoSlot from "../components/viz/PhotoSlot.astro";
@@ -140,7 +141,7 @@ const comparisonRows = [
   <!-- Mechanism -->
   <SectionHeading title="How MT-2 Works" id="mechanism" subtitle="Melanocortin receptor agonism in plain language." />
 
-  <ReceptorFigure />
+  <ReceptorSchematic />
 
   <div class="grid md:grid-cols-2 gap-5">
     <div class="card prose text-sand-muted text-sm leading-relaxed space-y-3">
@@ -208,6 +209,7 @@ const comparisonRows = [
 
   <!-- Comparison -->
   <SectionHeading title="MT-1 vs MT-2" id="comparison" subtitle="Two melanocortin peptides, different receptor profiles." />
+  <ComparisonSplit />
   <ComparisonTable rows={comparisonRows} />
   <p class="mt-4 text-center">
     <a href="/mt-1-vs-mt-2" class="text-hot underline underline-offset-2 text-sm">Full comparison &rarr;</a>

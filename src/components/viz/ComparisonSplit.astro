@@ -1,0 +1,17 @@
+---
+import ReceptorNode from "./ReceptorNode.astro";
+interface Props { labels?: [string, string] }
+const { labels = ["MT-1", "MT-2"] } = Astro.props;
+const id = crypto.randomUUID();
+---
+<svg class="block w-full mx-auto max-w-md mb-4" viewBox="0 0 280 72" role="img" aria-labelledby={id} aria-describedby={id+"-desc"}>
+  <title id={id}>{labels.join(" and ")} receptor profiles</title>
+  <desc id={id+"-desc"}>One highlighted receptor represents MC1R selectivity. Four highlighted receptors represent the broader MT-2 profile detailed in the table.</desc>
+  <path d="M140 7v56" stroke="var(--diagram-muted)" opacity=".5"/>
+  {labels.map((label, panel) => <g>
+    <text x={70+panel*140} y="22" text-anchor="middle" font-size="14" fill="var(--diagram-ink)">{label}</text>
+    {[0,1,2,3].map(i => <g opacity={panel || i===0 ? 1 : .4}>
+      <ReceptorNode x={22+panel*140+i*32} y={48} scale={.64} active={panel===1 || i===0}/>
+    </g>)}
+  </g>)}
+</svg>
