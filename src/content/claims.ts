@@ -1,0 +1,37 @@
+import type { references } from "./references";
+
+const approvals = [
+  { region: "US", agency: "FDA", year: 2019, url: "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/210797Orig1s000Approv.pdf" },
+  { region: "EU", agency: "EMA", year: 2014, url: "https://www.ema.europa.eu/en/medicines/human/EPAR/scenesse" },
+  { region: "AU", agency: "TGA", year: 2020, url: "https://www.tga.gov.au/resources/artg/327947" },
+] as const;
+
+export const REGULATORY = {
+  afamelanotide: { brand: "Scenesse", indication: "EPP", approvals },
+  mt2: { status: "Not approved by any regulatory agency" },
+} as const;
+
+const { brand, indication } = REGULATORY.afamelanotide;
+export const regulatoryRow = {
+  aspect: "Regulatory status",
+  mt1: `Approved as ${brand} (${approvals.map(a => a.region).join(", ")}) for ${indication}`,
+  mt2: REGULATORY.mt2.status,
+};
+
+export const FORMAT_COST: { value: boolean | null; note: string } = {
+  value: null,
+  note: "Comparable catalog prices for the smaller formats have not been verified.",
+};
+
+export const SUBJECT_COUNT: { value: number | null; verified: boolean } = {
+  value: null,
+  verified: false,
+};
+
+export const PMIDS = {
+  dorr1996: "8637402",
+  levine1991: "1658407",
+  dorr2004: "15262693",
+  wessells1998: "9679884",
+  wessells2000: "11035391",
+} as const satisfies Record<keyof typeof references, string>;

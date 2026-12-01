@@ -3,7 +3,7 @@ export interface Reference {
   citation: string;
 }
 
-export const references: Record<string, Reference> = {
+export const references = {
   dorr1996: {
     key: "dorr1996",
     citation:
@@ -29,9 +29,9 @@ export const references: Record<string, Reference> = {
     citation:
       'Wessells H, Levine N, Hadley ME, et al. "Melanocortin receptor agonists, penile erection, and sexual motivation: human studies with Melanotan II." Int J Impot Res. 2000;12 Suppl 4:S74-S79.',
   },
-};
+} satisfies Record<string, Reference>;
 
-export function cite(...keys: string[]): Reference[] {
+export function cite(...keys: (keyof typeof references)[]): Reference[] {
   return keys.map((k) => {
     const ref = references[k];
     if (!ref) throw new Error(`Unknown reference key: ${k}`);

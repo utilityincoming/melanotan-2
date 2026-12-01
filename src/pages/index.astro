@@ -1,4 +1,5 @@
 ---
+import { REGULATORY, regulatoryRow, PMIDS, SUBJECT_COUNT } from "../content/claims";
 import { money } from "../lib/format";
 import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
 import ComparisonSplit from "../components/viz/ComparisonSplit.astro";
@@ -84,7 +85,7 @@ const comparisonRows = [
   { aspect: "Tanning potency", mt1: "Moderate", mt2: "High \u2014 ~1,000\u00d7 \u03b1-MSH at MC1R" },
   { aspect: "Erectile effect", mt1: "None reported", mt2: "Documented (Wessells 1998)" },
   { aspect: "Appetite effect", mt1: "Minimal", mt2: "Appetite suppression (MC4R)" },
-  { aspect: "Regulatory status", mt1: "Approved (EU/AU as Scenesse)", mt2: "Not approved" },
+  regulatoryRow,
   { aspect: "Half-life", mt1: "~30 min", mt2: "~30\u201360 min (subcutaneous)" },
 ];
 ---
@@ -116,8 +117,8 @@ const comparisonRows = [
 
     <p class="mt-5 text-sand-muted text-base md:text-lg prose text-balance">
       This 10 mg vial contains lyophilized Melanotan 2 for laboratory research.
-      In a phase I pilot study, researchers measured increased pigmentation in two participants
-      <a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/8637402/">(Dorr et al., 1996)</a>.
+      In a phase I pilot study{SUBJECT_COUNT.verified ? ` of ${SUBJECT_COUNT.value} participants` : ""}, researchers observed increased pigmentation
+      <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>(Dorr et al., 1996)</a>.
     </p>
 
     <!-- Quick stats strip -->
@@ -270,7 +271,7 @@ const comparisonRows = [
       <span class="block mt-0.5">Safety data spans months, not years. No carcinogenicity or reproductive toxicity studies exist.</span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
-      <strong class="text-sand">Not FDA approved.</strong>
+      <strong class="text-sand">{REGULATORY.mt2.status}.</strong>
       <span class="block mt-0.5">Sold for research purposes only. Nothing on this site is medical advice.</span>
     </div>
   </div>

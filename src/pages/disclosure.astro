@@ -1,4 +1,5 @@
 ---
+import { REGULATORY } from "../content/claims";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 
@@ -37,7 +38,7 @@ const description = "See how Amino Club referral links and discount codes work a
     <p>
       Affiliate revenue does not influence content. The side effects page lists every
       documented adverse event. The limitations section on the homepage foregrounds risks.
-      MT-2's lack of FDA approval is stated on every page. Nothing is softened to drive
+      Every page discloses the regulatory status of MT-2: {REGULATORY.mt2.status}. Nothing is softened to drive
       conversions.
     </p>
     <p>Content is written by the site operator. No AI-generated content, no outsourced copy.</p>

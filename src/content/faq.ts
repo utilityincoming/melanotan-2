@@ -1,3 +1,5 @@
+import { REGULATORY, regulatoryRow } from "./claims";
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -7,12 +9,12 @@ export const faqItems: FaqItem[] = [
   {
     question: "What is Melanotan 2?",
     answer:
-      "Melanotan 2 (MT-2) is a synthetic analogue of alpha-melanocyte-stimulating hormone (\u03b1-MSH). It binds to melanocortin receptors, primarily MC1R, stimulating melanogenesis\u2014the production of eumelanin in the skin. MT-2 was developed at the University of Arizona and studied in clinical trials throughout the 1990s and early 2000s. It is sold for research purposes only and is not approved by the FDA for human use.",
+      `Melanotan 2 (MT-2) is a synthetic analogue of alpha-melanocyte-stimulating hormone (\u03b1-MSH). It binds to melanocortin receptors, primarily MC1R, stimulating melanogenesis\u2014the production of eumelanin in the skin. MT-2 was developed at the University of Arizona and studied in clinical trials throughout the 1990s and early 2000s. It is sold for research purposes only. Regulatory status: ${REGULATORY.mt2.status}.`,
   },
   {
     question: "Is Melanotan 2 legal?",
     answer:
-      "In the United States, MT-2 is not FDA-approved and is sold for research use only. It is not a scheduled substance at the federal level. Regulations vary by jurisdiction. Purchasers are responsible for understanding the laws in their location.",
+      `MT-2 regulatory status: ${REGULATORY.mt2.status}. In the United States it is sold for research use only. It is not a scheduled substance at the federal level. Regulations vary by jurisdiction. Purchasers are responsible for understanding the laws in their location.`,
   },
   {
     question: "How is Melanotan 2 administered?",
@@ -47,7 +49,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "What is the difference between Melanotan 1 and Melanotan 2?",
     answer:
-      "Melanotan 1 (afamelanotide) is an MC1R-selective agonist developed primarily for photoprotection in erythropoietic protoporphyria. MT-2 is broader-spectrum, with affinity for MC1R, MC3R, MC4R, and MC5R\u2014producing tanning, appetite effects, and the erectile response absent from MT-1. MT-1 (as Scenesse) has regulatory approval in the EU and Australia; MT-2 does not.",
+      `Melanotan 1 (afamelanotide) is an MC1R-selective agonist developed primarily for photoprotection in erythropoietic protoporphyria. MT-2 is broader-spectrum, with affinity for MC1R, MC3R, MC4R, and MC5R\u2014producing tanning, appetite effects, and the erectile response absent from MT-1. Afamelanotide: ${regulatoryRow.mt1}. MT-2: ${REGULATORY.mt2.status}.`,
   },
   {
     question: "Why is third-party testing important?",
