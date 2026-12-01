@@ -3,18 +3,17 @@ import { SITE_URL } from "../config";
 
 export const prerender = true;
 
-const pages = [
-  { path: "", priority: 1.0, changefreq: "weekly" as const },
-  { path: "protocol", priority: 0.9, changefreq: "monthly" as const },
-  { path: "mt-1-vs-mt-2", priority: 0.9, changefreq: "monthly" as const },
-  { path: "side-effects", priority: 0.9, changefreq: "monthly" as const },
-  { path: "cost-per-dose", priority: 0.9, changefreq: "monthly" as const },
-  { path: "testing-and-coa", priority: 0.8, changefreq: "monthly" as const },
-  { path: "faq", priority: 0.8, changefreq: "monthly" as const },
-  { path: "about", priority: 0.5, changefreq: "yearly" as const },
-  { path: "disclosure", priority: 0.5, changefreq: "yearly" as const },
-  { path: "privacy", priority: 0.5, changefreq: "yearly" as const },
-];
+const reviews = import.meta.glob<string>("./*.astro", { eager: true, import: "lastReviewed" });
+const core = new Set(["protocol", "cost-per-dose"]);
+const legal = new Set(["privacy", "disclosure"]);
+const pages = Object.entries(reviews)
+  .filter(([file]) => file !== "./404.astro")
+  .map(([file, lastReviewed]) => {
+    const slug = file.slice(2, -".astro".length);
+    const path = slug === "index" ? "" : slug;
+    const priority = !path ? "1.0" : core.has(path) ? "0.8" : legal.has(path) ? "0.3" : "0.6";
+    return { path, lastReviewed, priority };
+  });
 
 function xmlEscape(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -24,7 +23,7 @@ const urlset = pages
   .map(
     (p) => `  <url>
     <loc>${xmlEscape(`${SITE_URL}/${p.path ? p.path + "/" : ""}`)}</loc>
-    <changefreq>${p.changefreq}</changefreq>
+    <lastmod>${p.lastReviewed}</lastmod>
     <priority>${p.priority}</priority>
   </url>`
   )

@@ -2,6 +2,7 @@
 import { protocolEvidence } from "../content/study-findings";
 import { PMIDS, REGULATORY } from "../content/claims";
 import ProvenanceBlock from "../components/ProvenanceBlock.astro";
+import ReviewDate from "../components/ReviewDate.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import SyringeRuler from "../components/viz/SyringeRuler.astro";
@@ -16,10 +17,12 @@ const volumeMl = 2;
 const concentrationMgPerMl = 10 / volumeMl;
 const mcgPerU100Unit = concentrationMgPerMl * 1000 / 100;
 
+export const lastReviewed = "2026-11-30";
 ---
 
-<Base title={title} description={description} ogSlug="protocol">
+<Base lastReviewed={lastReviewed} title={title} description={description} ogSlug="protocol">
   <h1>Melanotan 2 Research Protocols</h1>
+  <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg">
     The concentration example below explains the units used on this page. MT-2 regulatory status: {REGULATORY.mt2.status}. Early studies do not establish a dosing schedule for personal use.
   </p>

@@ -1,0 +1,5 @@
+---
+interface Props { date: string }
+const { date } = Astro.props;
+---
+<p class="mt-2 text-sm text-sand-muted">Last reviewed <time datetime={date}>{date}</time></p>
