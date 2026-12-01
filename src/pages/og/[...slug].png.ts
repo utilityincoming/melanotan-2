@@ -1,11 +1,23 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { Resvg } from "@resvg/resvg-js";
 
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import VialIllustration from "../../components/viz/VialIllustration.astro";
 import satori from "satori";
 import { readFileSync } from "node:fs";
 import { palette } from "../../lib/brand";
 
 const font = readFileSync("src/assets/fraunces-og.woff");
+
+// Render the homepage artwork once and resolve CSS tokens for the standalone PNG.
+async function renderVial() {
+  const container = await AstroContainer.create();
+  const markup = await container.renderToString(VialIllustration, { props: { decorative: true } });
+  return markup.replace(/var\(--color-([a-z-]+)\)/g, (_, name) => palette(name))
+    .replace("<svg ", '<svg x="710" y="28" width="490" height="570" ');
+}
+
+let vial: Promise<string> | undefined;
 
 export const prerender = true;
 
@@ -66,13 +78,15 @@ export const GET: APIRoute = async ({ params }) => {
         justifyContent: "space-between", padding: 72, backgroundColor: palette("ink") },
       children: [
         line("melanotan-2.com", 28, "bronze"),
-        { type: "div", props: { style: { display: "flex", flexDirection: "column", gap: 24 },
+        { type: "div", props: { style: { display: "flex", flexDirection: "column", gap: 24, width: 690 },
           children: [line(meta.title, 64, "sand"), line(meta.subtitle, 30, "sand-muted")] } },
         line("Research Use Only", 24, "bronze"),
       ],
     },
   }, { width: 1200, height: 630, fonts: [{ name: "Fraunces", data: font, weight: 400 }] });
-  return new Response(new Uint8Array(new Resvg(svg).render().asPng()), {
+  vial ??= renderVial();
+  const illustrated = svg.replace("</svg>", (await vial) + "</svg>");
+  return new Response(new Uint8Array(new Resvg(illustrated).render().asPng()), {
     headers: { "Content-Type": "image/png" },
   });
 };
