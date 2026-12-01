@@ -1,0 +1,18 @@
+---
+// Trust signals displayed as a horizontal strip
+const items = [
+  { label: "Third-party tested", detail: "HPLC + MS verified" },
+  { label: "Published research", detail: "5 peer-reviewed studies" },
+  { label: "20% off", detail: "Code MELANOTAN" },
+  { label: "No prescription", detail: "Research purchase" },
+];
+---
+
+<div class="flex flex-wrap justify-center gap-6 py-6 border-y hairline my-10 text-center">
+  {items.map((item) => (
+    <div class="min-w-[120px]">
+      <p class="text-hot font-semibold text-sm">{item.label}</p>
+      <p class="text-sand-muted text-xs mt-0.5">{item.detail}</p>
+    </div>
+  ))}
+</div>

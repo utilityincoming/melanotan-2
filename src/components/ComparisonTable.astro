@@ -1,0 +1,30 @@
+---
+export interface ComparisonRow {
+  aspect: string;
+  mt1: string;
+  mt2: string;
+}
+
+const { rows } = Astro.props;
+---
+
+<div class="overflow-x-auto">
+  <table class="w-full text-sm text-left">
+    <thead class="border-b hairline">
+      <tr>
+        <th class="py-3 pr-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Aspect</th>
+        <th class="py-3 px-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Melanotan 1</th>
+        <th class="py-3 pl-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Melanotan 2</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row: ComparisonRow) => (
+        <tr class="border-b hairline">
+          <td class="py-3 pr-4 text-sand font-medium">{row.aspect}</td>
+          <td class="py-3 px-4">{row.mt1}</td>
+          <td class="py-3 pl-4">{row.mt2}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,17 @@
+---
+import { affiliateUrl } from "../config";
+const visible = Astro.props.visible ?? false;
+const label = Astro.props.label ?? "Get Melanotan 2";
+const source = Astro.props.source ?? "sticky-bar";
+---
+
+<div class:list={["sticky-bar", { visible }]}>
+  <a
+    href={affiliateUrl(source)}
+    rel="sponsored noopener"
+    target="_blank"
+    class="flex items-center justify-center gap-2 bg-bronze text-ink font-semibold rounded-md px-6 py-3 text-base hover:bg-hot transition-colors glow-cta w-full max-w-md mx-auto"
+  >
+    {label}
+  </a>
+</div>

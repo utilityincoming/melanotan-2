@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+
+const title = "Affiliate Disclosure — Melanotan-2 Reference";
+const description = "Affiliate disclosure: Melanotan-2 Reference earns commissions on Amino Club purchases via affiliate links. Full transparency. Research use only.";
+---
+
+<Base title={title} description={description} ogSlug="disclosure">
+  <h1>Affiliate Disclosure</h1>
+  <p class="mt-3 text-sand-muted text-lg">Full transparency about how this site earns revenue.</p>
+
+  <SectionHeading title="Affiliate Relationship" id="relationship" />
+  <div class="text-sand-muted leading-relaxed space-y-3">
+    <p>
+      Melanotan-2 Reference participates in the Amino Club affiliate program. When you click
+      an affiliate link on this site and make a purchase, this site receives a commission at
+      no additional cost to you.
+    </p>
+    <p>
+      Every outbound link to Amino Club is marked with <code>rel="sponsored"</code> per FTC
+      guidelines. No link to Amino Club is disguised or unlabeled.
+    </p>
+  </div>
+
+  <SectionHeading title="No Other Affiliations" id="none" />
+  <div class="text-sand-muted leading-relaxed space-y-3">
+    <p>
+      Amino Club is the only supplier linked from this site. No other peptide vendors,
+      supplement companies, or product manufacturers compensate this site in any way.
+    </p>
+    <p>This site does not accept paid guest posts, sponsored content, or product placements.</p>
+  </div>
+
+  <SectionHeading title="Editorial Independence" id="independence" />
+  <div class="text-sand-muted leading-relaxed space-y-3">
+    <p>
+      Affiliate revenue does not influence content. The side effects page lists every
+      documented adverse event. The limitations section on the homepage foregrounds risks.
+      MT-2's lack of FDA approval is stated on every page. Nothing is softened to drive
+      conversions.
+    </p>
+    <p>Content is written by the site operator. No AI-generated content, no outsourced copy.</p>
+  </div>
+</Base>

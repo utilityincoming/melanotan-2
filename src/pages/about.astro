@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+
+const title = "About Melanotan-2 Reference";
+const description = "About Melanotan-2 Reference: an independent, evidence-based resource on Melanotan 2 research. No hype, no medical advice. Research use only.";
+---
+
+<Base title={title} description={description} ogSlug="about">
+  <h1>About This Site</h1>
+  <p class="mt-3 text-sand-muted text-lg max-w-2xl">
+    An independent reference for Melanotan 2 research. No hype. No medical advice. Research use only.
+  </p>
+
+  <SectionHeading title="What This Site Is" id="what" />
+  <div class="text-sand-muted leading-relaxed space-y-3">
+    <p>
+      Melanotan-2 Reference aggregates published clinical data on Melanotan 2 in one place:
+      dosing protocols from Dorr 1996, side effect data from Levine 1991 and Wessells 1998,
+      tanning response data from Dorr 2004, and receptor pharmacology from the primary
+      literature.
+    </p>
+    <p>
+      Every factual claim links to a specific published reference. Numbers are computed from
+      a single configuration source. Affiliate links are disclosed. There is no hidden
+      sponsorship, no ghostwritten content, and no incentive to minimize risks.
+    </p>
+  </div>
+
+  <SectionHeading title="What This Site Is Not" id="not" />
+  <div class="text-sand-muted leading-relaxed space-y-3">
+    <ul class="list-disc ml-5 space-y-2">
+      <li>Not medical advice. Nothing here should inform a healthcare decision.</li>
+      <li>Not a store. There is no cart, no checkout, no inventory.</li>
+      <li>Not a recommendation to use MT-2. The peptide is not FDA approved.</li>
+      <li>Not comprehensive. Clinical data is limited to ~100 subjects across five published trials.</li>
+    </ul>
+  </div>
+
+  <SectionHeading title="Affiliate Disclosure" id="disclosure" />
+  <div class="text-sand-muted leading-relaxed space-y-3">
+    <p>
+      Links to Amino Club are affiliate links. If you purchase through these links, this site
+      receives a commission at no additional cost to you. Amino Club is the only linked
+      supplier. No other suppliers, peptides, or products are promoted.
+    </p>
+    <p>
+      Full disclosure: <a href="/disclosure" class="text-hot underline underline-offset-2">Affiliate Disclosure page</a>.
+    </p>
+  </div>
+
+  <SectionHeading title="References" id="references" />
+  <div class="text-sand-muted text-sm leading-relaxed space-y-2">
+    <p>Dorr RT, Lines R, Levine N, et al. Life Sci. 1996;58(20):1777-1784.</p>
+    <p>Levine N, Sheftel SN, Eytan T, et al. JAMA. 1991;266(19):2730-2736.</p>
+    <p>Dorr RT, Ertl G, Levine N, et al. Arch Dermatol. 2004;140(7):827-835.</p>
+    <p>Wessells H, Fuciarelli K, Hansen J, et al. J Urol. 1998;160(2):389-393.</p>
+    <p>Wessells H, Levine N, Hadley ME, et al. Int J Impot Res. 2000;12 Suppl 4:S74-S79.</p>
+  </div>
+</Base>

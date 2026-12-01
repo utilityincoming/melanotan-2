@@ -1,0 +1,219 @@
+---
+import Base from "../layouts/Base.astro";
+import PriceCard from "../components/PriceCard.astro";
+import TrustBar from "../components/TrustBar.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Timeline from "../components/Timeline.astro";
+import DoseTable from "../components/DoseTable.astro";
+import SideEffectTable from "../components/SideEffectTable.astro";
+import ComparisonTable from "../components/ComparisonTable.astro";
+import FaqList from "../components/FaqList.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import CodeCopy from "../components/CodeCopy.astro";
+import { faqItems } from "../content/faq";
+import {
+  PRICE_LIST,
+  DISCOUNT_PCT,
+  NET_PRICE,
+  DISCOUNT_CODE,
+  DOSES_PER_VIAL,
+  DOSE_MCG,
+  COST_PER_DOSE,
+} from "../config";
+
+const title = "Melanotan 2 10mg — Research Reference & Pricing";
+const description =
+  "Melanotan 2 10mg research peptide: dosing protocols, side effects, cost-per-dose calculator, and third-party testing standards. Published clinical data, no hype.";
+
+const timingEvents = [
+  {
+    date: "1980s",
+    title: "α-MSH analogues synthesized",
+    description:
+      "University of Arizona researchers develop superpotent cyclic melanotropic peptide analogues. (Dorr 1996)",
+  },
+  {
+    date: "1991",
+    title: "First human tanning study",
+    description:
+      "Levine et al. demonstrate skin tanning from subcutaneous synthetic melanotropin in 28 male subjects. JAMA publishes the results. (Levine 1991)",
+  },
+  {
+    date: "1996",
+    title: "MT-2 Phase I trial",
+    description:
+      "Dorr et al. publish the first Phase I clinical study, documenting tanning, side effects, and dose-response. (Dorr 1996)",
+  },
+  {
+    date: "1998",
+    title: "Erectile effect documented",
+    description:
+      "Wessells et al. publish a double-blind, placebo-controlled crossover study demonstrating MT-2-initiated erections. (Wessells 1998)",
+  },
+  {
+    date: "2004",
+    title: "MT-2 + UV synergy study",
+    description:
+      "Dorr et al. show UV exposure significantly amplifies MT-2-induced tanning. (Dorr 2004)",
+  },
+];
+
+const doseRows = [
+  { phase: "Loading", dose: `${DOSE_MCG}–500 mcg`, frequency: "Daily", duration: "2–4 weeks" },
+  { phase: "Maintenance", dose: `${DOSE_MCG}–500 mcg`, frequency: "2–3× per week", duration: "Ongoing" },
+];
+
+const sideEffectRows = [
+  { effect: "Facial flushing", frequency: "Common", notes: "Onset 10–20 min post-injection; transient" },
+  { effect: "Nausea", frequency: "Dose-dependent", notes: "Typically resolves after first week" },
+  { effect: "Appetite suppression", frequency: "Common", notes: "MC4R-mediated; variable intensity" },
+  { effect: "Spontaneous erections", frequency: "~80% of male subjects", notes: "Wessells 1998; onset 1–5 hrs post-dose" },
+  { effect: "Yawning / stretching", frequency: "Common", notes: "Transient, early in protocol" },
+  { effect: "Darkening of nevi", frequency: "Common", notes: "Existing moles; monitor for changes" },
+  { effect: "New or changing nevi", frequency: "Uncommon", notes: "Discontinue; dermatology evaluation" },
+];
+
+const comparisonRows = [
+  { aspect: "Receptor affinity", mt1: "MC1R-selective", mt2: "MC1R, MC3R, MC4R, MC5R" },
+  { aspect: "Tanning potency", mt1: "Moderate", mt2: "High — ~1,000× α-MSH at MC1R" },
+  { aspect: "Erectile effect", mt1: "None reported", mt2: "Documented (Wessells 1998)" },
+  { aspect: "Appetite effect", mt1: "Minimal", mt2: "Appetite suppression (MC4R)" },
+  { aspect: "Regulatory status", mt1: "Approved (EU/AU as Scenesse)", mt2: "Not approved" },
+  { aspect: "Half-life", mt1: "~30 min", mt2: "~30–60 min (subcutaneous)" },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  schema={{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description: description,
+    about: { "@type": "Thing", name: "Melanotan 2" },
+  }}
+>
+  <!-- Hero -->
+  <section data-hero class="pt-8 pb-12">
+    <h1 class="text-balance">
+      Melanotan 2 10mg: <span class="text-hot">${NET_PRICE}</span> per vial
+    </h1>
+    <p class="mt-4 text-sand-muted text-lg max-w-2xl text-balance">
+      A synthetic α-MSH analogue studied in five peer-reviewed human trials. Broad
+      melanocortin receptor agonism. Published data on tanning, dosing, and side effects.
+      Research use only.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <AffiliateCta source="hero" label="Buy from Amino Club" size="lg" />
+      <CodeCopy code={DISCOUNT_CODE} />
+    </div>
+    <p class="mt-2 text-sand-muted text-xs">
+      List price ${PRICE_LIST} &middot; {DISCOUNT_PCT}% off with code{" "}
+      <code class="text-hot font-mono">{DISCOUNT_CODE}</code> &middot; ${COST_PER_DOSE}/dose
+    </p>
+  </section>
+
+  <PriceCard />
+  <TrustBar />
+
+  <!-- Mechanism -->
+  <SectionHeading title="How MT-2 Works" id="mechanism" subtitle="Melanocortin receptor agonism in plain language." />
+  <div class="text-sand-muted leading-relaxed space-y-4">
+    <p>
+      Melanotan 2 is a cyclic heptapeptide analogue of α-MSH. It binds to melanocortin
+      receptors MC1R, MC3R, MC4R, and MC5R. Each receptor produces distinct downstream effects.
+    </p>
+    <p>
+      MC1R activation on melanocytes triggers cAMP-dependent melanogenesis — the production of
+      eumelanin, the dark pigment responsible for tanning. Dorr 1996 confirmed dose-dependent
+      skin darkening in human subjects within the first week of subcutaneous administration.
+    </p>
+    <p>
+      MC4R activation produces two documented effects: appetite suppression and spontaneous
+      penile erections. Wessells 1998 demonstrated ~80% of male subjects experienced erections
+      within 1–5 hours of administration.
+    </p>
+    <p>
+      MT-2's broad receptor profile distinguishes it from Melanotan 1 (afamelanotide), which
+      is MC1R-selective and lacks the erectile and appetite effects.
+    </p>
+  </div>
+
+  <SectionHeading title="Why the 10 mg Vial Is Standard" id="why-10mg" />
+  <div class="text-sand-muted leading-relaxed space-y-4">
+    <p>
+      A 10 mg lyophilized vial yields {DOSES_PER_VIAL} doses at {DOSE_MCG} mcg each — roughly
+      5–6 weeks of daily loading-phase administration. At 2–3 injections per week, a single
+      vial lasts 3–4 months.
+    </p>
+    <p>
+      The calculated cost per {DOSE_MCG} mcg dose from a 10 mg vial is ${COST_PER_DOSE} at
+      the discounted net price of ${NET_PRICE}.
+    </p>
+  </div>
+
+  <SectionHeading title="Research Timeline" id="timeline" subtitle="Key publications in MT-2 research history." />
+  <Timeline events={timingEvents} />
+
+  <SectionHeading title="Dosing Protocol" id="protocol" subtitle="Derived from published clinical protocols. Not medical guidance." />
+  <DoseTable rows={doseRows} />
+  <div class="mt-6 flex justify-center">
+    <AffiliateCta source="protocol-home" label={`Buy from Amino Club — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
+  </div>
+
+  <SectionHeading title="Documented Side Effects" id="side-effects" subtitle="From clinical trials. Not exhaustive." />
+  <SideEffectTable rows={sideEffectRows} />
+  <p class="mt-4 text-sand-muted text-sm">
+    Sources: <a href="/side-effects" class="text-hot underline underline-offset-2">Full side effects page</a> &middot; Dorr 1996, Levine 1991, Wessells 1998
+  </p>
+
+  <SectionHeading title="MT-1 vs MT-2" id="comparison" subtitle="Two melanocortin peptides, different receptor profiles." />
+  <ComparisonTable rows={comparisonRows} />
+  <p class="mt-4 text-center">
+    <a href="/mt-1-vs-mt-2" class="text-hot underline underline-offset-2 text-sm">Full comparison &rarr;</a>
+  </p>
+
+  <SectionHeading title="Supplier Quality &amp; Testing" id="quality" />
+  <div class="text-sand-muted leading-relaxed space-y-4">
+    <p>
+      Research peptides are not regulated as pharmaceuticals. Identity and purity verification
+      requires independent third-party analysis. HPLC confirms peptide content and purity. Mass
+      spectrometry confirms molecular weight and structural identity.
+    </p>
+    <p>
+      A certificate of analysis should accompany every batch. Without one, the contents of a
+      vial are unverified.
+    </p>
+    <p>
+      <a href="/testing-and-coa" class="text-hot underline underline-offset-2">Read the testing &amp; COA guide &rarr;</a>
+    </p>
+  </div>
+
+  <SectionHeading title="Limitations &amp; Honest Caveats" id="limitations" />
+  <div class="text-sand-muted leading-relaxed space-y-3">
+    <p>MT-2 is not a substitute for sun protection. It does not prevent UV damage.</p>
+    <p>The tanning effect is significantly weaker without UV exposure (Dorr 2004).</p>
+    <p>Nausea and flushing are real and dose-dependent. They typically attenuate after the first week.</p>
+    <p>Existing moles commonly darken. New or changing nevi require dermatological evaluation.</p>
+    <p>No long-term safety data exists beyond published trial periods (months, not years).</p>
+    <p>MT-2 is not FDA approved. Nothing on this site is medical advice.</p>
+  </div>
+
+  <SectionHeading title="Frequently Asked Questions" id="faq" />
+  <FaqList items={faqItems.slice(0, 5)} />
+  <p class="mt-4 text-center">
+    <a href="/faq" class="text-hot underline underline-offset-2 text-sm">See all {faqItems.length} questions &rarr;</a>
+  </p>
+
+  <!-- Final CTA -->
+  <div class="mt-20 text-center py-12 border-t hairline">
+    <h2 class="text-sand">Ready to research?</h2>
+    <p class="mt-2 text-sand-muted text-lg">
+      Melanotan 2 10mg &middot; ${NET_PRICE} with code {DISCOUNT_CODE}
+    </p>
+    <div class="mt-6">
+      <AffiliateCta source="final-cta" label="Buy from Amino Club" size="lg" />
+    </div>
+  </div>
+</Base>

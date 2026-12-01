@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
+---
+
+<Base title="Page Not Found — Melanotan-2 Reference" description="The page you requested was not found.">
+  <div class="py-20 text-center">
+    <h1 class="text-6xl font-bold text-bronze">404</h1>
+    <p class="mt-4 text-sand-muted text-lg">This page doesn't exist.</p>
+    <div class="mt-8 flex flex-col items-center gap-4">
+      <a href="/" class="text-hot underline underline-offset-2">Back to home</a>
+      <AffiliateCta source="404" label={`Buy from Amino Club — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
+    </div>
+  </div>
+</Base>

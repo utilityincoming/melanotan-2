@@ -1,0 +1,79 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ComparisonTable from "../components/ComparisonTable.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
+
+const title = "Melanotan 1 vs Melanotan 2 — Receptor Profile, Effects & Regulatory Status";
+const description = "Melanotan 1 (afamelanotide) vs Melanotan 2: receptor affinity, tanning potency, side effects, and regulatory approval compared. Evidence-based, no marketing.";
+
+const comparisonRows = [
+  { aspect: "Full name", mt1: "Melanotan 1 (afamelanotide, [Nle4, D-Phe7]-α-MSH)", mt2: "Melanotan 2 (cyclic lactam analogue of α-MSH)" },
+  { aspect: "Receptor affinity", mt1: "MC1R-selective", mt2: "MC1R, MC3R, MC4R, MC5R" },
+  { aspect: "Tanning mechanism", mt1: "MC1R → cAMP → melanogenesis", mt2: "MC1R → cAMP → melanogenesis (more potent)" },
+  { aspect: "Tanning potency", mt1: "Moderate", mt2: "High — ~1,000× α-MSH at MC1R in vitro" },
+  { aspect: "Erectile effect", mt1: "None (MC1R-selective)", mt2: "Documented in clinical trial (Wessells 1998)" },
+  { aspect: "Appetite suppression", mt1: "Minimal to none", mt2: "Documented; MC4R-mediated" },
+  { aspect: "Half-life (SC)", mt1: "~30 min (afamelanotide implant: 2–4 days)", mt2: "~30–60 min" },
+  { aspect: "Regulatory status", mt1: "Approved as Scenesse (EU, AU) for EPP", mt2: "Not approved by any regulatory agency" },
+  { aspect: "Administration", mt1: "Subcutaneous implant (Scenesse) or injection", mt2: "Subcutaneous injection" },
+  { aspect: "Common side effects", mt1: "Nausea, flushing, injection-site reaction", mt2: "Nausea, flushing, erectile effect, mole darkening" },
+  { aspect: "UV requirement", mt1: "Some effect without UV; amplified by UV", mt2: "Effect significantly weaker without UV (Dorr 2004)" },
+];
+---
+
+<Base title={title} description={description} ogSlug="mt-1-vs-mt-2">
+  <h1>Melanotan 1 vs Melanotan 2</h1>
+  <p class="mt-3 text-sand-muted text-lg max-w-2xl">
+    They share a name but not a receptor profile. MT-1 is an FDA-adjacent drug. MT-2 is a research peptide with a broader — and more side-effect-laden — receptor footprint.
+  </p>
+
+  <SectionHeading title="Side-by-Side Comparison" id="comparison" />
+  <ComparisonTable rows={comparisonRows} />
+
+  <SectionHeading title="Key Differences in Detail" id="details" />
+  <div class="text-sand-muted leading-relaxed space-y-6">
+    <div>
+      <h3 class="text-hot">Receptor Selectivity</h3>
+      <p class="mt-1">
+        MT-1 was engineered for MC1R selectivity. This limits tanning to one pathway and avoids
+        the MC4R-mediated effects. MT-2's broader profile is more potent for tanning — but the
+        MC4R agonism introduces appetite suppression and the erectile response. Whether this is a
+        feature or a side effect depends on the research context.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-hot">Regulatory Pathway</h3>
+      <p class="mt-1">
+        Afamelanotide (MT-1) received EMA approval in 2014 and TGA approval in 2016 as Scenesse,
+        an orphan drug for erythropoietic protoporphyria (EPP). An FDA decision is pending.
+        MT-2 has never been submitted for regulatory approval. Its development was abandoned
+        after Phase I/II trials. MT-2 is sold as a research chemical, not a drug candidate.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-hot">Safety Data</h3>
+      <p class="mt-1">
+        MT-1 (afamelanotide) has safety data from Phase III trials and post-marketing
+        surveillance totaling thousands of patient-years. MT-2 has Phase I/II data from fewer
+        than 100 subjects across published trials. No long-term safety data exists for MT-2.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-hot">Which Is "Better"?</h3>
+      <p class="mt-1">
+        "Better" depends on the endpoint. If the goal is tanning with minimal off-target effects,
+        MT-1's selectivity is cleaner. If the goal is maximal tanning potency and the appetite
+        and erectile effects are tolerated or desired in the research protocol, MT-2's broader
+        profile may be relevant. MT-1's regulatory status makes it less accessible outside
+        clinical channels. MT-2's research-chemical status makes it widely available but
+        unregulated — third-party testing is essential.
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-12 flex justify-center">
+    <AffiliateCta source="comparison" label={`Buy MT-2 — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="lg" />
+  </div>
+</Base>

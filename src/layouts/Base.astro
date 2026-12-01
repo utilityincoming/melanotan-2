@@ -1,0 +1,126 @@
+---
+import "../styles/tokens.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import DisclaimerBar from "../components/DisclaimerBar.astro";
+import StickyCta from "../components/StickyCta.astro";
+import { SITE_URL, SITE_NAME } from "../config";
+
+export interface Props {
+  title: string;
+  description: string;
+  ogSlug?: string;
+  canonicalURL?: string;
+  noSticky?: boolean;
+  schema?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  ogSlug = "default",
+  canonicalURL,
+  noSticky = false,
+  schema,
+} = Astro.props;
+
+const pageUrl = canonicalURL ?? new URL(Astro.url.pathname, SITE_URL).href;
+const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Preload fonts -->
+    <link
+      rel="preload"
+      href="/fonts/fraunces-v38-latin-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/fraunces-v38-latin-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Skip link -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-hot focus:text-ink focus:px-4 focus:py-2 focus:rounded">
+      Skip to content
+    </a>
+
+    <DisclaimerBar />
+    <Nav />
+
+    <main id="main-content" class="flex-1 mx-auto max-w-4xl w-full px-4 pt-8 pb-16">
+      <slot />
+    </main>
+
+    <Footer />
+
+    {!noSticky && (
+      <>
+        <StickyCta
+          source="sticky-bottom"
+          visible
+        />
+        <script>
+          // Show sticky bar after 85% of hero scroll
+          const bar = document.querySelector(".sticky-bar");
+          if (bar) {
+            const hero = document.querySelector("[data-hero]");
+            const footer = document.querySelector("footer");
+            const observer = new IntersectionObserver(
+              ([e]) => {
+                if (!e) return;
+                bar.classList.toggle("visible", !e.isIntersecting);
+              },
+              { threshold: 0.15 }
+            );
+            if (hero) observer.observe(hero);
+            if (footer) {
+              new IntersectionObserver(
+                ([e]) => {
+                  if (!e) return;
+                  bar.classList.toggle("visible", !e.isIntersecting);
+                },
+                { rootMargin: "0px 0px 80px 0px" }
+              ).observe(footer);
+            }
+          }
+        </script>
+      </>
+    )}
+  </body>
+</html>

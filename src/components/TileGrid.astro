@@ -1,0 +1,23 @@
+---
+export interface Tile {
+  title: string;
+  body: string;
+  href?: string;
+}
+
+const { tiles, class: className } = Astro.props;
+---
+
+<div class:list={["grid gap-4 sm:grid-cols-2 lg:grid-cols-3", className]}>
+  {tiles.map((tile: Tile) => (
+    <div class="card">
+      <h3 class="text-hot">{tile.title}</h3>
+      <p class="mt-2 text-sand-muted text-sm leading-relaxed">{tile.body}</p>
+      {tile.href && (
+        <a href={tile.href} class="inline-block mt-3 text-hot text-sm hover:underline underline-offset-2">
+          Learn more &rarr;
+        </a>
+      )}
+    </div>
+  ))}
+</div>

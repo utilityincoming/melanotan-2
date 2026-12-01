@@ -1,0 +1,36 @@
+---
+const pages = [
+  { href: "/", label: "Home" },
+  { href: "/protocol", label: "Protocol" },
+  { href: "/mt-1-vs-mt-2", label: "MT-1 vs MT-2" },
+  { href: "/side-effects", label: "Side Effects" },
+  { href: "/cost-per-dose", label: "Cost" },
+  { href: "/testing-and-coa", label: "Testing & COA" },
+  { href: "/faq", label: "FAQ" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="w-full border-b hairline" aria-label="Main navigation">
+  <div class="mx-auto max-w-4xl px-4 py-3 flex items-center justify-between">
+    <a href="/" class="text-sand font-[Fraunces] text-lg font-semibold tracking-tight">
+      Melanotan-2
+    </a>
+    <div class="flex items-center gap-5 text-sm">
+      {pages.map((p) => (
+        <a
+          href={p.href}
+          class:list={[
+            "transition-colors hover:text-hot",
+            currentPath === p.href
+              ? "text-hot font-medium"
+              : "text-sand-muted",
+          ]}
+        >
+          {p.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</nav>

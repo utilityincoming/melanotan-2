@@ -1,0 +1,33 @@
+---
+export interface DoseRow {
+  phase: string;
+  dose: string;
+  frequency: string;
+  duration: string;
+}
+
+const { rows } = Astro.props;
+---
+
+<div class="overflow-x-auto">
+  <table class="w-full text-sm text-left">
+    <thead class="border-b hairline">
+      <tr>
+        <th class="py-3 pr-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Phase</th>
+        <th class="py-3 px-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Dose</th>
+        <th class="py-3 px-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Frequency</th>
+        <th class="py-3 pl-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Duration</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row: DoseRow) => (
+        <tr class="border-b hairline">
+          <td class="py-3 pr-4 text-sand font-medium">{row.phase}</td>
+          <td class="py-3 px-4">{row.dose}</td>
+          <td class="py-3 px-4">{row.frequency}</td>
+          <td class="py-3 pl-4">{row.duration}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

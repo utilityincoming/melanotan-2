@@ -1,0 +1,40 @@
+export interface Reference {
+  key: string;
+  citation: string;
+}
+
+export const references: Record<string, Reference> = {
+  dorr1996: {
+    key: "dorr1996",
+    citation:
+      'Dorr RT, Lines R, Levine N, et al. "Evaluation of melanotan-II, a superpotent cyclic melanotropic peptide in a pilot phase-I clinical study." Life Sci. 1996;58(20):1777-1784.',
+  },
+  levine1991: {
+    key: "levine1991",
+    citation:
+      'Levine N, Sheftel SN, Eytan T, et al. "Induction of skin tanning by subcutaneous administration of a potent synthetic melanotropin." JAMA. 1991;266(19):2730-2736.',
+  },
+  dorr2004: {
+    key: "dorr2004",
+    citation:
+      'Dorr RT, Ertl G, Levine N, et al. "Effects of a superpotent melanotropic peptide in combination with solar UV radiation on tanning of the skin in human volunteers." Arch Dermatol. 2004;140(7):827-835.',
+  },
+  wessells1998: {
+    key: "wessells1998",
+    citation:
+      'Wessells H, Fuciarelli K, Hansen J, et al. "Synthetic melanotropic peptide initiates erections in men with psychogenic erectile dysfunction: double-blind, placebo controlled crossover study." J Urol. 1998;160(2):389-393.',
+  },
+  wessells2000: {
+    key: "wessells2000",
+    citation:
+      'Wessells H, Levine N, Hadley ME, et al. "Melanocortin receptor agonists, penile erection, and sexual motivation: human studies with Melanotan II." Int J Impot Res. 2000;12 Suppl 4:S74-S79.',
+  },
+};
+
+export function cite(...keys: string[]): Reference[] {
+  return keys.map((k) => {
+    const ref = references[k];
+    if (!ref) throw new Error(`Unknown reference key: ${k}`);
+    return ref;
+  });
+}

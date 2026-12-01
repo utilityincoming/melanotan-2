@@ -1,0 +1,30 @@
+---
+export interface SideEffectRow {
+  effect: string;
+  frequency: string;
+  notes: string;
+}
+
+const { rows } = Astro.props;
+---
+
+<div class="overflow-x-auto">
+  <table class="w-full text-sm text-left">
+    <thead class="border-b hairline">
+      <tr>
+        <th class="py-3 pr-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Effect</th>
+        <th class="py-3 px-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Frequency</th>
+        <th class="py-3 pl-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row: SideEffectRow) => (
+        <tr class="border-b hairline">
+          <td class="py-3 pr-4 text-sand font-medium">{row.effect}</td>
+          <td class="py-3 px-4">{row.frequency}</td>
+          <td class="py-3 pl-4 text-sand-muted">{row.notes}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

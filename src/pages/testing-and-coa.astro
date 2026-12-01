@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
+
+const title = "Peptide Testing & Certificate of Analysis (COA) — Third-Party Verification";
+const description = "Why third-party HPLC and mass spectrometry testing matters for research peptides. Certificate of Analysis explained. How to verify your MT-2 vial. Research use only.";
+---
+
+<Base title={title} description={description} ogSlug="testing-and-coa">
+  <h1>Testing &amp; Certificate of Analysis</h1>
+  <p class="mt-3 text-sand-muted text-lg max-w-2xl">
+    Research peptides are not regulated as pharmaceuticals. The only way to verify what's in a vial is third-party analytical testing.
+  </p>
+
+  <SectionHeading title="Why Testing Matters" id="why" />
+  <div class="text-sand-muted leading-relaxed space-y-4">
+    <p>
+      A research peptide supplier ships a vial labeled "Melanotan 2 10mg." Without analytical
+      verification, the vial could contain any of the following:
+    </p>
+    <ul class="list-disc ml-5 space-y-2">
+      <li>Melanotan 2 at the stated purity and mass (the goal).</li>
+      <li>MT-2 at lower purity, with residual solvents or synthesis byproducts.</li>
+      <li>A different peptide entirely (mislabeling or substitution).</li>
+      <li>Degraded peptide from improper storage during transit.</li>
+      <li>Mannitol or other fillers inflating the visible powder mass without active peptide.</li>
+    </ul>
+    <p>
+      A Certificate of Analysis (COA) from an independent third-party laboratory eliminates the
+      guesswork.
+    </p>
+  </div>
+
+  <SectionHeading title="What a COA Contains" id="coa-contents" />
+  <div class="text-sand-muted leading-relaxed space-y-4">
+    <div class="card">
+      <h3 class="text-hot">HPLC Purity</h3>
+      <p class="mt-1 text-sm">
+        High-performance liquid chromatography separates and quantifies the components in a sample.
+        A purity of ≥98% is standard for research-grade peptides. The chromatogram should show a
+        single dominant peak at the expected retention time.
+      </p>
+    </div>
+    <div class="card">
+      <h3 class="text-hot">Mass Spectrometry</h3>
+      <p class="mt-1 text-sm">
+        MS confirms molecular weight. MT-2 has a monoisotopic mass of ~1024.2 Da. The spectrum
+        should show a peak consistent with this value. A mismatch means the peptide is not MT-2.
+      </p>
+    </div>
+    <div class="card">
+      <h3 class="text-hot">Peptide Content</h3>
+      <p class="mt-1 text-sm">
+        HPLC purity tells you how pure the peptide is. Peptide content tells you how much of the
+        powder is actually peptide (vs. water, counterions, or residual TFA). A 98% pure peptide
+        with 80% peptide content means 20% of the mass is not peptide — only 7.84 mg of active
+        MT-2 in a nominal 10 mg vial.
+      </p>
+    </div>
+    <div class="card">
+      <h3 class="text-hot">Residual Solvents &amp; TFA</h3>
+      <p class="mt-1 text-sm">
+        Peptide synthesis uses organic solvents and trifluoroacetic acid (TFA). Residual levels
+        should be below established safety thresholds. A COA should report these values.
+      </p>
+    </div>
+  </div>
+
+  <SectionHeading title="Amino Club Testing" id="amino-club" />
+  <div class="text-sand-muted leading-relaxed space-y-3">
+    <p>
+      Amino Club provides third-party COAs for all listed products. Each batch is tested by
+      an independent laboratory. COAs are publicly available on product pages.
+    </p>
+    <p>
+      If a supplier does not publish batch-specific COAs, or the COA lacks HPLC, MS, and
+      peptide content data, the product is unverified. Period.
+    </p>
+  </div>
+
+  <div class="mt-12 flex justify-center">
+    <AffiliateCta source="testing" label={`Buy from Amino Club — Verified ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="lg" />
+  </div>
+</Base>

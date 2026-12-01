@@ -1,0 +1,77 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import SideEffectTable from "../components/SideEffectTable.astro";
+import AffiliateCta from "../components/AffiliateCta.astro";
+import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
+
+const title = "Melanotan 2 Side Effects — Documented & Expected";
+const description = "Melanotan 2 side effects from published clinical trials: nausea, flushing, erection, mole darkening, appetite suppression. Evidence-based, not alarmist. Research use only.";
+
+const sideEffectRows = [
+  { effect: "Facial flushing", frequency: "Common — majority of subjects", notes: "Onset 10–20 min post-injection. Duration 30–60 min. Caused by peripheral vasodilation. Benign but uncomfortable." },
+  { effect: "Nausea", frequency: "Dose-dependent — 40–60% of subjects", notes: "Typically resolves after 5–7 days of continued use. Antihistamines taken 30 min before injection may reduce severity. Lower starting doses help." },
+  { effect: "Appetite suppression", frequency: "Common", notes: "MC4R-mediated. Some subjects report significant reduction in food intake. Variable; not universal." },
+  { effect: "Spontaneous erections", frequency: "~80% of male subjects", notes: "Onset 1–5 hours post-injection. Duration 1–4 hours in Wessells 1998. Priapism not reported but theoretical. Dose reduction if problematic." },
+  { effect: "Yawning and stretching", frequency: "Common — ~50%", notes: "Transient. Typically occurs within 30 minutes of injection. Mechanism unclear. Subsides after first week." },
+  { effect: "Darkening of existing nevi", frequency: "Common", notes: "Eumelanin deposition in existing melanocytic nevi. Expected effect of MC1R agonism. Monitor for asymmetry, border changes, or diameter increase." },
+  { effect: "New or changing nevi", frequency: "Uncommon — <10% in Dorr 1996", notes: "Any new, changing, or symptomatic nevus during MT-2 use warrants discontinuation and dermatoscopy." },
+  { effect: "Increased libido", frequency: "Variable", notes: "Reported anecdotally. MC4R activation in CNS may contribute. Not systematically studied." },
+  { effect: "Fatigue / lethargy", frequency: "Occasional", notes: "May be secondary to MC4R-mediated CNS effects. Dose-dependent. Typically transient." },
+  { effect: "Injection site reaction", frequency: "Occasional", notes: "Mild erythema, pruritus, or induration at injection site. Rotate sites." },
+];
+---
+
+<Base title={title} description={description} ogSlug="side-effects">
+  <h1>Melanotan 2 Side Effects</h1>
+  <p class="mt-3 text-sand-muted text-lg max-w-2xl">
+    Every side effect listed here comes from published clinical data. No hiding, no sugarcoating. Research use only.
+  </p>
+
+  <SectionHeading title="Complete Side Effect Table" id="table" subtitle="From Dorr 1996, Levine 1991, Wessells 1998, and Dorr 2004." />
+  <SideEffectTable rows={sideEffectRows} />
+
+  <SectionHeading title="What the Data Actually Says" id="data" />
+  <div class="text-sand-muted leading-relaxed space-y-5">
+    <div>
+      <h3 class="text-hot">Nausea Is the Most Common Reason for Discontinuation</h3>
+      <p class="mt-1">
+        In the Dorr 1996 Phase I trial, nausea was dose-dependent and typically resolved after
+        the first week. Three of 10 subjects at the highest dose tier (0.16 mg/kg) withdrew due
+        to gastrointestinal side effects. Starting at {250} mcg and titrating upward over 5–7 days
+        is the most common mitigation strategy.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-hot">The Erectile Response Is Not a "Bonus"</h3>
+      <p class="mt-1">
+        Wessells 1998 documented that ~80% of male subjects experienced drug-induced erections
+        lasting 1–4 hours. While some marketing frames this as a benefit, priapism (erection
+        lasting 4+ hours) is a medical emergency. No cases were reported in the trial, but the
+        sample was small (n=10). Dose reduction is recommended if erections become prolonged.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-hot">Moles Are the Signal, Not the Noise</h3>
+      <p class="mt-1">
+        Existing nevi darken because MT-2 stimulates eumelanin production in melanocytes wherever
+        they cluster. This is expected pharmacology, not an adverse event — but it creates a
+        monitoring burden. Any mole that changes asymmetry, border, color, or diameter during
+        MT-2 use should be evaluated by a dermatologist. MT-2 does not cause melanoma — but it
+        can accelerate the visible presentation of existing melanocytic lesions.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-hot">There Is No Long-Term Data</h3>
+      <p class="mt-1">
+        The longest published human exposure to MT-2 spans months, not years. No carcinogenicity
+        studies exist. No reproductive toxicology exists. The absence of documented long-term harm
+        is not evidence of long-term safety — it is evidence of no long-term data at all.
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-12 flex justify-center">
+    <AffiliateCta source="side-effects" label={`Buy MT-2 — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="lg" />
+  </div>
+</Base>
