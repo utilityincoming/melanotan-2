@@ -1,4 +1,5 @@
 ---
+import { sideEffectRows, uvStudy, erectionFinding } from "../content/study-findings";
 import { FORMAT_COST, REGULATORY, regulatoryRow, PMIDS, SUBJECT_COUNT } from "../content/claims";
 import { money } from "../lib/format";
 import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
@@ -59,9 +60,9 @@ const timingEvents = [
   },
   {
     date: "2004",
-    title: "MT-2 + UV synergy study",
+    title: "MT-1 and UV exposure",
     description:
-      "Dorr et al. show UV exposure significantly amplifies MT-2-induced tanning. (Dorr 2004)",
+      uvStudy,
   },
 ];
 
@@ -70,15 +71,6 @@ const doseRows = [
   { phase: "Maintenance", dose: `${DOSE_MCG}\u2013500 mcg`, frequency: "2\u20133\u00d7 per week", duration: "Ongoing" },
 ];
 
-const sideEffectRows = [
-  { effect: "Facial flushing", frequency: "Common", notes: "Onset 10\u201320 min post-injection; transient" },
-  { effect: "Nausea", frequency: "Dose-dependent", notes: "Typically resolves after first week" },
-  { effect: "Appetite suppression", frequency: "Common", notes: "MC4R-mediated; variable intensity" },
-  { effect: "Spontaneous erections", frequency: "~80% of male subjects", notes: "Wessells 1998; onset 1\u20135 hrs post-dose" },
-  { effect: "Yawning / stretching", frequency: "Common", notes: "Transient, early in protocol" },
-  { effect: "Darkening of nevi", frequency: "Common", notes: "Existing moles; monitor for changes" },
-  { effect: "New or changing nevi", frequency: "Uncommon", notes: "Discontinue; dermatology evaluation" },
-];
 
 const comparisonRows = [
   { aspect: "Receptor affinity", mt1: "MC1R-selective", mt2: "MC1R, MC3R, MC4R, MC5R" },
@@ -116,9 +108,9 @@ const comparisonRows = [
     </div>
 
     <p class="mt-5 text-sand-muted text-base md:text-lg prose text-balance">
-      This 10 mg vial contains lyophilized Melanotan 2 for laboratory research.
-      In a phase I pilot study{SUBJECT_COUNT.verified ? ` of ${SUBJECT_COUNT.value} participants` : ""}, researchers observed increased pigmentation
+      Skin pigmentation increased in two participants in a phase I pilot study{SUBJECT_COUNT.verified ? ` of ${SUBJECT_COUNT.value} volunteers` : ""}
       <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>(Dorr et al., 1996)</a>.
+      This 10 mg vial contains lyophilized Melanotan 2 for laboratory research.
     </p>
 
     <!-- Quick stats strip -->
@@ -154,8 +146,7 @@ const comparisonRows = [
       </h3>
       <p>
         MC1R activation on melanocytes triggers cAMP-dependent melanogenesis — the
-        production of eumelanin, the dark pigment behind tanning. Dorr 1996 confirmed
-        dose-dependent skin darkening within the first week.
+        production of eumelanin, the dark pigment behind tanning. Dorr and colleagues measured pigmentation one week after the study ended.
       </p>
     </div>
     <div class="card prose text-sand-muted text-sm leading-relaxed space-y-3">
@@ -165,8 +156,7 @@ const comparisonRows = [
       </h3>
       <p>
         MC4R activation produces appetite suppression and spontaneous erections.
-        Wessells 1998: ~80% of male subjects experienced erections 1–5 hours
-        post-administration.
+        {erectionFinding}
       </p>
     </div>
   </div>
@@ -207,7 +197,7 @@ const comparisonRows = [
   <SectionHeading title="Documented Side Effects" id="side-effects" subtitle="From clinical trials. Not exhaustive." />
   <SideEffectTable rows={sideEffectRows} />
   <p class="mt-4 text-sand-muted text-sm prose">
-    Sources: <a href="/side-effects" class="text-hot underline underline-offset-2">Full side effects page</a> &middot; Dorr 1996, Levine 1991, Wessells 1998
+    Sources: <a href="/side-effects" class="text-hot underline underline-offset-2">Full side effects page</a> &middot; Dorr 1996 and Wessells 1998
   </p>
 
   <!-- Comparison -->
@@ -252,20 +242,20 @@ const comparisonRows = [
       <span class="block mt-0.5">MT-2 does not prevent UV damage.</span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
-      <strong class="text-sand">UV still required.</strong>
-      <span class="block mt-0.5">The tanning effect is significantly weaker without UV exposure (Dorr 2004).</span>
+      <strong class="text-sand">UV evidence concerns MT-1.</strong>
+      <span class="block mt-0.5">{uvStudy}</span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
-      <strong class="text-sand">Nausea and flushing are real.</strong>
-      <span class="block mt-0.5">Dose-dependent. Usually attenuates after first week. Some discontinue for this reason.</span>
+      <strong class="text-sand">Nausea in human trials.</strong>
+      <span class="block mt-0.5">Participants reported nausea more often after MT-2 than after placebo (Wessells 1998).</span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">Moles change.</strong>
-      <span class="block mt-0.5">Existing nevi commonly darken. New or changing nevi require dermatological evaluation.</span>
+      <span class="block mt-0.5">Have a new or changing mole assessed by a clinician.</span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
-      <strong class="text-sand">No long-term data.</strong>
-      <span class="block mt-0.5">Safety data spans months, not years. No carcinogenicity or reproductive toxicity studies exist.</span>
+      <strong class="text-sand">Long-term safety remains uncertain.</strong>
+      <span class="block mt-0.5">The cited short-term trials cannot establish long-term safety.</span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">{REGULATORY.mt2.status}.</strong>

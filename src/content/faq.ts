@@ -1,3 +1,4 @@
+import { uvStudy } from "./study-findings";
 import { REGULATORY, regulatoryRow } from "./claims";
 
 export interface FaqItem {
@@ -29,12 +30,12 @@ export const faqItems: FaqItem[] = [
   {
     question: "What side effects have been documented?",
     answer:
-      "Clinical trials report facial flushing, nausea (dose-dependent and typically transient), appetite suppression, spontaneous erections in male subjects, yawning and stretching episodes, and darkening of existing nevi (moles). New or changing nevi were observed in a minority of subjects. UV exposure without adequate protection is contraindicated.",
+      "The MT-2 trials reported nausea, yawning, stretching, decreased appetite, erections, and fatigue. Their small samples limit estimates of frequency.",
   },
   {
     question: "Does Melanotan 2 work without UV exposure?",
     answer:
-      "Dorr 2004 demonstrated that MT-2-induced tanning is significantly amplified by UV exposure. While some melanogenesis occurs without UV, the effect is substantially weaker. MT-2 does not eliminate the need for UV protection.",
+      uvStudy,
   },
   {
     question: "How long does a vial last?",
@@ -59,6 +60,6 @@ export const faqItems: FaqItem[] = [
   {
     question: "Does MT-2 cause moles or freckles to appear?",
     answer:
-      "Existing nevi commonly darken during MT-2 research protocols. New or changing nevi have been documented in clinical trials and represent a reason to discontinue use and seek dermatological evaluation. This effect is a known risk and should not be minimized.",
+      "The cited MT-2 studies do not establish how often new moles appear. Have a clinician assess a new or changing mole.",
   },
 ];

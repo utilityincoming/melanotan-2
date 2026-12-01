@@ -1,7 +1,8 @@
 ---
 export interface SideEffectRow {
   effect: string;
-  frequency: string;
+  source: string;
+  pmid: string;
   notes: string;
 }
 
@@ -13,16 +14,16 @@ const { rows } = Astro.props;
     <thead class="border-b hairline">
       <tr>
         <th class="py-3 pr-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Effect</th>
-        <th class="py-3 px-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Frequency</th>
-        <th class="py-3 pl-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Notes</th>
+        <th class="py-3 px-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Study finding</th>
+        <th class="py-3 pl-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Source</th>
       </tr>
     </thead>
     <tbody>
       {rows.map((row: SideEffectRow) => (
         <tr class="border-b hairline">
           <td class="py-3 pr-4 text-sand font-medium">{row.effect}</td>
-          <td class="py-3 px-4">{row.frequency}</td>
-          <td class="py-3 pl-4 text-sand-muted">{row.notes}</td>
+          <td class="py-3 px-4">{row.notes}</td>
+          <td class="py-3 pl-4 text-sand-muted"><a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`}>{row.source}</a></td>
         </tr>
       ))}
     </tbody>
