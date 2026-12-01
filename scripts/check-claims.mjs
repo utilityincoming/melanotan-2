@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { posix } from "node:path";
 
 const violations = [];
 function scan(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const file = join(dir, entry.name);
+    const file = posix.join(dir, entry.name);
     if (entry.isDirectory()) {
       scan(file);
       continue;
