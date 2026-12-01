@@ -1,8 +1,9 @@
 ---
+import LotBadge from "./viz/LotBadge.astro";
 const items = [
   {
     label: "Batch testing",
-    detail: "Reading HPLC and MS reports",
+    batch: true,
     icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>`,
   },
   {
@@ -28,7 +29,7 @@ const items = [
     <div class="trust-stat">
       <span class="trust-stat-icon" set:html={item.icon} />
       <p class="text-sand font-semibold text-sm">{item.label}</p>
-      <p class="text-sand-muted text-xs mt-0.5">{item.detail}</p>
+      {item.batch ? <LotBadge /> : <p class="text-sand-muted text-xs mt-0.5">{item.detail}</p>}
     </div>
   ))}
 </div>
