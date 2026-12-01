@@ -25,7 +25,7 @@ const { rows } = Astro.props;
           <td class="py-3 px-4">{row.mt1}
             {row === regulatoryRow && <ul class="mt-1 text-xs">
               {REGULATORY.afamelanotide.approvals.map(({ agency, year, url }) => (
-                <li><a class="underline" href={url}>{agency} {year}</a></li>
+                <li><a class="inline-flex min-h-6 items-center underline" href={url}>{agency} {year}</a></li>
               ))}
             </ul>}
           </td>
