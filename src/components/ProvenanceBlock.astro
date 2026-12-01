@@ -1,0 +1,22 @@
+---
+import { protocol } from "../content/protocols";
+const { trialDose, trialSchedule, trialSource, practiceDose, practiceSchedule, practiceNote } = protocol;
+---
+
+<div class="grid gap-6 md:grid-cols-2">
+  <section>
+    <h3 class="font-semibold">What the trials did</h3>
+    <p>{trialDose} {trialSchedule}</p>
+    <p class="mt-2 text-sm">
+      {trialSource.citation}
+      <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${trialSource.pmid}/`}>PMID {trialSource.pmid}</a>
+    </p>
+  </section>
+  <section>
+    <h3 class="font-semibold">What researchers commonly do</h3>
+    <p class="text-sm">Practice outside the trial</p>
+    {practiceDose && <p>{practiceDose}</p>}
+    {practiceSchedule && <p>{practiceSchedule}</p>}
+    <p>{practiceNote}</p>
+  </section>
+</div>
