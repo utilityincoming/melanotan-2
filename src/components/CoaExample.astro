@@ -1,10 +1,5 @@
 ---
-const fields = [
-  { label: "Lot ID", placeholder: "[batch identifier]", note: "Match this field to the lot on the vial." },
-  { label: "HPLC purity", placeholder: "[purity result]", note: "Look for the purity result and its chromatogram." },
-  { label: "Mass spectrometry", placeholder: "[observed mass]", note: "Find the reported mass and the accompanying spectrum." },
-  { label: "Peptide content", placeholder: "[content result]", note: "Look for a separate content result for the material in the vial." },
-];
+import { COA_PLACEHOLDERS } from "../content/coa";
 ---
 
 <figure class="card mb-5">
@@ -13,14 +8,25 @@ const fields = [
     <p class="mt-1 text-sm text-sand-muted">Placeholder fields show where to look on a batch report.</p>
   </figcaption>
   <dl class="divide-y divide-hot/20 rounded-lg border border-hot/25 bg-ink">
-    {fields.map(({ label, placeholder, note }) => (
-      <div class="grid gap-1 px-4 py-3 sm:grid-cols-2 sm:gap-x-4">
-        <dt class="font-semibold text-sand">{label}</dt>
-        <dd class="text-sm text-sand-muted">
-          <span class="block font-mono text-hot">{placeholder}</span>
-          <span>{note}</span>
+    {Object.values(COA_PLACEHOLDERS).map(({ label, hint, sample }) => (
+      <div class="grid gap-1 px-4 py-3">
+        <dt class="field-label text-xs text-sand">{label}</dt>
+        <dd class="contents">
+          <span class="ghost font-mono">{sample}</span>
+          <span class="text-sm text-sand-muted">{hint}</span>
         </dd>
       </div>
     ))}
   </dl>
 </figure>
+
+<style>
+  .field-label { font-variant-caps: all-small-caps; }
+  .ghost {
+    order: -1;
+    justify-self: start;
+    color: var(--diagram-muted);
+    opacity: .45;
+    border-bottom: var(--stroke-1) dashed currentColor;
+  }
+</style>
