@@ -20,12 +20,12 @@ export const regulatoryRow = {
 
 export const FORMAT_COST: { value: boolean | null; note: string } = {
   value: null,
-  note: "Comparable catalog prices for the smaller formats have not been verified.",
+  note: "The public catalog does not establish comparable 2 mg or 5 mg MT-2 vial prices.",
 };
 
 export const SUBJECT_COUNT: { value: number | null; verified: boolean } = {
-  value: null,
-  verified: false,
+  value: 3,
+  verified: true,
 };
 
 export const PMIDS = {

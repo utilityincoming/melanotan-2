@@ -1,4 +1,5 @@
 ---
+import { FORMAT_COST } from "../content/claims";
 import { money, doseCost, perMonth } from "../lib/format";
 import DoseScale from "../components/viz/DoseScale.astro";
 import Base from "../layouts/Base.astro";
@@ -87,6 +88,7 @@ const comparisons = [250, 500, 1000].map(mcg => ({
       during the loading phase (daily administration) and under {perMonth(COST_PER_DOSE, monthlyExampleDoses)} per month
       during maintenance (2–3× per week).
     </p>
+    {FORMAT_COST.value === true && <p>Smaller formats cost more per milligram.</p>}
     <p>
       All prices are computed from the single config source. The discount code {DISCOUNT_CODE}{" "}applies a flat {DISCOUNT_PCT}% to the list price of {money(PRICE_LIST)}. No hidden fees. No
       subscription upsells.
