@@ -52,7 +52,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "Why is third-party testing important?",
     answer:
-      "Research peptides are not regulated as pharmaceuticals. Independent HPLC and mass spectrometry analysis verifies identity and purity. A certificate of analysis (COA) provides peptide content, purity percentage, and residual solvent data. Without a third-party COA, the contents of a vial are unverified.",
+      "Research peptides are not regulated as pharmaceuticals. A batch-specific certificate of analysis (COA) identifies the sample and the tests performed. Check which results the laboratory actually reports, including whether peptide content was measured separately from chromatographic purity. Without a third-party COA, the contents of a vial are unverified.",
   },
   {
     question: "Does MT-2 cause moles or freckles to appear?",

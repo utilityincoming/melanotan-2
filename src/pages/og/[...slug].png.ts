@@ -36,7 +36,7 @@ const pages: Record<string, { title: string; subtitle: string }> = {
   },
   "side-effects": {
     title: "Melanotan 2 Side Effects",
-    subtitle: "Every documented effect from published clinical trials",
+    subtitle: "Reported adverse effects and limits of the research",
   },
   "cost-per-dose": {
     title: "Melanotan 2 Cost Per Dose",
@@ -60,7 +60,7 @@ const pages: Record<string, { title: string; subtitle: string }> = {
   },
   privacy: {
     title: "Privacy Policy",
-    subtitle: "This site collects nothing. Here's exactly what that means.",
+    subtitle: "Hosting logs, cookies, and supplier referral links",
   },
 };
 

@@ -23,7 +23,7 @@ function xmlEscape(s: string): string {
 const urlset = pages
   .map(
     (p) => `  <url>
-    <loc>${xmlEscape(`${SITE_URL}/${p.path}`)}</loc>
+    <loc>${xmlEscape(`${SITE_URL}/${p.path ? p.path + "/" : ""}`)}</loc>
     <changefreq>${p.changefreq}</changefreq>
     <priority>${p.priority}</priority>
   </url>`
