@@ -18,5 +18,6 @@ const { trialDose, trialSchedule, trialSource, practiceDose, practiceSchedule, p
     {practiceDose && <p>{practiceDose}</p>}
     {practiceSchedule && <p>{practiceSchedule}</p>}
     <p>{practiceNote}</p>
+    <slot />
   </section>
 </div>

@@ -1,5 +1,6 @@
 ---
-import { protocolEvidence, sideEffectRows, uvStudy, erectionFinding } from "../content/study-findings";
+import ProvenanceBlock from "../components/ProvenanceBlock.astro";
+import { sideEffectRows, uvStudy, erectionFinding } from "../content/study-findings";
 import { FORMAT_COST, REGULATORY, regulatoryRow, PMIDS, SUBJECT_COUNT } from "../content/claims";
 import { money } from "../lib/format";
 import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
@@ -181,7 +182,8 @@ const comparisonRows = [
 
   <!-- Protocol -->
   <SectionHeading title="Research protocols" id="protocol" />
-  <p class="text-sand-muted">{protocolEvidence.pilot} {protocolEvidence.comparison} {protocolEvidence.limit} <a class="underline" href="/protocol/#loading">Read the study methods and sources</a>.</p>
+  <ProvenanceBlock />
+  <p class="mt-4"><a class="underline" href="/protocol/#loading">Read the study methods and sources</a>.</p>
   <div class="mt-6 flex justify-center">
     <AffiliateCta source="protocol-home" label={`Buy from Amino Club — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
   </div>
