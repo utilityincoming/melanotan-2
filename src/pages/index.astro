@@ -5,6 +5,7 @@ import { FORMAT_COST, REGULATORY, regulatoryRow, PMIDS, SUBJECT_COUNT } from "..
 import { money } from "../lib/format";
 import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
 import ComparisonSplit from "../components/viz/ComparisonSplit.astro";
+import ReviewDate from "../components/ReviewDate.astro";
 import Base from "../layouts/Base.astro";
 import PriceCard from "../components/PriceCard.astro";
 import LotBadge from "../components/viz/LotBadge.astro";
@@ -76,9 +77,10 @@ const comparisonRows = [
   regulatoryRow,
   { aspect: "Half-life", mt1: "~30 min", mt2: "~30\u201360 min (subcutaneous)" },
 ];
+export const lastReviewed = "2026-11-30";
 ---
 
-<Base
+<Base lastReviewed={lastReviewed}
   title={title}
   description={description}
   schema={{
@@ -98,6 +100,7 @@ const comparisonRows = [
       <span class="text-hot">{money(NET_PRICE)}</span>
       <span class="text-sand-muted text-xl font-normal font-[system-ui] align-middle ml-2">per vial</span>
     </h1>
+  <ReviewDate date={lastReviewed} />
     <div class="mx-auto w-full max-w-[320px] md:absolute md:right-0 md:top-6 md:w-1/3">
       <PhotoSlot alt="Illustrated specimen vial" w={560} h={440} caption="COA crop pending" priority />
       <LotBadge />
