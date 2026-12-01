@@ -3,49 +3,42 @@ interface Props { decorative?: boolean }
 const { decorative = false } = Astro.props;
 const id = crypto.randomUUID();
 ---
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" class="block w-full h-auto" role={decorative ? undefined : "img"} aria-hidden={decorative || undefined} aria-labelledby={decorative ? undefined : id} aria-describedby={decorative ? undefined : id+"-desc"}>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 14 320 250" class="block w-full h-auto" role={decorative ? undefined : "img"} aria-hidden={decorative || undefined} aria-labelledby={decorative ? undefined : id} aria-describedby={decorative ? undefined : id+"-desc"}>
   {!decorative && <title id={id}>Melanotan 2 specimen vial illustration</title>}
   {!decorative && <desc id={id+"-desc"}>A slender glass aliquot vial angled across a dark field. Fine reflections trace its shoulders, a satin crimp closes the neck, and a trace of pale material rests in the heel.</desc>}
   <defs>
     <linearGradient id={id+"-glass"}>
-      <stop stop-color="var(--color-ink-soft)" />
-      <stop offset=".08" stop-color="var(--diagram-muted)" stop-opacity=".55" />
-      <stop offset=".19" stop-color="var(--diagram-ink)" stop-opacity=".19" />
-      <stop offset=".43" stop-color="var(--diagram-ink)" stop-opacity=".04" />
-      <stop offset=".78" stop-color="var(--diagram-accent)" stop-opacity=".12" />
-      <stop offset=".94" stop-color="var(--diagram-muted)" stop-opacity=".45" />
-      <stop offset="1" stop-color="var(--color-ink-soft)" />
+      <stop offset="0" stop-color="var(--color-sand-muted)" stop-opacity="0.3"/>
+      <stop offset="0.06" stop-color="var(--color-ink)" stop-opacity="1"/>
+      <stop offset="0.13" stop-color="var(--color-sand)" stop-opacity="0.48"/>
+      <stop offset="0.18" stop-color="var(--color-sand)" stop-opacity="0.14"/>
+      <stop offset="0.3" stop-color="var(--color-sand-muted)" stop-opacity="0.03"/>
+      <stop offset="0.69" stop-color="var(--color-ink)" stop-opacity="0.9"/>
+      <stop offset="0.86" stop-color="var(--color-bronze)" stop-opacity="0.14"/>
+      <stop offset="0.95" stop-color="var(--color-sand)" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="var(--color-ink)" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id={id+"-metal"}>
-      <stop stop-color="var(--color-ink-soft)" /><stop offset=".16" stop-color="var(--diagram-muted)" />
-      <stop offset=".32" stop-color="var(--diagram-ink)" /><stop offset=".68" stop-color="var(--diagram-muted)" />
-      <stop offset="1" stop-color="var(--color-ink-soft)" />
+      <stop offset="0" stop-color="var(--color-ink-soft)" stop-opacity="1"/>
+      <stop offset="0.12" stop-color="var(--color-sand-muted)" stop-opacity="1"/>
+      <stop offset="0.29" stop-color="var(--color-sand)" stop-opacity="1"/>
+      <stop offset="0.52" stop-color="var(--color-sand-muted)" stop-opacity="1"/>
+      <stop offset="0.82" stop-color="var(--color-ink-soft)" stop-opacity="1"/>
+      <stop offset="1" stop-color="var(--color-sand-muted)" stop-opacity="1"/>
     </linearGradient>
   </defs>
-  <g transform="rotate(24 140 110)" stroke-linejoin="round">
-    <!-- Tubular glass with a narrow neck and a fire-rounded heel. -->
-    <path d="M127 39h26v16c0 10 17 13 17 29v105q0 10-8 12c-12 3-32 3-44 0q-8-2-8-12V84c0-16 17-19 17-29z"
-      fill={`url(#${id}-glass)`} stroke="var(--diagram-muted)" stroke-width="var(--viz-stroke-fine)"/>
-    <g fill="none" stroke-linecap="round">
-      <path d="M130 44v12c0 11-16 16-16 29v84" stroke="var(--diagram-ink)" opacity=".78"/>
-      <path d="M119 80c3-7 9-10 12-15m34 19v52m0 18v32" stroke="var(--diagram-muted)" opacity=".55"/>
-      <path d="M115 193q4 8 25 8t25-8" stroke="var(--diagram-ink)" opacity=".72"/>
-    </g>
-    <!-- A fine irregular edge catches the light on the dry aliquot. -->
-    <path d="M116 189q6-2 12-1l7-1 9 1 7-1 8 1 5-1v5c-3 6-43 7-48 0z" fill="var(--diagram-muted)"/>
-    <path d="M116 189q6-2 12-1l7-1 9 1 7-1 8 1 5-1q-11 6-48 2z" fill="var(--diagram-ink)"/>
-    <!-- Low-profile ferrule with a rolled lip and inset seal. -->
-    <path d="M122 25q18-3 36 0v16q-18 5-36 0z" fill={`url(#${id}-metal)`} stroke="var(--diagram-muted)"/>
-    <ellipse cx="140" cy="25" rx="18" ry="3.6" fill="var(--diagram-muted)" stroke="var(--diagram-ink)"/>
-    <ellipse cx="140" cy="25" rx="9" ry="1.8" fill="var(--color-ink-soft)"/>
-    <path d="M123 37q16 4 34 0" fill="none" stroke="var(--color-ink-soft)" opacity=".55"/>
-    <path d="M123 40q16 4 34 0" fill="none" stroke="var(--diagram-accent)"/>
-    <!-- Longitudinal specimen ticket keeps most of the glass exposed. -->
-    <g transform="translate(126 166) rotate(-90)">
-      <rect width="81" height="28" rx="1" fill="var(--color-sand)"/>
-      <path d="M8 5v18" stroke="var(--diagram-accent)" stroke-width="var(--viz-stroke-main)"/>
-      <text x="14" y="21" font-family="Fraunces, Georgia, serif" font-size="20" fill="var(--color-ink)">MT-2</text>
-    </g>
-    <text x="147" y="180" text-anchor="middle" font-family="monospace" font-size="12" fill="var(--diagram-ink)">LOT —</text>
+  <g transform="translate(160) rotate(-9 0 145)">
+    <path d="M-21 70 V79 Q-21 86 -30 91 Q-37 95 -37 102 V224 Q-37 235 -28 236 Q0 241 28 236 Q37 235 37 224 V102 Q37 95 30 91 Q21 86 21 79 V70Z" fill={`url(#${id}-glass)`} stroke="var(--color-sand-muted)"/>
+    <path d="M-21 70 V79 Q-21 86 -30 91 Q-37 95 -37 102 V211" transform="translate(4 1)" fill="none" stroke="var(--color-sand)" opacity=".56"/>
+    <path d="M-32 219 Q-35 215 -14 216 T12 215 Q24 214 32 216 V223 Q33 230 0 230 T-32 223Z" fill="var(--color-sand-muted)"/>
+    <path d="M-32 219 Q-35 215 -14 216 T12 215 Q24 214 32 216 Q25 222 0 221 T-32 219Z" fill="var(--color-sand)"/>
+    <path d="M-32 229 Q0 240 32 229" stroke="var(--color-sand-muted)" fill="none"/>
+    <path d="M-29 52h58v17q-29 9 -58 0Z" fill={`url(#${id}-metal)`} stroke="var(--color-sand-muted)"/>
+    <ellipse cy="52" rx="29" ry="6" fill={`url(#${id}-metal)`} stroke="var(--color-sand)"/>
+    <ellipse cy="52" rx="15.66" ry="3.3" fill="var(--color-ink-soft)"/>
+    <path d="M-28 66q29 8 56 0" fill="none" stroke="var(--color-ink-soft)" opacity=".7"/>
+    <text y="163" text-anchor="middle" font-family="Georgia,serif" font-size="23" fill="var(--color-sand)">MT-2</text>
+    <path d="M-18 173h36" stroke="var(--color-bronze)"/>
+    <text y="191" text-anchor="middle" font-family="monospace" font-size="13" fill="var(--color-sand-muted)">LOT —</text>
   </g>
 </svg>
