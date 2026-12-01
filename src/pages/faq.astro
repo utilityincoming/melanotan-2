@@ -1,5 +1,6 @@
 ---
 import ReviewDate from "../components/ReviewDate.astro";
+import RelatedLinks from "../components/RelatedLinks.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import FaqList from "../components/FaqList.astro";
@@ -41,4 +42,9 @@ export const lastReviewed = "2026-11-30";
   <div class="mt-12 flex justify-center">
     <AffiliateCta source="faq" label={`Buy MT-2 — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="lg" />
   </div>
+  <RelatedLinks links={[
+    { href: "/protocol/", label: "Research protocols" },
+    { href: "/side-effects/", label: "Reported side effects" },
+    { href: "/mt-1-vs-mt-2/", label: "Compare MT-1 and MT-2" },
+  ]} />
 </Base>
