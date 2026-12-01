@@ -9,6 +9,10 @@ export const references = {
     citation:
       'Dorr RT, Lines R, Levine N, et al. "Evaluation of melanotan-II, a superpotent cyclic melanotropic peptide in a pilot phase-I clinical study." Life Sci. 1996;58(20):1777-1784.',
   },
+  schulze2014: {
+    key: "schulze2014",
+    citation: 'Schulze F, Erdmann H, Hardkop LH, et al. "Eruptive naevi and darkening of pre-existing naevi 24 h after a single mono-dose injection of melanotan II." 2014.',
+  },
   levine1991: {
     key: "levine1991",
     citation:

@@ -23,7 +23,7 @@ const { rows } = Astro.props;
         <tr class="border-b hairline">
           <td class="py-3 pr-4 text-sand font-medium">{row.effect}</td>
           <td class="py-3 px-4">{row.notes}</td>
-          <td class="py-3 pl-4 text-sand-muted"><a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`}>{row.source}</a></td>
+          <td class="py-3 pl-4 text-sand-muted"><a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`}>{row.source} (PMID {row.pmid})</a></td>
         </tr>
       ))}
     </tbody>
