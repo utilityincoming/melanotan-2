@@ -27,5 +27,5 @@ export const COST_PER_DOSE = Math.round((NET_PRICE * 100) / DOSES_PER_VIAL) / 10
 
 // ── Domain & analytics ──
 export const SITE_URL = "https://melanotan-2.com";
-export const SITE_NAME = "Melanotan-2 Reference";
+export const SITE_NAME = new URL(SITE_URL).hostname;
 export const GOOGLE_ANALYTICS_ID = ""; // populate after setup

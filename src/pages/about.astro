@@ -1,14 +1,15 @@
 ---
+import { SITE_NAME } from "../config";
 import { REGULATORY } from "../content/claims";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 
-const title = "About Melanotan-2 Reference";
+const title = `About ${SITE_NAME}`;
 const description = "Find the research references used on this site, the limits of its coverage, and how affiliate commissions fund it.";
 ---
 
 <Base title={title} description={description} ogSlug="about">
-  <h1>About This Site</h1>
+  <h1>{title}</h1>
   <p class="mt-3 text-sand-muted text-lg max-w-2xl">
     An independent reference for Melanotan 2 research. No hype. No medical advice. Research use only.
   </p>
@@ -16,7 +17,7 @@ const description = "Find the research references used on this site, the limits 
   <SectionHeading title="What This Site Is" id="what" />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      Melanotan-2 Reference aggregates published clinical data on Melanotan 2 in one place:
+      {SITE_NAME} aggregates published clinical data on Melanotan 2 in one place:
       dosing protocols from Dorr 1996, side effect data from Levine 1991 and Wessells 1998,
       tanning response data from Dorr 2004, and receptor pharmacology from the primary
       literature.

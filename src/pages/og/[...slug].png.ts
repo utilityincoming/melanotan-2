@@ -1,3 +1,4 @@
+import { SITE_NAME } from "../../config";
 import type { APIRoute, GetStaticPaths } from "astro";
 import { Resvg } from "@resvg/resvg-js";
 
@@ -23,7 +24,7 @@ export const prerender = true;
 
 const pages: Record<string, { title: string; subtitle: string }> = {
   default: {
-    title: "Melanotan 2 Reference",
+    title: SITE_NAME,
     subtitle: "Research-grade peptide data. No hype.",
   },
   protocol: {
@@ -51,7 +52,7 @@ const pages: Record<string, { title: string; subtitle: string }> = {
     subtitle: "11 questions answered from published clinical data",
   },
   about: {
-    title: "About Melanotan-2 Reference",
+    title: `About ${SITE_NAME}`,
     subtitle: "An independent, evidence-based research resource",
   },
   disclosure: {
@@ -77,7 +78,7 @@ export const GET: APIRoute = async ({ params }) => {
       style: { width: "100%", height: "100%", display: "flex", flexDirection: "column",
         justifyContent: "space-between", padding: 72, backgroundColor: palette("ink") },
       children: [
-        line("melanotan-2.com", 28, "bronze"),
+        line(SITE_NAME, 28, "bronze"),
         { type: "div", props: { style: { display: "flex", flexDirection: "column", gap: 24, width: 690 },
           children: [line(meta.title, 64, "sand"), line(meta.subtitle, 30, "sand-muted")] } },
         line("Research Use Only", 24, "bronze"),

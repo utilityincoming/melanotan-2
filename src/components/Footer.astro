@@ -1,9 +1,10 @@
 ---
+import { SITE_NAME } from "../config";
 import { REGULATORY } from "../content/claims";
 ---
 <footer class="border-t hairline mt-24 py-10 text-center text-sand-muted text-sm">
   <p>
-    &copy; {new Date().getFullYear()} Melanotan-2 Reference. All content for research purposes only.
+    &copy; {new Date().getFullYear()} {SITE_NAME}. All content for research purposes only.
   </p>
   <p class="mt-1">
     MT-2: {REGULATORY.mt2.status}. For research use only. This site does not provide medical advice.

@@ -1,22 +1,18 @@
 export const COA_PLACEHOLDERS = {
   lot: {
     label: "Lot ID",
-    hint: "Match this field to the lot on the vial.",
-    sample: "batch identifier",
+    instruction: "Match this field to the lot on the vial.",
   },
   purity: {
     label: "HPLC purity",
-    hint: "Look for the purity result and its chromatogram.",
-    sample: "purity result",
+    instruction: "Look for the purity result and its chromatogram.",
   },
   mass: {
     label: "Mass spectrometry",
-    hint: "Find the reported mass and the accompanying spectrum.",
-    sample: "observed mass",
+    instruction: "Find the reported mass and the accompanying spectrum.",
   },
   content: {
     label: "Peptide content",
-    hint: "Look for a separate content result for the material in the vial.",
-    sample: "content result",
+    instruction: "Look for a separate content result for the material in the vial.",
   },
 } as const;
