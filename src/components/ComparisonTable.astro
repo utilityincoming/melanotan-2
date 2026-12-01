@@ -1,4 +1,5 @@
 ---
+import { REGULATORY, regulatoryRow } from "../content/claims";
 export interface ComparisonRow {
   aspect: string;
   mt1: string;
@@ -21,7 +22,13 @@ const { rows } = Astro.props;
       {rows.map((row: ComparisonRow) => (
         <tr class="border-b hairline">
           <td class="py-3 pr-4 text-sand font-medium">{row.aspect}</td>
-          <td class="py-3 px-4">{row.mt1}</td>
+          <td class="py-3 px-4">{row.mt1}
+            {row === regulatoryRow && <ul class="mt-1 text-xs">
+              {REGULATORY.afamelanotide.approvals.map(({ agency, year, url }) => (
+                <li><a class="underline" href={url}>{agency} {year}</a></li>
+              ))}
+            </ul>}
+          </td>
           <td class="py-3 pl-4">{row.mt2}</td>
         </tr>
       ))}

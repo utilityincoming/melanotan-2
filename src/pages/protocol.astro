@@ -1,4 +1,5 @@
 ---
+import { REGULATORY } from "../content/claims";
 import { money } from "../lib/format";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
@@ -24,7 +25,7 @@ const doseRows = [
 <Base title={title} description={description} ogSlug="protocol">
   <h1>Melanotan 2 Dosing Protocol</h1>
   <p class="mt-3 text-sand-muted text-lg">
-    The concentration example below explains the units used on this page. Early human studies do not establish an approved dosing schedule for MT-2.
+    The concentration example below explains the units used on this page. MT-2 regulatory status: {REGULATORY.mt2.status}. Early studies do not establish a dosing schedule for personal use.
   </p>
 
   <SectionHeading title="Reconstitution" id="reconstitution" />

@@ -1,4 +1,5 @@
 ---
+import { REGULATORY } from "../content/claims";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 
@@ -30,7 +31,7 @@ const description = "Find the research references used on this site, the limits 
     <ul class="list-disc ml-5 space-y-2">
       <li>Not medical advice. Nothing here should inform a healthcare decision.</li>
       <li>Not a store. There is no cart, no checkout, no inventory.</li>
-      <li>Not a recommendation to use MT-2. The peptide is not FDA approved.</li>
+      <li>Not a recommendation to use MT-2. Regulatory status: {REGULATORY.mt2.status}.</li>
       <li>Not comprehensive. Clinical data is limited to ~100 subjects across five published trials.</li>
     </ul>
   </div>
