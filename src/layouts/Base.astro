@@ -12,6 +12,7 @@ export interface Props {
   ogSlug?: string;
   canonicalURL?: string;
   noSticky?: boolean;
+  noindex?: boolean;
   schema?: Record<string, unknown>;
 }
 
@@ -21,6 +22,7 @@ const {
   ogSlug = "default",
   canonicalURL,
   noSticky = false,
+  noindex = false,
   schema,
 } = Astro.props;
 
@@ -35,8 +37,11 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     <link rel="canonical" href={pageUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />

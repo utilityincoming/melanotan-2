@@ -1,6 +1,24 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { Resvg } from "@resvg/resvg-js";
 
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import VialIllustration from "../../components/viz/VialIllustration.astro";
+import satori from "satori";
+import { readFileSync } from "node:fs";
+import { palette } from "../../lib/brand";
+
+const font = readFileSync("src/assets/fraunces-og.woff");
+
+// Render the homepage artwork once and resolve CSS tokens for the standalone PNG.
+async function renderVial() {
+  const container = await AstroContainer.create();
+  const markup = await container.renderToString(VialIllustration, { props: { decorative: true } });
+  return markup.replace(/var\(--color-([a-z-]+)\)/g, (_, name) => palette(name))
+    .replace("<svg ", '<svg x="710" y="28" width="490" height="570" ');
+}
+
+let vial: Promise<string> | undefined;
+
 export const prerender = true;
 
 const pages: Record<string, { title: string; subtitle: string }> = {
@@ -18,7 +36,7 @@ const pages: Record<string, { title: string; subtitle: string }> = {
   },
   "side-effects": {
     title: "Melanotan 2 Side Effects",
-    subtitle: "Every documented effect from published clinical trials",
+    subtitle: "Reported adverse effects and limits of the research",
   },
   "cost-per-dose": {
     title: "Melanotan 2 Cost Per Dose",
@@ -42,37 +60,33 @@ const pages: Record<string, { title: string; subtitle: string }> = {
   },
   privacy: {
     title: "Privacy Policy",
-    subtitle: "This site collects nothing. Here's exactly what that means.",
+    subtitle: "Hosting logs, cookies, and supplier referral links",
   },
 };
 
 export const getStaticPaths: GetStaticPaths = () =>
   Object.keys(pages).map((slug) => ({ params: { slug } }));
 
-function escapeXml(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
 export const GET: APIRoute = async ({ params }) => {
-  const slug = params.slug ?? "default";
-  const meta = pages[slug] ?? pages["default"]!;
-
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0a0908"/>
-  <text x="80" y="120" font-family="Georgia, serif" font-size="14" fill="#d08a3e" font-weight="700" letter-spacing="3" text-transform="uppercase">melanotan-2.com</text>
-  <text x="80" y="240" font-family="Georgia, serif" font-size="52" fill="#ede4d6" font-weight="700" letter-spacing="-1">${escapeXml(meta.title)}</text>
-  <text x="80" y="310" font-family="Georgia, serif" font-size="26" fill="#b8a99a">${escapeXml(meta.subtitle)}</text>
-  <rect x="80" y="550" width="100" height="3" fill="#d08a3e" rx="2"/>
-  <text x="1120" y="550" font-family="Georgia, serif" font-size="16" fill="#b8a99a" text-anchor="end">Research Use Only</text>
-</svg>`;
-
-  const resvg = new Resvg(svg, {
-    fitTo: { mode: "width", value: 1200 },
+  const meta = pages[params.slug ?? "default"] ?? pages.default!;
+  const line = (text: string, fontSize: number, color: string) => ({
+    type: "div", props: { style: { fontSize, color: palette(color) }, children: text },
   });
-  const pngData = resvg.render();
-  const pngBuffer = pngData.asPng();
-
-  return new Response(pngBuffer, {
+  const svg = await satori({
+    type: "div", props: {
+      style: { width: "100%", height: "100%", display: "flex", flexDirection: "column",
+        justifyContent: "space-between", padding: 72, backgroundColor: palette("ink") },
+      children: [
+        line("melanotan-2.com", 28, "bronze"),
+        { type: "div", props: { style: { display: "flex", flexDirection: "column", gap: 24, width: 690 },
+          children: [line(meta.title, 64, "sand"), line(meta.subtitle, 30, "sand-muted")] } },
+        line("Research Use Only", 24, "bronze"),
+      ],
+    },
+  }, { width: 1200, height: 630, fonts: [{ name: "Fraunces", data: font, weight: 400 }] });
+  vial ??= renderVial();
+  const illustrated = svg.replace("</svg>", (await vial) + "</svg>");
+  return new Response(new Uint8Array(new Resvg(illustrated).render().asPng()), {
     headers: { "Content-Type": "image/png" },
   });
 };

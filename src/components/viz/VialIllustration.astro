@@ -1,0 +1,44 @@
+---
+interface Props { decorative?: boolean }
+const { decorative = false } = Astro.props;
+const id = crypto.randomUUID();
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 14 320 250" class="block w-full h-auto" role={decorative ? undefined : "img"} aria-hidden={decorative || undefined} aria-labelledby={decorative ? undefined : id} aria-describedby={decorative ? undefined : id+"-desc"}>
+  {!decorative && <title id={id}>Melanotan 2 specimen vial illustration</title>}
+  {!decorative && <desc id={id+"-desc"}>A slender glass aliquot vial angled across a dark field. Fine reflections trace its shoulders, a satin crimp closes the neck, and a trace of pale material rests in the heel.</desc>}
+  <defs>
+    <linearGradient id={id+"-glass"}>
+      <stop offset="0" stop-color="var(--color-sand-muted)" stop-opacity="0.3"/>
+      <stop offset="0.06" stop-color="var(--color-ink)" stop-opacity="1"/>
+      <stop offset="0.13" stop-color="var(--color-sand)" stop-opacity="0.48"/>
+      <stop offset="0.18" stop-color="var(--color-sand)" stop-opacity="0.14"/>
+      <stop offset="0.3" stop-color="var(--color-sand-muted)" stop-opacity="0.03"/>
+      <stop offset="0.69" stop-color="var(--color-ink)" stop-opacity="0.9"/>
+      <stop offset="0.86" stop-color="var(--color-bronze)" stop-opacity="0.14"/>
+      <stop offset="0.95" stop-color="var(--color-sand)" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="var(--color-ink)" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id={id+"-metal"}>
+      <stop offset="0" stop-color="var(--color-ink-soft)" stop-opacity="1"/>
+      <stop offset="0.12" stop-color="var(--color-sand-muted)" stop-opacity="1"/>
+      <stop offset="0.29" stop-color="var(--color-sand)" stop-opacity="1"/>
+      <stop offset="0.52" stop-color="var(--color-sand-muted)" stop-opacity="1"/>
+      <stop offset="0.82" stop-color="var(--color-ink-soft)" stop-opacity="1"/>
+      <stop offset="1" stop-color="var(--color-sand-muted)" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(160) rotate(-9 0 145)">
+    <path d="M-21 70 V79 Q-21 86 -30 91 Q-37 95 -37 102 V224 Q-37 235 -28 236 Q0 241 28 236 Q37 235 37 224 V102 Q37 95 30 91 Q21 86 21 79 V70Z" fill={`url(#${id}-glass)`} stroke="var(--color-sand-muted)"/>
+    <path d="M-21 70 V79 Q-21 86 -30 91 Q-37 95 -37 102 V211" transform="translate(4 1)" fill="none" stroke="var(--color-sand)" opacity=".56"/>
+    <path d="M-32 219 Q-35 215 -14 216 T12 215 Q24 214 32 216 V223 Q33 230 0 230 T-32 223Z" fill="var(--color-sand-muted)"/>
+    <path d="M-32 219 Q-35 215 -14 216 T12 215 Q24 214 32 216 Q25 222 0 221 T-32 219Z" fill="var(--color-sand)"/>
+    <path d="M-32 229 Q0 240 32 229" stroke="var(--color-sand-muted)" fill="none"/>
+    <path d="M-29 52h58v17q-29 9 -58 0Z" fill={`url(#${id}-metal)`} stroke="var(--color-sand-muted)"/>
+    <ellipse cy="52" rx="29" ry="6" fill={`url(#${id}-metal)`} stroke="var(--color-sand)"/>
+    <ellipse cy="52" rx="15.66" ry="3.3" fill="var(--color-ink-soft)"/>
+    <path d="M-28 66q29 8 56 0" fill="none" stroke="var(--color-ink-soft)" opacity=".7"/>
+    <text y="163" text-anchor="middle" font-family="Georgia,serif" font-size="23" fill="var(--color-sand)">MT-2</text>
+    <path d="M-18 173h36" stroke="var(--color-bronze)"/>
+    <text y="191" text-anchor="middle" font-family="monospace" font-size="13" fill="var(--color-sand-muted)">LOT —</text>
+  </g>
+</svg>

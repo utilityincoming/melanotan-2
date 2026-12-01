@@ -6,7 +6,10 @@ import AffiliateCta from "../components/AffiliateCta.astro";
 import { DOSE_MCG, DISCOUNT_CODE, DISCOUNT_PCT, NET_PRICE, COST_PER_DOSE } from "../config";
 
 const title = "Melanotan 2 Dosage & Reconstitution Protocol";
-const description = "Melanotan 2 dosing protocol: reconstitution, loading phase, maintenance dosing, and cost per dose. Derived from published clinical research. Research use only.";
+const description = "Review terminology used for Melanotan 2 concentrations and schedules, and the limits of applying early research to personal use.";
+
+const concentrationMgPerMl = 10 / 2;
+const mcgPerU100Unit = concentrationMgPerMl * 1000 / 100;
 
 const doseRows = [
   { phase: "Loading", dose: `${DOSE_MCG}–500 mcg`, frequency: "Daily", duration: "2–4 weeks" },
@@ -17,7 +20,7 @@ const doseRows = [
 <Base title={title} description={description} ogSlug="protocol">
   <h1>Melanotan 2 Dosing Protocol</h1>
   <p class="mt-3 text-sand-muted text-lg">
-    Reconstitution, loading, and maintenance schedules derived from published protocols. Research use only.
+    The concentration example below explains the units used on this page. Early human studies do not establish an approved dosing schedule for MT-2.
   </p>
 
   <SectionHeading title="Reconstitution" id="reconstitution" />
@@ -25,8 +28,7 @@ const doseRows = [
     <p>
       MT-2 is supplied as a lyophilized powder in a sterile vial. Reconstitute with
       bacteriostatic water (BAC water). The most common dilution for a 10 mg vial is 2 mL
-      of BAC water, producing a concentration of 5 mg/mL — or 5 mcg per unit on an insulin
-      syringe.
+      of BAC water, producing a concentration of {concentrationMgPerMl} mg/mL, equivalent to {mcgPerU100Unit} mcg per volume marking of one unit on a U-100 syringe.
     </p>
     <ol class="list-decimal ml-5 space-y-2">
       <li>Swab the vial stopper with an alcohol wipe.</li>
