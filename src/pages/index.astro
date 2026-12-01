@@ -109,17 +109,12 @@ export const lastReviewed = "2026-11-30";
 
     <h1 class="text-balance relative">
       Melanotan 2 for research<br />
-      <span class="text-hot">{money(NET_PRICE)}</span>
+      <span class="text-hot">{money(NET_PRICE)}</span>{" "}
       <span class="text-sand-muted text-xl font-normal font-[system-ui] align-middle ml-2">per 10 mg vial</span>
     </h1>
-    <div class="mx-auto w-full max-w-[320px] md:absolute md:right-0 md:top-6 md:w-1/3">
-      <PhotoSlot alt="Illustrated specimen vial" w={560} h={440} caption="COA crop pending" priority />
-      <LotBadge />
-    </div>
-
     <p class="mt-5 text-sand-muted text-base md:text-lg prose text-balance">
       Explore the research behind Melanotan 2 (MT-2), a synthetic peptide available from Amino Club as a 10 mg lyophilized vial for laboratory use.
-      Start with the <a class="underline" href="/testing-and-coa/">guide to reading a batch report</a>, or see how MT-2
+      Start with the <a class="underline" href="/testing-and-coa/">guide to reading a batch report</a>, or see how MT-2{" "}
       <a class="underline" href="/mt-1-vs-mt-2/">differs from afamelanotide</a>.
     </p>
 
@@ -138,6 +133,10 @@ export const lastReviewed = "2026-11-30";
     <div class="mt-6 flex flex-wrap items-center gap-3">
       <AffiliateCta source="hero" label="Buy from Amino Club" size="lg" />
       <CodeCopy code={DISCOUNT_CODE} />
+    </div>
+    <div class="mx-auto w-full max-w-[210px] mt-5 md:mt-0 md:max-w-[320px] md:absolute md:right-0 md:top-6 md:w-1/3">
+      <PhotoSlot alt="Illustrated specimen vial" w={560} h={440} priority />
+      <LotBadge />
     </div>
   </section>
 
