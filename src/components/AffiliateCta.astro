@@ -1,15 +1,22 @@
 ---
-import { affiliateUrl, DISCOUNT_CODE, DISCOUNT_PCT, NET_PRICE, PRICE_LIST } from "../config";
+import { affiliateUrl, DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
 export interface Props {
   source: string;
   label?: string;
   variant?: "primary" | "secondary" | "inline";
   size?: "sm" | "md" | "lg";
+  showSuffix?: boolean;
   class?: string;
 }
 
-const { source, label = "Get Melanotan 2", variant = "primary", size = "md" } = Astro.props;
+const {
+  source,
+  label = "Get Melanotan 2",
+  variant = "primary",
+  size = "md",
+  showSuffix = true,
+} = Astro.props;
 
 const variantClasses = {
   primary:
@@ -45,16 +52,19 @@ const href = affiliateUrl(source);
       rel="sponsored noopener"
       target="_blank"
       class={[
-        "inline-flex items-center justify-center rounded-md transition-colors duration-200",
+        "inline-flex items-center justify-center rounded-md transition-all duration-200",
+        "active:scale-[0.98]",
         variantClasses[variant],
         sizeClasses[size],
         Astro.props.class ?? "",
       ].join(" ")}
     >
-      {label}
-      <span class="ml-2 text-xs opacity-60">
-        — use {DISCOUNT_CODE} for {DISCOUNT_PCT}% off
-      </span>
+      <span>{label}</span>
+      {showSuffix && (
+        <span class="ml-2 text-xs opacity-60 hidden sm:inline">
+          &mdash; code {DISCOUNT_CODE}
+        </span>
+      )}
     </a>
   )
 }

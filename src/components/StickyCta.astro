@@ -1,5 +1,5 @@
 ---
-import { affiliateUrl } from "../config";
+import { affiliateUrl, DISCOUNT_CODE } from "../config";
 const visible = Astro.props.visible ?? false;
 const label = Astro.props.label ?? "Get Melanotan 2";
 const source = Astro.props.source ?? "sticky-bar";
@@ -10,8 +10,9 @@ const source = Astro.props.source ?? "sticky-bar";
     href={affiliateUrl(source)}
     rel="sponsored noopener"
     target="_blank"
-    class="flex items-center justify-center gap-2 bg-bronze text-ink font-semibold rounded-md px-6 py-3 text-base hover:bg-hot transition-colors glow-cta w-full max-w-md mx-auto"
+    class="flex items-center justify-center gap-2 bg-bronze text-ink font-semibold rounded-md px-6 py-3 text-base hover:bg-hot transition-colors glow-cta w-full max-w-md mx-auto active:scale-[0.98] transition-transform"
   >
     {label}
+    <span class="text-xs opacity-70 hidden sm:inline">&mdash; {DISCOUNT_CODE}</span>
   </a>
 </div>

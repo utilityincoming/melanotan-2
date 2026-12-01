@@ -28,7 +28,7 @@ const description =
 const timingEvents = [
   {
     date: "1980s",
-    title: "α-MSH analogues synthesized",
+    title: "\u03b1-MSH analogues synthesized",
     description:
       "University of Arizona researchers develop superpotent cyclic melanotropic peptide analogues. (Dorr 1996)",
   },
@@ -59,15 +59,15 @@ const timingEvents = [
 ];
 
 const doseRows = [
-  { phase: "Loading", dose: `${DOSE_MCG}–500 mcg`, frequency: "Daily", duration: "2–4 weeks" },
-  { phase: "Maintenance", dose: `${DOSE_MCG}–500 mcg`, frequency: "2–3× per week", duration: "Ongoing" },
+  { phase: "Loading", dose: `${DOSE_MCG}\u2013500 mcg`, frequency: "Daily", duration: "2\u20134 weeks" },
+  { phase: "Maintenance", dose: `${DOSE_MCG}\u2013500 mcg`, frequency: "2\u20133\u00d7 per week", duration: "Ongoing" },
 ];
 
 const sideEffectRows = [
-  { effect: "Facial flushing", frequency: "Common", notes: "Onset 10–20 min post-injection; transient" },
+  { effect: "Facial flushing", frequency: "Common", notes: "Onset 10\u201320 min post-injection; transient" },
   { effect: "Nausea", frequency: "Dose-dependent", notes: "Typically resolves after first week" },
   { effect: "Appetite suppression", frequency: "Common", notes: "MC4R-mediated; variable intensity" },
-  { effect: "Spontaneous erections", frequency: "~80% of male subjects", notes: "Wessells 1998; onset 1–5 hrs post-dose" },
+  { effect: "Spontaneous erections", frequency: "~80% of male subjects", notes: "Wessells 1998; onset 1\u20135 hrs post-dose" },
   { effect: "Yawning / stretching", frequency: "Common", notes: "Transient, early in protocol" },
   { effect: "Darkening of nevi", frequency: "Common", notes: "Existing moles; monitor for changes" },
   { effect: "New or changing nevi", frequency: "Uncommon", notes: "Discontinue; dermatology evaluation" },
@@ -75,11 +75,11 @@ const sideEffectRows = [
 
 const comparisonRows = [
   { aspect: "Receptor affinity", mt1: "MC1R-selective", mt2: "MC1R, MC3R, MC4R, MC5R" },
-  { aspect: "Tanning potency", mt1: "Moderate", mt2: "High — ~1,000× α-MSH at MC1R" },
+  { aspect: "Tanning potency", mt1: "Moderate", mt2: "High \u2014 ~1,000\u00d7 \u03b1-MSH at MC1R" },
   { aspect: "Erectile effect", mt1: "None reported", mt2: "Documented (Wessells 1998)" },
   { aspect: "Appetite effect", mt1: "Minimal", mt2: "Appetite suppression (MC4R)" },
   { aspect: "Regulatory status", mt1: "Approved (EU/AU as Scenesse)", mt2: "Not approved" },
-  { aspect: "Half-life", mt1: "~30 min", mt2: "~30–60 min (subcutaneous)" },
+  { aspect: "Half-life", mt1: "~30 min", mt2: "~30\u201360 min (subcutaneous)" },
 ];
 ---
 
@@ -95,23 +95,37 @@ const comparisonRows = [
   }}
 >
   <!-- Hero -->
-  <section data-hero class="pt-8 pb-12">
-    <h1 class="text-balance">
-      Melanotan 2 10mg: <span class="text-hot">${NET_PRICE}</span> per vial
+  <section data-hero class="relative pt-6 pb-10 md:pt-10 md:pb-16 overflow-hidden">
+    <div class="hero-accent" aria-hidden="true"></div>
+
+    <h1 class="text-balance relative">
+      Melanotan 2 10mg<br />
+      <span class="text-hot">${NET_PRICE}</span>
+      <span class="text-sand-muted text-xl font-normal font-[system-ui] align-middle ml-2">per vial</span>
     </h1>
-    <p class="mt-4 text-sand-muted text-lg max-w-2xl text-balance">
-      A synthetic α-MSH analogue studied in five peer-reviewed human trials. Broad
+
+    <p class="mt-5 text-sand-muted text-base md:text-lg prose text-balance">
+      A synthetic \u03b1-MSH analogue studied in five peer-reviewed human trials. Broad
       melanocortin receptor agonism. Published data on tanning, dosing, and side effects.
       Research use only.
     </p>
-    <div class="mt-6 flex flex-wrap gap-3">
+
+    <!-- Quick stats strip -->
+    <div class="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm text-sand-muted">
+      <span>
+        <span class="text-hot font-semibold">{DISCOUNT_PCT}% off</span> with code{" "}
+        <code class="text-hot font-mono text-xs bg-hot/10 px-1.5 py-0.5 rounded">{DISCOUNT_CODE}</code>
+      </span>
+      <span>&middot;</span>
+      <span><span class="text-hot font-semibold">${COST_PER_DOSE}</span> per {DOSE_MCG} mcg dose</span>
+      <span>&middot;</span>
+      <span>List <span class="line-through">${PRICE_LIST}</span></span>
+    </div>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3">
       <AffiliateCta source="hero" label="Buy from Amino Club" size="lg" />
       <CodeCopy code={DISCOUNT_CODE} />
     </div>
-    <p class="mt-2 text-sand-muted text-xs">
-      List price ${PRICE_LIST} &middot; {DISCOUNT_PCT}% off with code{" "}
-      <code class="text-hot font-mono">{DISCOUNT_CODE}</code> &middot; ${COST_PER_DOSE}/dose
-    </p>
   </section>
 
   <PriceCard />
@@ -119,87 +133,142 @@ const comparisonRows = [
 
   <!-- Mechanism -->
   <SectionHeading title="How MT-2 Works" id="mechanism" subtitle="Melanocortin receptor agonism in plain language." />
-  <div class="text-sand-muted leading-relaxed space-y-4">
-    <p>
-      Melanotan 2 is a cyclic heptapeptide analogue of α-MSH. It binds to melanocortin
-      receptors MC1R, MC3R, MC4R, and MC5R. Each receptor produces distinct downstream effects.
-    </p>
-    <p>
-      MC1R activation on melanocytes triggers cAMP-dependent melanogenesis — the production of
-      eumelanin, the dark pigment responsible for tanning. Dorr 1996 confirmed dose-dependent
-      skin darkening in human subjects within the first week of subcutaneous administration.
-    </p>
-    <p>
-      MC4R activation produces two documented effects: appetite suppression and spontaneous
-      penile erections. Wessells 1998 demonstrated ~80% of male subjects experienced erections
-      within 1–5 hours of administration.
-    </p>
-    <p>
-      MT-2's broad receptor profile distinguishes it from Melanotan 1 (afamelanotide), which
-      is MC1R-selective and lacks the erectile and appetite effects.
-    </p>
-  </div>
 
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="card prose text-sand-muted text-sm leading-relaxed space-y-3">
+      <h3 class="text-hot !text-base flex items-center gap-2">
+        <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        MC1R &mdash; Tanning
+      </h3>
+      <p>
+        MC1R activation on melanocytes triggers cAMP-dependent melanogenesis \u2014 the
+        production of eumelanin, the dark pigment behind tanning. Dorr 1996 confirmed
+        dose-dependent skin darkening within the first week.
+      </p>
+    </div>
+    <div class="card prose text-sand-muted text-sm leading-relaxed space-y-3">
+      <h3 class="text-hot !text-base flex items-center gap-2">
+        <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        MC4R &mdash; Appetite &amp; Erection
+      </h3>
+      <p>
+        MC4R activation produces appetite suppression and spontaneous erections.
+        Wessells 1998: ~80% of male subjects experienced erections 1\u20135 hours
+        post-administration.
+      </p>
+    </div>
+  </div>
+  <p class="mt-4 text-sand-muted text-sm prose">
+    MT-2 is a cyclic heptapeptide analogue of \u03b1-MSH. It binds MC1R, MC3R, MC4R, and MC5R.
+    Melanotan 1 (afamelanotide) is MC1R-selective and lacks the erectile and appetite effects.
+  </p>
+
+  <!-- Why 10mg -->
   <SectionHeading title="Why the 10 mg Vial Is Standard" id="why-10mg" />
-  <div class="text-sand-muted leading-relaxed space-y-4">
-    <p>
-      A 10 mg lyophilized vial yields {DOSES_PER_VIAL} doses at {DOSE_MCG} mcg each — roughly
-      5–6 weeks of daily loading-phase administration. At 2–3 injections per week, a single
-      vial lasts 3–4 months.
-    </p>
-    <p>
-      The calculated cost per {DOSE_MCG} mcg dose from a 10 mg vial is ${COST_PER_DOSE} at
-      the discounted net price of ${NET_PRICE}.
-    </p>
-  </div>
 
+  <div class="grid sm:grid-cols-3 gap-4 mb-6">
+    <div class="card text-center">
+      <p class="text-3xl font-bold font-[Fraunces] text-hot">{DOSES_PER_VIAL}</p>
+      <p class="text-sand-muted text-xs mt-1 uppercase tracking-wider">Doses per vial</p>
+      <p class="text-sand-muted text-xs mt-0.5">at {DOSE_MCG} mcg each</p>
+    </div>
+    <div class="card text-center">
+      <p class="text-3xl font-bold font-[Fraunces] text-hot">${COST_PER_DOSE}</p>
+      <p class="text-sand-muted text-xs mt-1 uppercase tracking-wider">Per dose</p>
+      <p class="text-sand-muted text-xs mt-0.5">at net price ${NET_PRICE}</p>
+    </div>
+    <div class="card text-center">
+      <p class="text-3xl font-bold font-[Fraunces] text-hot">3\u20134 mo</p>
+      <p class="text-sand-muted text-xs mt-1 uppercase tracking-wider">Per vial</p>
+      <p class="text-sand-muted text-xs mt-0.5">maintenance cadence</p>
+    </div>
+  </div>
+  <p class="text-sand-muted text-sm prose">
+    A 10 mg lyophilized vial yields {DOSES_PER_VIAL} doses at {DOSE_MCG} mcg \u2014 roughly 5\u20136 weeks
+    of daily loading, or 3\u20134 months at maintenance. Smaller formats cost more per milligram.
+  </p>
+
+  <!-- Timeline -->
   <SectionHeading title="Research Timeline" id="timeline" subtitle="Key publications in MT-2 research history." />
   <Timeline events={timingEvents} />
 
+  <!-- Protocol -->
   <SectionHeading title="Dosing Protocol" id="protocol" subtitle="Derived from published clinical protocols. Not medical guidance." />
   <DoseTable rows={doseRows} />
   <div class="mt-6 flex justify-center">
-    <AffiliateCta source="protocol-home" label={`Buy from Amino Club — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
+    <AffiliateCta source="protocol-home" label={`Buy from Amino Club \u2014 ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
   </div>
 
+  <!-- Side Effects -->
   <SectionHeading title="Documented Side Effects" id="side-effects" subtitle="From clinical trials. Not exhaustive." />
   <SideEffectTable rows={sideEffectRows} />
-  <p class="mt-4 text-sand-muted text-sm">
+  <p class="mt-4 text-sand-muted text-sm prose">
     Sources: <a href="/side-effects" class="text-hot underline underline-offset-2">Full side effects page</a> &middot; Dorr 1996, Levine 1991, Wessells 1998
   </p>
 
+  <!-- Comparison -->
   <SectionHeading title="MT-1 vs MT-2" id="comparison" subtitle="Two melanocortin peptides, different receptor profiles." />
   <ComparisonTable rows={comparisonRows} />
   <p class="mt-4 text-center">
     <a href="/mt-1-vs-mt-2" class="text-hot underline underline-offset-2 text-sm">Full comparison &rarr;</a>
   </p>
 
+  <!-- Supplier Quality -->
   <SectionHeading title="Supplier Quality &amp; Testing" id="quality" />
-  <div class="text-sand-muted leading-relaxed space-y-4">
-    <p>
-      Research peptides are not regulated as pharmaceuticals. Identity and purity verification
-      requires independent third-party analysis. HPLC confirms peptide content and purity. Mass
-      spectrometry confirms molecular weight and structural identity.
-    </p>
-    <p>
-      A certificate of analysis should accompany every batch. Without one, the contents of a
-      vial are unverified.
-    </p>
-    <p>
-      <a href="/testing-and-coa" class="text-hot underline underline-offset-2">Read the testing &amp; COA guide &rarr;</a>
-    </p>
-  </div>
 
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div class="card prose text-sand-muted text-sm leading-relaxed space-y-2">
+      <h3 class="text-hot !text-base">HPLC Purity</h3>
+      <p>High-performance liquid chromatography separates and quantifies sample components. \u226598% purity is standard for research-grade peptides.</p>
+    </div>
+    <div class="card prose text-sand-muted text-sm leading-relaxed space-y-2">
+      <h3 class="text-hot !text-base">Mass Spectrometry</h3>
+      <p>Confirms molecular weight (~1024.2 Da for MT-2). A mismatch means the peptide is not MT-2.</p>
+    </div>
+    <div class="card prose text-sand-muted text-sm leading-relaxed space-y-2">
+      <h3 class="text-hot !text-base">Peptide Content</h3>
+      <p>98% purity with 80% content = only 7.84 mg active peptide in a nominal 10 mg vial. Both numbers matter.</p>
+    </div>
+    <div class="card prose text-sand-muted text-sm leading-relaxed space-y-2">
+      <h3 class="text-hot !text-base">Residual Solvents</h3>
+      <p>Synthesis uses organic solvents and TFA. A legitimate COA reports residual levels against safety thresholds.</p>
+    </div>
+  </div>
+  <p class="mt-4 text-sand-muted text-sm prose">
+    <a href="/testing-and-coa" class="text-hot underline underline-offset-2">Read the testing &amp; COA guide &rarr;</a>
+  </p>
+
+  <!-- Limitations -->
   <SectionHeading title="Limitations &amp; Honest Caveats" id="limitations" />
-  <div class="text-sand-muted leading-relaxed space-y-3">
-    <p>MT-2 is not a substitute for sun protection. It does not prevent UV damage.</p>
-    <p>The tanning effect is significantly weaker without UV exposure (Dorr 2004).</p>
-    <p>Nausea and flushing are real and dose-dependent. They typically attenuate after the first week.</p>
-    <p>Existing moles commonly darken. New or changing nevi require dermatological evaluation.</p>
-    <p>No long-term safety data exists beyond published trial periods (months, not years).</p>
-    <p>MT-2 is not FDA approved. Nothing on this site is medical advice.</p>
+
+  <div class="space-y-3">
+    <div class="warning-card prose text-sand-muted text-sm">
+      <strong class="text-sand">Not a substitute for sun protection.</strong>
+      <span class="block mt-0.5">MT-2 does not prevent UV damage.</span>
+    </div>
+    <div class="warning-card prose text-sand-muted text-sm">
+      <strong class="text-sand">UV still required.</strong>
+      <span class="block mt-0.5">The tanning effect is significantly weaker without UV exposure (Dorr 2004).</span>
+    </div>
+    <div class="warning-card prose text-sand-muted text-sm">
+      <strong class="text-sand">Nausea and flushing are real.</strong>
+      <span class="block mt-0.5">Dose-dependent. Usually attenuates after first week. Some discontinue for this reason.</span>
+    </div>
+    <div class="warning-card prose text-sand-muted text-sm">
+      <strong class="text-sand">Moles change.</strong>
+      <span class="block mt-0.5">Existing nevi commonly darken. New or changing nevi require dermatological evaluation.</span>
+    </div>
+    <div class="warning-card prose text-sand-muted text-sm">
+      <strong class="text-sand">No long-term data.</strong>
+      <span class="block mt-0.5">Safety data spans months, not years. No carcinogenicity or reproductive toxicity studies exist.</span>
+    </div>
+    <div class="warning-card prose text-sand-muted text-sm">
+      <strong class="text-sand">Not FDA approved.</strong>
+      <span class="block mt-0.5">Sold for research purposes only. Nothing on this site is medical advice.</span>
+    </div>
   </div>
 
+  <!-- FAQ -->
   <SectionHeading title="Frequently Asked Questions" id="faq" />
   <FaqList items={faqItems.slice(0, 5)} />
   <p class="mt-4 text-center">
@@ -207,13 +276,16 @@ const comparisonRows = [
   </p>
 
   <!-- Final CTA -->
-  <div class="mt-20 text-center py-12 border-t hairline">
+  <div class="mt-20 -mx-4 px-4 py-16 text-center bg-ink-soft border-y hairline">
     <h2 class="text-sand">Ready to research?</h2>
-    <p class="mt-2 text-sand-muted text-lg">
-      Melanotan 2 10mg &middot; ${NET_PRICE} with code {DISCOUNT_CODE}
+    <p class="mt-3 text-sand-muted text-lg prose mx-auto">
+      Melanotan 2 10mg &middot; ${NET_PRICE} with code {DISCOUNT_CODE} &middot; {DOSES_PER_VIAL} doses
     </p>
-    <div class="mt-6">
+    <div class="mt-6 flex flex-col items-center gap-3">
       <AffiliateCta source="final-cta" label="Buy from Amino Club" size="lg" />
+      <p class="text-sand-muted text-xs">
+        {DISCOUNT_PCT}% off at checkout &middot; no subscription
+      </p>
     </div>
   </div>
 </Base>

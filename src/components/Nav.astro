@@ -12,12 +12,14 @@ const pages = [
 const currentPath = Astro.url.pathname;
 ---
 
-<nav class="w-full border-b hairline" aria-label="Main navigation">
+<nav class="w-full border-b hairline relative" aria-label="Main navigation">
   <div class="mx-auto max-w-4xl px-4 py-3 flex items-center justify-between">
     <a href="/" class="text-sand font-[Fraunces] text-lg font-semibold tracking-tight">
       Melanotan-2
     </a>
-    <div class="flex items-center gap-5 text-sm">
+
+    <!-- Desktop links -->
+    <div class="nav-links items-center gap-5 text-sm">
       {pages.map((p) => (
         <a
           href={p.href}
@@ -32,5 +34,57 @@ const currentPath = Astro.url.pathname;
         </a>
       ))}
     </div>
+
+    <!-- Mobile hamburger -->
+    <button
+      type="button"
+      class="mobile-menu-btn p-2 -mr-2 text-sand-muted hover:text-hot transition-colors"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+      id="menu-toggle"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="6" x2="20" y2="6" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="18" x2="20" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation menu">
+    {pages.map((p) => (
+      <a
+        href={p.href}
+        class:list={[currentPath === p.href && "active"]}
+      >
+        {p.label}
+      </a>
+    ))}
+    <div class="mt-6 pt-6 border-t hairline">
+      <p class="text-sand-muted text-xs uppercase tracking-wider mb-2">Affiliate Disclosure</p>
+      <a href="/disclosure" class:list={[currentPath === "/disclosure" && "active"]}>Disclosure</a>
+      <a href="/privacy" class:list={[currentPath === "/privacy" && "active"]}>Privacy</a>
+      <a href="/about" class:list={[currentPath === "/about" && "active"]}>About</a>
+    </div>
   </div>
 </nav>
+
+<script>
+  const btn = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  if (btn && menu) {
+    btn.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    });
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      });
+    });
+  }
+</script>
