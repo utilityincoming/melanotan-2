@@ -2,6 +2,8 @@
 import { money } from "../lib/format";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
+import SyringeRuler from "../components/viz/SyringeRuler.astro";
+import ReconstitutionDiagram from "../components/viz/ReconstitutionDiagram.astro";
 import DoseTable from "../components/DoseTable.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import { DOSE_MCG, DISCOUNT_CODE, DISCOUNT_PCT, NET_PRICE, COST_PER_DOSE } from "../config";
@@ -9,7 +11,8 @@ import { DOSE_MCG, DISCOUNT_CODE, DISCOUNT_PCT, NET_PRICE, COST_PER_DOSE } from 
 const title = "Melanotan 2 Dosage & Reconstitution Protocol";
 const description = "Review terminology used for Melanotan 2 concentrations and schedules, and the limits of applying early research to personal use.";
 
-const concentrationMgPerMl = 10 / 2;
+const volumeMl = 2;
+const concentrationMgPerMl = 10 / volumeMl;
 const mcgPerU100Unit = concentrationMgPerMl * 1000 / 100;
 
 const doseRows = [
@@ -28,16 +31,18 @@ const doseRows = [
   <div class="text-sand-muted leading-relaxed space-y-4">
     <p>
       MT-2 is supplied as a lyophilized powder in a sterile vial. Reconstitute with
-      bacteriostatic water (BAC water). The most common dilution for a 10 mg vial is 2 mL
+      bacteriostatic water (BAC water). The most common dilution for a 10 mg vial is {volumeMl} mL
       of BAC water, producing a concentration of {concentrationMgPerMl} mg/mL, equivalent to {mcgPerU100Unit} mcg per volume marking of one unit on a U-100 syringe.
     </p>
+    <SyringeRuler mcgPerUnit={mcgPerU100Unit} />
     <ol class="list-decimal ml-5 space-y-2">
       <li>Swab the vial stopper with an alcohol wipe.</li>
-      <li>Draw 2 mL of bacteriostatic water into a sterile syringe.</li>
+      <li>Draw {volumeMl} mL of bacteriostatic water into a sterile syringe.</li>
       <li>Insert the needle through the stopper at an angle, aiming the stream at the glass wall — not directly at the powder.</li>
       <li>Gently roll the vial between palms. Do not shake. Let it sit for 5–10 minutes if cloudy.</li>
       <li>Store reconstituted peptide at 2–8°C (refrigerated). Use within 30 days.</li>
     </ol>
+    <ReconstitutionDiagram volumeMl={volumeMl} />
   </div>
 
   <SectionHeading title="Loading Phase" id="loading" />

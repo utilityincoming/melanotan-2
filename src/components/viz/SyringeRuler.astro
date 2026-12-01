@@ -1,0 +1,18 @@
+---
+interface Props { mcgPerUnit: number }
+const { mcgPerUnit } = Astro.props;
+const id = crypto.randomUUID();
+const marks = [5, 10, 20];
+---
+<svg viewBox="0 0 280 108" class="block w-full max-w-md mx-auto" role="img" aria-labelledby={id} aria-describedby={id+"-desc"}>
+  <title id={id}>U-100 barrel markings at {mcgPerUnit / 10} mg/mL</title>
+  <desc id={id+"-desc"}>One mark represents 0.01 mL. For this concentration, {marks.map(n => n+" units correspond to "+n*mcgPerUnit+" mcg").join(", ")}.</desc>
+  <g fill="none" stroke="var(--diagram-muted)" stroke-width="var(--viz-stroke-main)">
+    <path d="M12 41h12l6-7h225v32H30l-6-7H12zM255 29v42m0-20h13m0-9v17"/>
+    {Array.from({length:21},(_,n) => <path d={`M${32+n*10} 35v${marks.includes(n) ? 23 : 9}`} stroke={marks.includes(n) ? "var(--diagram-accent)" : undefined}/>)}
+  </g>
+  <g text-anchor="middle" fill="var(--diagram-ink)" font-size="12">
+    {marks.map(n => <g><text x={32+n*10} y="25">{n} units</text><text x={32+n*10} y="84">{n*mcgPerUnit} mcg</text></g>)}
+    <text x="140" y="104" fill="var(--diagram-muted)">U-100 · {mcgPerUnit / 10} mg/mL example</text>
+  </g>
+</svg>

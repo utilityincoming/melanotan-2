@@ -1,0 +1,45 @@
+---
+interface Props { volumeMl: number }
+const { volumeMl } = Astro.props;
+const id = crypto.randomUUID();
+const labels = [["Swab", "stopper"], ["Draw", volumeMl+" mL"], ["Aim at", "vial wall"], ["Roll", "gently"], ["Keep", "chilled"]];
+---
+<svg viewBox="0 0 280 108" class="strip block w-full max-w-md mx-auto" aria-hidden="true">
+  <defs>
+    <g id={id+"-vial"}><path d="M-5-10H5v4l3 4v14H-8V-2l3-4zM-6-13H6v3H-6z"/></g>
+    <g id={id+"-syringe"}><path d="M-17 0h6m0-3h21v6h-21zm21 3h5m0-4v8m-21-6v2m5-2v2"/></g>
+  </defs>
+  <path class="rail" d="M28 14h224" pathLength="1" fill="none" stroke="var(--diagram-muted)" stroke-width="var(--viz-stroke-fine)"/>
+  {labels.map(([top,bottom],i) => <g transform={`translate(${28+i*56})`}>
+    <circle cy="14" r="10" fill="var(--color-ink)" stroke="var(--diagram-accent)"/>
+    <g stroke="var(--diagram-ink)" stroke-width="var(--viz-stroke-main)" stroke-linejoin="round" fill="none">
+      {i===0 && <g><use href={"#"+id+"-vial"} y="53"/><path d="m-10 36 7-7 9 4-7 7z"/></g>}
+      {i===1 && <use href={"#"+id+"-syringe"} transform="translate(0 48) rotate(-25)"/>}
+      {i===2 && <g><use href={"#"+id+"-vial"} y="55"/><use href={"#"+id+"-syringe"} transform="translate(8 36) rotate(-55)"/></g>}
+      {i===3 && <g><use href={"#"+id+"-vial"} transform="translate(0 49) rotate(18)"/><path d="M-14 55q-7-9 0-16m-5 1 5-2 1 5"/></g>}
+      {i===4 && <g><rect x="-13" y="32" width="26" height="32" rx="2"/><path d="M-13 42h26m-21 5v7"/></g>}
+    </g>
+    <g text-anchor="middle" font-size="12" fill="var(--diagram-ink)">
+      <text y="18">{i+1}</text><text y="84">{top}</text><text y="100">{bottom}</text>
+    </g>
+  </g>)}
+</svg>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .draw .rail { stroke-dasharray: 1; animation: trace 400ms ease-out; }
+    @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  }
+</style>
+<script>
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("draw");
+          observer.unobserve(entry.target);
+        }
+      }
+    });
+    document.querySelectorAll("svg.strip").forEach(strip => observer.observe(strip));
+  }
+</script>
