@@ -84,9 +84,9 @@ const comparisons = [250, 500, 1000].map(mcg => ({
   <DoseScale total={DOSES_PER_VIAL} consumed={Math.min(monthlyExampleDoses, DOSES_PER_VIAL)} />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      At {money(COST_PER_DOSE)} per {DOSE_MCG} mcg dose, MT-2 costs roughly {perMonth(COST_PER_DOSE, 30)} per month
-      during the loading phase (daily administration) and under {perMonth(COST_PER_DOSE, monthlyExampleDoses)} per month
-      during maintenance (2–3× per week).
+      At {money(COST_PER_DOSE)} per {DOSE_MCG} mcg portion, a month with {monthlyExampleDoses} portions costs
+      {perMonth(COST_PER_DOSE, monthlyExampleDoses)}. A month with 30 portions costs {perMonth(COST_PER_DOSE, 30)}.
+      These are budgeting examples.
     </p>
     {FORMAT_COST.value === true && <p>Smaller formats cost more per milligram.</p>}
     <p>
