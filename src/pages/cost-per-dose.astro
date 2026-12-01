@@ -1,4 +1,5 @@
 ---
+import { money, doseCost, perMonth } from "../lib/format";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
@@ -16,16 +17,11 @@ const title = "Melanotan 2 Cost Per Dose — Price Breakdown & Calculator";
 const description =
   "Melanotan 2 cost per dose calculator: vial price, discount, reconstitution, and per-dose economics. Transparent pricing. Research use only.";
 
-// Compute costs for various dose sizes
-function costForDose(mcg: number) {
-  return +((NET_PRICE / (10_000 / mcg)).toFixed(2));
-}
-
-const comparisons = [
-  { label: "250 mcg", cost: costForDose(250), doses: +(10_000 / 250).toFixed(0) },
-  { label: "500 mcg", cost: costForDose(500), doses: +(10_000 / 500).toFixed(0) },
-  { label: "1000 mcg (1 mg)", cost: costForDose(1000), doses: +(10_000 / 1000).toFixed(0) },
-];
+const vialMcg = DOSES_PER_VIAL * DOSE_MCG;
+const comparisons = [250, 500, 1000].map(mcg => ({
+  label: mcg === 1000 ? "1000 mcg (1 mg)" : `${mcg} mcg`,
+  doses: vialMcg / mcg,
+}));
 ---
 
 <Base title={title} description={description} ogSlug="cost-per-dose">
@@ -39,12 +35,12 @@ const comparisons = [
   <div class="grid gap-4 sm:grid-cols-2">
     <div class="card">
       <p class="text-sand-muted text-xs uppercase tracking-wider">List Price</p>
-      <p class="text-2xl font-[Fraunces] text-sand mt-1">${PRICE_LIST}</p>
+      <p class="text-2xl font-[Fraunces] text-sand mt-1">{money(PRICE_LIST)}</p>
       <p class="text-sand-muted text-xs mt-0.5">10 mg lyophilized vial</p>
     </div>
     <div class="card">
       <p class="text-sand-muted text-xs uppercase tracking-wider">With {DISCOUNT_CODE}</p>
-      <p class="text-2xl font-[Fraunces] text-hot mt-1">${NET_PRICE}</p>
+      <p class="text-2xl font-[Fraunces] text-hot mt-1">{money(NET_PRICE)}</p>
       <p class="text-sand-muted text-xs mt-0.5">{DISCOUNT_PCT}% off at checkout</p>
     </div>
     <div class="card">
@@ -54,8 +50,8 @@ const comparisons = [
     </div>
     <div class="card">
       <p class="text-sand-muted text-xs uppercase tracking-wider">Cost per {DOSE_MCG} mcg Dose</p>
-      <p class="text-2xl font-[Fraunces] text-hot mt-1">${COST_PER_DOSE}</p>
-      <p class="text-sand-muted text-xs mt-0.5">${NET_PRICE} &divide; {DOSES_PER_VIAL}</p>
+      <p class="text-2xl font-[Fraunces] text-hot mt-1">{money(COST_PER_DOSE)}</p>
+      <p class="text-sand-muted text-xs mt-0.5">{money(NET_PRICE)} &divide; {DOSES_PER_VIAL}</p>
     </div>
   </div>
 
@@ -73,7 +69,7 @@ const comparisons = [
         {comparisons.map((c) => (
           <tr class="border-b hairline">
             <td class="py-3 pr-4 text-sand font-medium">{c.label}</td>
-            <td class="py-3 px-4 text-hot font-semibold">${c.cost}</td>
+            <td class="py-3 px-4 text-hot font-semibold">{doseCost(NET_PRICE, c.doses)}</td>
             <td class="py-3 pl-4">{c.doses}</td>
           </tr>
         ))}
@@ -84,8 +80,8 @@ const comparisons = [
   <SectionHeading title="How Costs Compare" id="compare" />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      At ${COST_PER_DOSE} per {DOSE_MCG} mcg dose, MT-2 costs roughly ${+(COST_PER_DOSE * 30).toFixed(2)} per month
-      during the loading phase (daily administration) and under ${+(COST_PER_DOSE * 12).toFixed(2)} per month
+      At {money(COST_PER_DOSE)} per {DOSE_MCG} mcg dose, MT-2 costs roughly {perMonth(COST_PER_DOSE, 30)} per month
+      during the loading phase (daily administration) and under {perMonth(COST_PER_DOSE, 12)} per month
       during maintenance (2–3× per week).
     </p>
     <p>
@@ -93,13 +89,12 @@ const comparisons = [
       offers the lowest cost per dose across available sizes.
     </p>
     <p>
-      All prices are computed from the single config source. The discount code {DISCOUNT_CODE}
-      applies a flat {DISCOUNT_PCT}% to the list price of ${PRICE_LIST}. No hidden fees. No
+      All prices are computed from the single config source. The discount code {DISCOUNT_CODE}{" "}applies a flat {DISCOUNT_PCT}% to the list price of {money(PRICE_LIST)}. No hidden fees. No
       subscription upsells.
     </p>
   </div>
 
   <div class="mt-12 flex justify-center">
-    <AffiliateCta source="cost-per-dose" label={`Get MT-2 at $${NET_PRICE} — Code ${DISCOUNT_CODE}`} size="lg" />
+    <AffiliateCta source="cost-per-dose" label={`Get MT-2 at ${money(NET_PRICE)} — Code ${DISCOUNT_CODE}`} size="lg" />
   </div>
 </Base>

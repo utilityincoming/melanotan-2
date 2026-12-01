@@ -22,8 +22,8 @@ export const DISCOUNT_CODE = "MELANOTAN";
 export const DOSES_PER_VIAL = 40;
 export const DOSE_MCG = 250;
 
-export const NET_PRICE = +(PRICE_LIST * (1 - DISCOUNT_PCT / 100)).toFixed(2);
-export const COST_PER_DOSE = +(NET_PRICE / DOSES_PER_VIAL).toFixed(2);
+export const NET_PRICE = Math.round(PRICE_LIST * (100 - DISCOUNT_PCT)) / 100;
+export const COST_PER_DOSE = Math.round((NET_PRICE * 100) / DOSES_PER_VIAL) / 100;
 
 // ── Domain & analytics ──
 export const SITE_URL = "https://melanotan-2.com";

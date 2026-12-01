@@ -1,4 +1,5 @@
 ---
+import { money } from "../lib/format";
 import { PRICE_LIST, DISCOUNT_PCT, NET_PRICE, DISCOUNT_CODE, DOSES_PER_VIAL, COST_PER_DOSE } from "../config";
 import AffiliateCta from "./AffiliateCta.astro";
 ---
@@ -12,12 +13,12 @@ import AffiliateCta from "./AffiliateCta.astro";
   <p class="text-sand-muted text-xs uppercase tracking-wider">Melanotan 2 &middot; 10 mg</p>
 
   <div class="mt-2 flex items-baseline gap-2">
-    <span class="text-4xl font-bold font-[Fraunces] text-sand">${NET_PRICE}</span>
-    <span class="text-lg text-sand-muted line-through">${PRICE_LIST}</span>
+    <span class="text-4xl font-bold font-[Fraunces] text-sand">{money(NET_PRICE)}</span>
+    <span class="text-lg text-sand-muted line-through">{money(PRICE_LIST)}</span>
   </div>
 
   <p class="text-sand-muted text-sm mt-1">
-    ${COST_PER_DOSE} per 250 mcg dose &middot; ~{DOSES_PER_VIAL} doses per vial
+    {money(COST_PER_DOSE)} per 250 mcg dose &middot; ~{DOSES_PER_VIAL} doses per vial
   </p>
 
   <div class="mt-5">
