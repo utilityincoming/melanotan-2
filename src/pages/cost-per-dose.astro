@@ -3,6 +3,7 @@ import { FORMAT_COST } from "../content/claims";
 import { money, doseCost, perMonth } from "../lib/format";
 import DoseScale from "../components/viz/DoseScale.astro";
 import ReviewDate from "../components/ReviewDate.astro";
+import RelatedLinks from "../components/RelatedLinks.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
@@ -101,4 +102,9 @@ export const lastReviewed = "2026-11-30";
   <div class="mt-12 flex justify-center">
     <AffiliateCta source="cost-per-dose" label={`Get MT-2 at ${money(NET_PRICE)} — Code ${DISCOUNT_CODE}`} size="lg" />
   </div>
+  <RelatedLinks links={[
+    { href: "/protocol/", label: "Research protocols" },
+    { href: "/", label: "Vial pricing overview" },
+    { href: "/testing-and-coa/", label: "Read a batch certificate" },
+  ]} />
 </Base>

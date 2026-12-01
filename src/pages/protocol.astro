@@ -3,6 +3,7 @@ import { protocolEvidence } from "../content/study-findings";
 import { PMIDS, REGULATORY } from "../content/claims";
 import ProvenanceBlock from "../components/ProvenanceBlock.astro";
 import ReviewDate from "../components/ReviewDate.astro";
+import RelatedLinks from "../components/RelatedLinks.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import SyringeRuler from "../components/viz/SyringeRuler.astro";
@@ -82,4 +83,9 @@ export const lastReviewed = "2026-11-30";
   <div class="mt-12 flex justify-center">
     <AffiliateCta source="protocol-bottom" label="Buy Melanotan 2 10mg" size="lg" />
   </div>
+  <RelatedLinks links={[
+    { href: "/testing-and-coa/", label: "Read a batch certificate" },
+    { href: "/side-effects/", label: "Reported side effects" },
+    { href: "/cost-per-dose/", label: "Cost per dose" },
+  ]} />
 </Base>
