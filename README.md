@@ -1,4 +1,4 @@
-# melanotan-2.com
+# Melanotan-2.com
 
 An affiliate-supported reference to Melanotan 2 research. Readers can follow published studies, interpret batch reports, and compare pricing assumptions. Purchases take place on the supplier's site. The disclosure page explains the commission relationship.
 
@@ -20,7 +20,7 @@ Use Node 22.23.4 or later (CI uses Node 24). Run `npm ci` to install from the lo
 
 ## Architecture and deployment
 
-Astro 7 prerenders the routes in `src/pages/`. Tailwind v4 uses the Vite plugin and shared tokens in `src/styles/tokens.css`. The HTML contains the primary content. Small browser modules handle interactions. Scientific illustrations live in `src/components/viz/`. Social cards and touch icons render at build time.
+Astro prerenders the routes in `src/pages/`. Tailwind v4 uses the Vite plugin and shared tokens in `src/styles/tokens.css`. The HTML contains the primary content. Small browser modules handle interactions. Scientific illustrations live in `src/components/viz/`. Social cards and touch icons render at build time.
 
 Vercel serves production from `dist/`. Its headers and trailing-slash policy are in `vercel.json`. Keep the corresponding static header rules in `public/_headers` synchronized. The build requires no runtime service credentials.
 
