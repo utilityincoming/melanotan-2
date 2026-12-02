@@ -36,3 +36,9 @@ export const PMIDS = {
   wessells1998: "9679884",
   wessells2000: "11035391",
 } as const satisfies Record<keyof typeof references, string>;
+
+export const mt2ApprovalQuestion = "Is Melanotan-2 FDA-approved?";
+export const mt2AgencyNotice = {
+  label: "FDA regulatory notice",
+  href: "https://www.fda.gov/regulatory-information/electronic-reading-room/notice-opportunity-hearing-nooh-manookian-edward-8516",
+};
