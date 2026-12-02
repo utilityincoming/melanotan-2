@@ -1,22 +1,57 @@
 import { DOSES_PER_VIAL, DOSE_MCG } from "../config";
 import { protocolEvidence, uvStudy } from "./study-findings";
-import { REGULATORY, regulatoryRow } from "./claims";
+import { REGULATORY, regulatoryRow, PMIDS, mt2ApprovalQuestion, mt2AgencyNotice } from "./claims";
 
 export interface FaqItem {
   question: string;
   answer: string;
+  bullets?: string[];
+  table?: { headers: string[]; rows: string[][] };
+  sources?: { label: string; href: string }[];
 }
 
+const paper = (label: string, pmid: string) => ({ label, href: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
+
+export const overviewFaq: FaqItem[] = [
+  {
+    question: "What is Melanotan-2 (MT-2)?",
+    answer: "Melanotan-2 is a synthetic cyclic heptapeptide modeled on alpha-melanocyte-stimulating hormone (alpha-MSH). Researchers studied it in humans for its effects on pigmentation and erectile response.",
+    bullets: ["Structure: seven amino acids with a lactam ring.", "Receptor targets include MC1R, MC3R, MC4R and MC5R."],
+    sources: [paper("Phase I pigmentation study", PMIDS.dorr1996), paper("Erectile response trial", PMIDS.wessells1998)],
+  },
+  {
+    question: "How does Melanotan-2 work in the body?",
+    answer: "MT-2 activates melanocortin receptors. In pigment-producing skin cells, MC1R signaling increases cyclic AMP and stimulates production of eumelanin, a dark pigment. The cited study of UV exposure used MT-1, so it cannot quantify the effect of UV on MT-2.",
+    sources: [paper("Human pigmentation pilot", PMIDS.dorr1996), paper("MT-1 and UV study", PMIDS.dorr2004)],
+  },
+  {
+    question: "What is the difference between Melanotan-1 and Melanotan-2?",
+    answer: "Melanotan-1 (afamelanotide) is a linear peptide studied for photoprotection. Melanotan-2 is a shorter cyclic peptide that activates several melanocortin receptors. Human MT-2 studies examined pigmentation and erectile response.",
+    table: {
+      headers: ["Property", "Melanotan-1", "Melanotan-2"],
+      rows: [
+        ["Structure", "Linear, 13 amino acids", "Cyclic, 7 amino acids"],
+        ["Receptor activity", "Primarily MC1R", "MC1R, MC3R, MC4R and MC5R"],
+        ["Regulatory status", regulatoryRow.mt1, REGULATORY.mt2.status],
+      ],
+    },
+    sources: [{ label: "Regulatory decisions and comparison", href: "/mt-1-vs-mt-2/" }],
+  },
+  {
+    question: mt2ApprovalQuestion,
+    answer: `No. MT-2 has no U.S. marketing authorization for medical or cosmetic use. The regulatory decisions for afamelanotide concern a different drug and its indication for erythropoietic protoporphyria.`,
+    sources: [mt2AgencyNotice],
+  },
+  {
+    question: "What are the documented side effects and risks of Melanotan-2?",
+    answer: "Small trials reported nausea, reduced appetite, fatigue, yawning and erections. Separate case reports describe serious events after exposure. These reports cannot establish how often an event occurs or quantify long-term risk.",
+    bullets: ["Skin changes: a case report describes new moles and darkening of existing moles. Have a clinician assess a new or changing mole.", "Emergency symptoms: seek emergency care for an erection lasting four hours or longer."],
+    sources: [paper("MT-2 crossover trial", PMIDS.wessells1998), paper("Dermatology case report", PMIDS.schulze2014), { label: "Priapism case report", href: "https://pubmed.ncbi.nlm.nih.gov/33460908/" }],
+  },
+];
+
 export const faqItems: FaqItem[] = [
-  {
-    question: "What is Melanotan 2?",
-    answer:
-      "Melanotan 2 (MT-2) is a synthetic cyclic peptide modeled on alpha-melanocyte-stimulating hormone. It activates melanocortin receptors, including MC1R on pigment-producing skin cells.",
-  },
-  {
-    question: "What is the regulatory status of MT-2?",
-    answer: `MT-2 regulatory status: ${REGULATORY.mt2.status}. Afamelanotide is a different compound with a separate regulatory history.`,
-  },
+  ...overviewFaq,
   {
     question: "How is Melanotan 2 administered?",
     answer:
@@ -26,11 +61,6 @@ export const faqItems: FaqItem[] = [
     question: "Do the published studies establish a dosing schedule for MT-2?",
     answer:
       `${protocolEvidence.pilot} ${protocolEvidence.comparison} ${protocolEvidence.limit}`,
-  },
-  {
-    question: "What side effects have been documented?",
-    answer:
-      "The MT-2 trials reported nausea, yawning, stretching, decreased appetite, erections, and fatigue. Their small samples limit estimates of frequency.",
   },
   {
     question: "Does Melanotan 2 work without UV exposure?",
@@ -46,11 +76,6 @@ export const faqItems: FaqItem[] = [
     question: "Can Melanotan 2 be used with other peptides?",
     answer:
       "No published human data exists on MT-2 co-administration with other research peptides. The safety profile of combination protocols is unknown. Researchers are advised to test compounds in isolation.",
-  },
-  {
-    question: "What is the difference between Melanotan 1 and Melanotan 2?",
-    answer:
-      `Melanotan 1 (afamelanotide) is an MC1R-selective agonist developed primarily for photoprotection in erythropoietic protoporphyria. MT-2 is broader-spectrum, with affinity for MC1R, MC3R, MC4R, and MC5R\u2014producing tanning, appetite effects, and the erectile response absent from MT-1. Afamelanotide: ${regulatoryRow.mt1}. MT-2: ${REGULATORY.mt2.status}.`,
   },
   {
     question: "Why is third-party testing important?",

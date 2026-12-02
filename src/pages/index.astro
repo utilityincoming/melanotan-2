@@ -15,10 +15,10 @@ import TimelineRail from "../components/viz/TimelineRail.astro";
 import SideEffectTable from "../components/SideEffectTable.astro";
 import DecisionBlock from "../components/DecisionBlock.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
-import FaqList from "../components/FaqList.astro";
+import AeoFaqSection from "../components/AeoFaqSection.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import CodeCopy from "../components/CodeCopy.astro";
-import { faqItems } from "../content/faq";
+import { faqItems, overviewFaq } from "../content/faq";
 import {
   DISCOUNT_PCT,
   NET_PRICE,
@@ -246,8 +246,7 @@ export const lastReviewed = "2026-12-02";
   </div>
 
   <!-- FAQ -->
-  <SectionHeading title="Frequently Asked Questions" id="faq" />
-  <FaqList items={faqItems.slice(0, 5)} />
+  <AeoFaqSection title="Frequently Asked Questions" id="faq" items={overviewFaq} />
   <p class="mt-4 text-center">
     <a href="/faq/" class="text-hot underline underline-offset-2 text-sm">See all {faqItems.length} questions &rarr;</a>
   </p>
