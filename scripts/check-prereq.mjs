@@ -12,7 +12,7 @@ const labels = slots.map(slot => {
   return match.length === 1 ? text(match[0][2]).split(/20% off|with code/)[0].trim() : "";
 });
 const checks = {
-  headline: text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "").includes("Sixty cents a dose"),
+  headline: text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "") === "Melanotan 2 and the science of pigmentation",
   intro: !home.includes("Explore the research behind"),
   comparison: /import DecisionBlock from/.test(home) && html.includes("Which evidence fits your question?"),
   provenance: html.includes("Practice evidence") && html.includes("PMID 8637402"),
