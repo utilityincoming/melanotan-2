@@ -29,8 +29,8 @@ import {
   COST_PER_DOSE,
 } from "../config";
 
-const title = "Melanotan 2 10mg — Research Reference & Pricing";
-const description = "Explore Melanotan 2 (MT-2) research, reported side effects, vial pricing, and how to read a batch certificate of analysis.";
+const title = "Melanotan 2 Research Guide to Pigmentation and MT-2";
+const description = "Learn how Melanotan 2 interacts with melanocortin receptors, what human studies reported about pigmentation, and how to interpret a vial's batch report.";
 
 const timingEvents = [
   {
@@ -76,7 +76,7 @@ const comparisonRows = [
   regulatoryRow,
   { aspect: "Half-life", mt1: "~30 min", mt2: "~30\u201360 min (subcutaneous)" },
 ];
-export const lastReviewed = "2026-11-30";
+export const lastReviewed = "2026-12-02";
 ---
 
 <Base lastReviewed={lastReviewed}
@@ -181,7 +181,7 @@ export const lastReviewed = "2026-11-30";
   <SectionHeading title="What the trials reported" id="side-effects" subtitle="Findings from small clinical trials and a dermatology case report." />
   <SideEffectTable rows={sideEffectRows} />
   <p class="mt-4 text-sand-muted text-sm prose">
-    Sources: <a href="/side-effects" class="text-hot underline underline-offset-2">Full side effects page</a>
+    Sources: <a href="/side-effects/" class="text-hot underline underline-offset-2">MT-2 side effects and study sources</a>
   </p>
 
   <a class="underline" href="#vial">Start with one vial</a>
@@ -192,7 +192,7 @@ export const lastReviewed = "2026-11-30";
   <ComparisonTable rows={comparisonRows} />
   <DecisionBlock />
   <p class="mt-4 text-center">
-    <a href="/mt-1-vs-mt-2" class="text-hot underline underline-offset-2 text-sm">Full comparison &rarr;</a>
+    <a href="/mt-1-vs-mt-2/" class="text-hot underline underline-offset-2 text-sm">Compare MT-1 and MT-2 receptor activity &rarr;</a>
   </p>
 
   <!-- Supplier Quality -->
@@ -217,7 +217,7 @@ export const lastReviewed = "2026-11-30";
     </div>
   </div>
   <p class="mt-4 text-sand-muted text-sm prose">
-    <a href="/testing-and-coa" class="text-hot underline underline-offset-2">Read the testing &amp; COA guide &rarr;</a>
+    <a href="/testing-and-coa/" class="text-hot underline underline-offset-2">Read the testing &amp; COA guide &rarr;</a>
   </p>
 
   <!-- Limitations -->
@@ -254,7 +254,7 @@ export const lastReviewed = "2026-11-30";
   <SectionHeading title="Frequently Asked Questions" id="faq" />
   <FaqList items={faqItems.slice(0, 5)} />
   <p class="mt-4 text-center">
-    <a href="/faq" class="text-hot underline underline-offset-2 text-sm">See all {faqItems.length} questions &rarr;</a>
+    <a href="/faq/" class="text-hot underline underline-offset-2 text-sm">See all {faqItems.length} questions &rarr;</a>
   </p>
 
   <!-- Final CTA -->

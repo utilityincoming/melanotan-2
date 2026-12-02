@@ -4,9 +4,9 @@ import ReviewDate from "../components/ReviewDate.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 
-const title = `Privacy Policy — ${SITE_NAME}`;
-const description = `Learn how hosting logs, cookies, and affiliate links are handled when you visit ${SITE_NAME} or follow a supplier link.`;
-export const lastReviewed = "2026-11-30";
+const title = "Privacy Policy for Visitors to the MT-2 Research Guide";
+const description = "Read how melanotan-2.com handles hosting logs, cookies and links to external sites, and what happens when you follow a referral from this MT-2 research guide.";
+export const lastReviewed = "2026-12-02";
 ---
 
 <Base lastReviewed={lastReviewed} title={title} description={description} ogSlug="privacy">
@@ -26,10 +26,8 @@ export const lastReviewed = "2026-11-30";
   <SectionHeading title="Hosting &amp; Logs" id="hosting" />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      This site is hosted on Cloudflare Pages. Cloudflare may collect standard server logs
-      (IP address, user agent, referrer) as part of its content delivery infrastructure.
-      These logs are not accessible to the site operator. Refer to Cloudflare's privacy
-      policy for details on their data handling.
+      Vercel serves this site and may process request data such as IP addresses and browser information.
+      See <a class="underline" href="https://vercel.com/legal/privacy-policy">Vercel’s privacy policy</a> for details.
     </p>
   </div>
 
