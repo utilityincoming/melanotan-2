@@ -11,6 +11,7 @@ import ReconstitutionDiagram from "../components/viz/ReconstitutionDiagram.astro
 import AffiliateCta from "../components/AffiliateCta.astro";
 import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
+const headline = "Melanotan 2 Research Protocols";
 const title = "Melanotan 2 Research Protocols and Concentration Examples";
 const description = "Understand MT-2 concentration units, dilution arithmetic and the schedule used in the human pilot. See where the evidence for a routine schedule ends.";
 
@@ -21,8 +22,8 @@ const mcgPerU100Unit = concentrationMgPerMl * 1000 / 100;
 export const lastReviewed = "2026-12-02";
 ---
 
-<Base article lastReviewed={lastReviewed} title={title} description={description} ogSlug="protocol">
-  <h1>Melanotan 2 Research Protocols</h1>
+<Base article={headline} lastReviewed={lastReviewed} title={title} description={description} ogSlug="protocol">
+  <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg">
     The concentration example below explains the units used on this page. MT-2 regulatory status: {REGULATORY.mt2.status}. Early studies do not establish a dosing schedule for personal use.

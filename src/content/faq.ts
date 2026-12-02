@@ -11,12 +11,11 @@ export const faqItems: FaqItem[] = [
   {
     question: "What is Melanotan 2?",
     answer:
-      `Melanotan 2 (MT-2) is a synthetic analogue of alpha-melanocyte-stimulating hormone (\u03b1-MSH). It binds to melanocortin receptors, primarily MC1R, stimulating melanogenesis\u2014the production of eumelanin in the skin. MT-2 was developed at the University of Arizona and studied in clinical trials throughout the 1990s and early 2000s. It is sold for research purposes only. Regulatory status: ${REGULATORY.mt2.status}.`,
+      "Melanotan 2 (MT-2) is a synthetic cyclic peptide modeled on alpha-melanocyte-stimulating hormone. It activates melanocortin receptors, including MC1R on pigment-producing skin cells.",
   },
   {
-    question: "Is Melanotan 2 legal?",
-    answer:
-      `MT-2 regulatory status: ${REGULATORY.mt2.status}. In the United States it is sold for research use only. It is not a scheduled substance at the federal level. Regulations vary by jurisdiction. Purchasers are responsible for understanding the laws in their location.`,
+    question: "What is the regulatory status of MT-2?",
+    answer: `MT-2 regulatory status: ${REGULATORY.mt2.status}. Afamelanotide is a different compound with a separate regulatory history.`,
   },
   {
     question: "How is Melanotan 2 administered?",

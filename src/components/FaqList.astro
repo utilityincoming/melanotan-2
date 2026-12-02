@@ -11,8 +11,8 @@ const { items } = Astro.props;
   {items.map((item: FaqItem, i: number) => (
     <details class="card group" open={i === 0}>
       <summary class="cursor-pointer list-none flex items-center justify-between gap-3">
-        <span class="text-sand font-medium text-base">{item.question}</span>
-        <span class="text-hot text-lg transition-transform group-open:rotate-45">&plus;</span>
+        <h3 class="flex w-full items-center justify-between gap-3 text-sand font-medium text-base">{item.question}
+        <span aria-hidden="true" class="text-hot text-lg transition-transform group-open:rotate-45 after:content-['+']"></span></h3>
       </summary>
       <div class="mt-3 text-sand-muted text-sm leading-relaxed border-t hairline pt-3">
         {item.answer}

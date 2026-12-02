@@ -7,13 +7,14 @@ import SectionHeading from "../components/SectionHeading.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
+const headline = "Testing & Certificate of Analysis";
 const title = "Melanotan 2 Batch Testing and Certificate of Analysis";
 const description = "Read a Melanotan 2 certificate of analysis, match the lot number to the vial and distinguish HPLC purity, mass spectrometry results and peptide content.";
 export const lastReviewed = "2026-12-02";
 ---
 
-<Base article lastReviewed={lastReviewed} title={title} description={description} ogSlug="testing-and-coa">
-  <h1>Testing &amp; Certificate of Analysis</h1>
+<Base article={headline} lastReviewed={lastReviewed} title={title} description={description} ogSlug="testing-and-coa">
+  <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg max-w-2xl">
     A certificate of analysis reports measurements for a particular sample. Start by matching the lot number on the report to the vial.
@@ -37,7 +38,8 @@ export const lastReviewed = "2026-12-02";
     </p>
   </div>
 
-  <SectionHeading title="What a COA Contains" id="coa-contents" />
+  <SectionHeading title="How do you match a certificate of analysis to a vial?" id="coa-contents" />
+  <p class="mb-4 text-sand-muted">Compare the lot identifier on the vial with the identifier on the report. Then check the laboratory, test date, method and result for that sample.</p>
   <LotBadge />
   <CoaExample />
   <div class="text-sand-muted leading-relaxed space-y-4">

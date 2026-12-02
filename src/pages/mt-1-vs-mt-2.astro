@@ -7,6 +7,7 @@ import ComparisonTable from "../components/ComparisonTable.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
+const headline = "Melanotan 1 vs Melanotan 2";
 const title = "Melanotan 1 vs Melanotan 2 in Human Peptide Research";
 const description = "Compare afamelanotide and Melanotan 2 by receptor activity, clinical research and regulatory status. See how the evidence differs between the two peptides.";
 
@@ -22,14 +23,15 @@ const comparisonRows = [
 export const lastReviewed = "2026-12-02";
 ---
 
-<Base article lastReviewed={lastReviewed} title={title} description={description} ogSlug="mt-1-vs-mt-2">
-  <h1>Melanotan 1 vs Melanotan 2</h1>
+<Base article={headline} lastReviewed={lastReviewed} title={title} description={description} ogSlug="mt-1-vs-mt-2">
+  <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg max-w-2xl">
     They share a name but not a receptor profile. Afamelanotide is marketed as {REGULATORY.afamelanotide.brand} for {REGULATORY.afamelanotide.indication}. MT-2 is a research peptide with a broader — and more side-effect-laden — receptor footprint.
   </p>
 
-  <SectionHeading title="Side-by-Side Comparison" id="comparison" />
+  <SectionHeading title="How do MT-1 and MT-2 differ?" id="comparison" />
+  <p class="mb-4 text-sand-muted">MT-1 is afamelanotide, a linear peptide. MT-2 is a cyclic peptide that acts on several melanocortin receptors. Their clinical studies examined different outcomes.</p>
   <ComparisonTable rows={comparisonRows} />
 
   <SectionHeading title="Key Differences in Detail" id="details" />
