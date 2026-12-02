@@ -2,11 +2,11 @@
 import ReviewDate from "../components/ReviewDate.astro";
 import Base from "../layouts/Base.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
-import { DISCOUNT_CODE, DISCOUNT_PCT, SITE_NAME } from "../config";
-export const lastReviewed = "2026-11-30";
+import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
+export const lastReviewed = "2026-12-02";
 ---
 
-<Base lastReviewed={lastReviewed} noindex title={`Page Not Found — ${SITE_NAME}`} description="The page you requested was not found.">
+<Base lastReviewed={lastReviewed} noindex title="Page Not Found on the Melanotan 2 Research Reference Site" description="The requested page could not be found on melanotan-2.com. Return to the research guide for information on MT-2, human studies, batch testing and vial pricing.">
   <div class="py-20 text-center">
     <h1 class="text-6xl font-bold text-bronze">404</h1>
   <ReviewDate date={lastReviewed} />

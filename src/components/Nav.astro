@@ -2,15 +2,15 @@
 import Logo from "./viz/Logo.astro";
 const pages = [
   { href: "/", label: "Home" },
-  { href: "/protocol", label: "Protocol" },
-  { href: "/mt-1-vs-mt-2", label: "MT-1 vs MT-2" },
-  { href: "/side-effects", label: "Side Effects" },
-  { href: "/cost-per-dose", label: "Cost" },
-  { href: "/testing-and-coa", label: "Testing & COA" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/protocol/", label: "Protocol" },
+  { href: "/mt-1-vs-mt-2/", label: "MT-1 vs MT-2" },
+  { href: "/side-effects/", label: "Side Effects" },
+  { href: "/cost-per-dose/", label: "Cost" },
+  { href: "/testing-and-coa/", label: "Testing & COA" },
+  { href: "/faq/", label: "FAQ" },
 ];
 
-const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") + "/";
 ---
 
 <nav class="w-full border-b hairline relative" aria-label="Main navigation">
@@ -68,9 +68,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
     ))}
     <div class="mt-6 pt-6 border-t hairline">
       <p class="text-sand-muted text-xs uppercase tracking-wider mb-2">Affiliate Disclosure</p>
-      <a href="/disclosure" class:list={[currentPath === "/disclosure" && "active"]}>Disclosure</a>
-      <a href="/privacy" class:list={[currentPath === "/privacy" && "active"]}>Privacy</a>
-      <a href="/about" class:list={[currentPath === "/about" && "active"]}>About</a>
+      <a href="/disclosure/" class:list={[currentPath === "/disclosure/" && "active"]}>Disclosure</a>
+      <a href="/privacy/" class:list={[currentPath === "/privacy/" && "active"]}>Privacy</a>
+      <a href="/about/" class:list={[currentPath === "/about/" && "active"]}>About</a>
     </div>
   </dialog>
 </nav>
