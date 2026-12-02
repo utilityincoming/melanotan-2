@@ -1,7 +1,19 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { posix } from "node:path";
 
+import { PMIDS } from "../src/content/claims.ts";
+import { references } from "../src/content/references.ts";
+
 const violations = [];
+const seen = new Set();
+for (const key of new Set([...Object.keys(references), ...Object.keys(PMIDS)])) {
+  const ref = references[key];
+  const pmid = PMIDS[key];
+  if (ref?.key !== key || !ref.citation?.trim() || !/^[1-9]\d*$/.test(pmid) || seen.has(pmid)) {
+    violations.push(`Invalid citation key or PMID: ${key}`);
+  }
+  seen.add(pmid);
+}
 function scan(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const file = posix.join(dir, entry.name);
@@ -26,5 +38,5 @@ if (violations.length) {
   console.error(violations.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log("PASS: no inline regulatory claims or currency figures");
+  console.log("PASS: claim literals and citation registry checked");
 }
