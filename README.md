@@ -1,56 +1,35 @@
 # melanotan-2.com
 
-Content-led affiliate site for Melanotan 2 research reference. Static Astro build → Cloudflare Pages.
+An affiliate-supported reference to Melanotan 2 research. Readers can follow published studies, interpret batch reports, and compare pricing assumptions. Purchases take place on the supplier's site. The disclosure page explains the commission relationship.
 
-## Stack
+## Run locally
 
-- Astro 7, static output, TypeScript strict
-- Tailwind v4 via `@tailwindcss/vite`
-- MDX content collections for long-form copy
-- Cloudflare Pages (`npm run build` → `dist/`)
+Use Node 22.23.4 or later (CI uses Node 24). Run `npm ci` to install from the lockfile.
 
-## Commands
-
-| Command | Action |
+| Command | Purpose |
 |---|---|
-| `npm run dev` | Dev server at localhost:4321 |
-| `npm run build` | Production build to `dist/` |
-| `npm run preview` | Preview production build |
-| `npm run check:links` | Verify no raw `aminoclub.com` outside config |
+| `npm run dev` | Start the Astro development server. |
+| `npm run build` | Run the prebuild checks and generate the static site in `dist/`. |
+| `npm run preview` | Serve the built site locally. |
+| `npm run astro -- --help` | Show the Astro CLI commands. |
+| `npm run check:claims` | Check regulatory and currency literals and the consistency of reference keys and PMIDs. |
+| `npm run check:links` | Check source files for supplier-domain literals outside the affiliate config. |
+| `npm run check:headers` | Compare Vercel and Cloudflare header rules. |
+| `npm run check:stale` | Check page review dates for validity and the 180-day freshness limit. |
+| `npm run check:prereq` | Build and verify the rendered homepage headline, introduction, comparison, provenance, CTA labels and batch state. |
 
-## Architecture
+## Architecture and deployment
 
-```
-src/
-  config.ts              # Single source: affiliate URL, pricing, domain
-  components/            # 14 Astro components (no React)
-  layouts/Base.astro     # Head, meta, OG, JSON-LD, sticky CTA
-  content/
-    pages/*.mdx          # Long-form copy (MDX collection)
-    references.ts        # 5 peer-reviewed citations (Dorr, Levine, Wessells)
-    faq.ts               # 11 typed Q&A pairs
-  pages/                 # Static routes (11 pages + sitemap + robots + OG)
-  styles/tokens.css      # Tailwind v4 tokens + Fraunces font
-```
+Astro 7 prerenders the routes in `src/pages/`. Tailwind v4 uses the Vite plugin and shared tokens in `src/styles/tokens.css`. The HTML contains the primary content. Small browser modules handle interactions. Scientific illustrations live in `src/components/viz/`. Social cards and touch icons render at build time.
 
-## Hard rules
+Vercel serves production from `dist/`. Its headers and trailing-slash policy are in `vercel.json`. Keep the corresponding static header rules in `public/_headers` synchronized. The build requires no runtime service credentials.
 
-1. **No `aminoclub.com` literals** outside `src/config.ts`. `npm run check:links` enforces.
-2. **All numbers from config.** Prices, doses, costs are computed, never typed in copy.
-3. **Every claim cites a reference.** No invented data.
-4. **RUO framing everywhere.** Not FDA approved, not medical advice.
-5. **Outbound links:** `rel="sponsored noopener"`, `target="_blank"`.
+`src/layouts/Base.astro` owns canonical URLs, social metadata and shared JSON-LD. The FAQ derives its schema from its visible answers. Interior pages share breadcrumb data between navigation and JSON-LD. The sitemap endpoint uses indexable page review dates. The robots endpoint publishes the sitemap URL.
 
-## Deploy
+## Editing and review
 
-Push to `main`. Cloudflare Pages auto-deploys from `dist/` via `npm run build`.
+`src/content/` holds the reference registry, PMIDs, regulatory sources, study findings, protocol provenance, FAQ data and batch state. Page templates also contain editorial copy. Follow the scientific and disclosure requirements in [AGENTS.md](AGENTS.md).
 
-Set env vars in Cloudflare dashboard: none required (fully static).
+The push and pull-request workflow runs the freshness and homepage checks and audits the built homepage with Lighthouse. The command list above covers the repository scripts; editorial review, broader accessibility testing and verifying sources remain separate work.
 
-### Homepage photography
-
-Place matched JPG, AVIF and WebP exports in `public/photos/` with the same basename.
-Set the slot's `src` to the JPG path (for example `/photos/vial.jpg`), set the
-intrinsic dimensions and supply the photo description. For the COA crop, replace
-the caption's batch placeholder with the lot printed on the report. Omit `src`
-to render the inline vial illustration.
+For homepage photography, place matching JPEG, AVIF and WebP exports in `public/photos/`, supply the JPEG path, intrinsic dimensions and descriptive alt text to PhotoSlot. The slot displays the vial illustration when the photo is absent or fails.

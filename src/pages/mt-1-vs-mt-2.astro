@@ -1,5 +1,5 @@
 ---
-import { REGULATORY, regulatoryRow } from "../content/claims";
+import { PMIDS, REGULATORY, regulatoryRow } from "../content/claims";
 import ReviewDate from "../components/ReviewDate.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
@@ -13,11 +13,7 @@ const description = "Compare afamelanotide and Melanotan 2 by receptor activity,
 const comparisonRows = [
   { aspect: "Full name", mt1: "Melanotan 1 (afamelanotide, α-MSH analogue with Nle at position 4 and D-Phe at position 7)", mt2: "Melanotan 2 (cyclic lactam analogue of α-MSH)" },
   { aspect: "Receptor affinity", mt1: "MC1R-selective", mt2: "MC1R, MC3R, MC4R, MC5R" },
-  { aspect: "Tanning mechanism", mt1: "MC1R → cAMP → melanogenesis", mt2: "MC1R → cAMP → melanogenesis (more potent)" },
-  { aspect: "Tanning potency", mt1: "Moderate", mt2: "High — ~1,000× α-MSH at MC1R in vitro" },
-  { aspect: "Erectile effect", mt1: "None (MC1R-selective)", mt2: "Documented in clinical trial (Wessells 1998)" },
-  { aspect: "Appetite suppression", mt1: "Minimal to none", mt2: "Documented; MC4R-mediated" },
-  { aspect: "Half-life (SC)", mt1: "~30 min (afamelanotide implant: 2–4 days)", mt2: "~30–60 min" },
+  { aspect: "Tanning mechanism", mt1: "MC1R → cAMP → melanogenesis", mt2: "MC1R → cAMP → melanogenesis" },
   regulatoryRow,
   { aspect: "Administration", mt1: `Subcutaneous implant (${REGULATORY.afamelanotide.brand}) or injection`, mt2: "Subcutaneous injection" },
   { aspect: "Reported effects", mt1: "Nausea, flushing, injection-site reaction", mt2: "Nausea, decreased appetite, yawning and erections (Wessells 1998)" },
@@ -41,10 +37,8 @@ export const lastReviewed = "2026-12-02";
     <div>
       <h3 class="text-hot">Receptor Selectivity</h3>
       <p class="mt-1">
-        MT-1 was engineered for MC1R selectivity. This limits tanning to one pathway and avoids
-        the MC4R-mediated effects. MT-2's broader profile is more potent for tanning — but the
-        MC4R agonism introduces appetite suppression and the erectile response. Whether this is a
-        feature or a side effect depends on the research context.
+        A receptor profile describes where a compound acts. It cannot tell a reader how much pigmentation
+        to expect or how often a person will experience a side effect.
       </p>
     </div>
     <div>
@@ -58,20 +52,17 @@ export const lastReviewed = "2026-12-02";
     <div>
       <h3 class="text-hot">Safety Data</h3>
       <p class="mt-1">
-        MT-1 (afamelanotide) has safety data from Phase III trials and post-marketing
-        surveillance totaling thousands of patient-years. MT-2 has Phase I/II data from fewer
-        than 100 subjects across published trials. No long-term safety data exists for MT-2.
+        The <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>MT-2 pilot</a>
+        followed a small group over a short period. It cannot quantify long-term risk.
+        See the <a class="underline" href="/side-effects/">findings and limits of the safety evidence</a>.
       </p>
     </div>
     <div>
       <h3 class="text-hot">Which Is "Better"?</h3>
       <p class="mt-1">
-        "Better" depends on the endpoint. If the goal is tanning with minimal off-target effects,
-        MT-1's selectivity is cleaner. If the goal is maximal tanning potency and the appetite
-        and erectile effects are tolerated or desired in the research protocol, MT-2's broader
-        profile may be relevant. MT-1's regulatory status makes it less accessible outside
-        clinical channels. MT-2's research-chemical status makes it widely available but
-        unregulated — third-party testing is essential.
+        Choose the evidence that matches the question. For EPP, consult the regulatory decisions above.
+        For erectile response, the <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.wessells1998}/`}>Wessells crossover trial</a>
+        studied MT-2 in men with psychogenic erectile dysfunction. It did not compare the two peptides.
       </p>
     </div>
   </div>
