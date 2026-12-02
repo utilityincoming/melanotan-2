@@ -33,3 +33,11 @@ Vercel serves production from `dist/`. Its headers and trailing-slash policy are
 The push and pull-request workflow runs the freshness and homepage checks and audits the built homepage with Lighthouse. The command list above covers the repository scripts; editorial review, broader accessibility testing and verifying sources remain separate work.
 
 For homepage photography, place matching JPEG, AVIF and WebP exports in `public/photos/`, supply the JPEG path, intrinsic dimensions and descriptive alt text to PhotoSlot. The slot displays the vial illustration when the photo is absent or fails.
+
+## Domain launch and recovery checklist
+
+1. Confirm the intended production commit in Vercel. Build with Node 24 and serve the Astro output from `dist/`. Attach both `melanotan-2.com` and `www.melanotan-2.com` to the project. The live site already serves from the apex.
+2. Identify the authoritative DNS provider and export the current zone before editing. If GoDaddy hosts DNS, replace conflicting parked A/AAAA records at @ and parked www records with the exact records Vercel shows for this project. Remove conflicting GoDaddy forwarding. Preserve MX, TXT, verification and unrelated subdomain records. Leave working records in place.
+3. Wait for Vercel to verify both domains and provision TLS. Select the HTTPS apex as primary and configure www as a permanent redirect in Vercel Domains. Verify a nested path and query survive the redirect. Vercel handles HTTP to HTTPS; the repository config normalizes page trailing slashes.
+4. Fetch live HTML for the homepage, FAQ and an article. Confirm 200 responses, rendered questions and answers, one H1, apex canonical and social URLs, and matching FAQ answers and article headlines in JSON-LD. Check a missing URL returns 404 and the preferred URL serves without a redirect loop.
+5. Verify `https://melanotan-2.com/robots.txt` advertises `https://melanotan-2.com/sitemap.xml`. In the verified Search Console domain property, submit that sitemap, inspect representative URLs with Test live URL, then request indexing for changed pages. After recrawl, compare Google's selected canonical with the declared canonical.

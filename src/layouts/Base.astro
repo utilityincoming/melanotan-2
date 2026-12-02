@@ -11,7 +11,7 @@ export interface Props {
   title: string;
   description: string;
   ogSlug?: string;
-  article?: boolean;
+  article?: string;
   noSticky?: boolean;
   noindex?: boolean;
   schema?: Record<string, unknown>;
@@ -22,7 +22,7 @@ const {
   description,
   lastReviewed,
   ogSlug = "default",
-  article = false,
+  article,
   noSticky = false,
   noindex = false,
   schema,
@@ -96,7 +96,7 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
       isPartOf: pageUrl === home
         ? { "@type": "WebSite", "@id": home + "#website", url: home, name: SITE_NAME, publisher }
         : { "@id": home + "#website" },
-      ...(article && { mainEntity: { "@type": "Article", headline: title, description,
+      ...(article && { mainEntity: { "@type": "Article", headline: article,
         mainEntityOfPage: pageUrl, image: ogImage, dateModified: lastReviewed, publisher } }),
       publisher: pageUrl === home ? { ...publisher, "@type": "Organization", name: SITE_NAME, url: home } : publisher,
       ...(crumbs.length > 1 && { breadcrumb: { "@type": "BreadcrumbList", itemListElement: crumbs } }),

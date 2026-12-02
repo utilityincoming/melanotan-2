@@ -9,20 +9,22 @@ import SideEffectTable from "../components/SideEffectTable.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
+const headline = "Melanotan 2 Side Effects";
 const title = "Melanotan 2 Side Effects and Findings From Human Studies";
 const description = "Read what human trials and case reports describe about MT-2, including nausea, changes in moles and prolonged erections, with links to the original sources.";
 
 export const lastReviewed = "2026-12-02";
 ---
 
-<Base article lastReviewed={lastReviewed} title={title} description={description} ogSlug="side-effects">
-  <h1>Melanotan 2 Side Effects</h1>
+<Base article={headline} lastReviewed={lastReviewed} title={title} description={description} ogSlug="side-effects">
+  <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg max-w-2xl">
     Two small trials describe symptoms observed after MT-2. A separate case report describes changes in moles. Their results do not establish how often those symptoms occur in the wider population.
   </p>
 
-  <SectionHeading title="Reported effects" id="table" />
+  <SectionHeading title="Which effects have researchers reported with MT-2?" id="table" />
+  <p class="mb-4 text-sand-muted">Small human trials reported nausea, reduced appetite, yawning and erections. A separate case report described changes in moles. These sources cannot estimate how often those effects occur in the wider population.</p>
   <SideEffectTable rows={sideEffectRows} />
 
   <SectionHeading title="Limits of the evidence" id="data" />
