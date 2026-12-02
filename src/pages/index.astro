@@ -21,8 +21,6 @@ import AffiliateCta from "../components/AffiliateCta.astro";
 import CodeCopy from "../components/CodeCopy.astro";
 import { faqItems } from "../content/faq";
 import {
-  SITE_URL,
-  PRICE_LIST,
   DISCOUNT_PCT,
   NET_PRICE,
   DISCOUNT_CODE,
@@ -89,18 +87,6 @@ export const lastReviewed = "2026-11-30";
     "@type": "WebPage",
     name: title,
     description: description,
-    mainEntity: {
-      "@type": "Product",
-      name: "Melanotan 2 10mg",
-      description,
-      offers: {
-        "@type": "Offer",
-        seller: { "@type": "Organization", name: "Amino Club" },
-        price: PRICE_LIST,
-        priceCurrency: "USD",
-        url: SITE_URL + "/",
-      },
-    },
     about: { "@type": "Thing", name: "Melanotan 2" },
   }}
 >
