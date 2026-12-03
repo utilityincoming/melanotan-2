@@ -40,7 +40,7 @@ export const lastReviewed = "2026-12-02";
       <li>Draw {volumeMl} mL of bacteriostatic water into a sterile syringe.</li>
       <li>Insert the needle through the stopper at an angle, aiming the stream at the glass wall — not directly at the powder.</li>
       <li>Gently roll the vial between palms. Do not shake. Let it sit for 5–10 minutes if cloudy.</li>
-      <li>Store reconstituted peptide at 2–8°C (refrigerated).</li>
+      <li>Check the formulation-specific storage instructions before refrigerating the vial.</li>
     </ol>
     <ReconstitutionDiagram volumeMl={volumeMl} />
   </div>
@@ -48,11 +48,10 @@ export const lastReviewed = "2026-12-02";
   <SectionHeading title="Trial and practice schedules" id="loading" />
   <ProvenanceBlock>
     <table class="mt-3 w-full text-left">
-      <caption class="text-left">Evidence for commonly described phases</caption>
-      <thead><tr><th scope="col">Phase</th><th scope="col">Evidence in the cited pilot</th></tr></thead>
+      <caption class="text-left">Practice figures · evidence available for this vial</caption>
+      <thead><tr><th scope="col">Phase</th><th scope="col">Practice figure</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Loading</th><td>No loading regimen established.</td></tr>
-        <tr><th scope="row">Maintenance</th><td>No maintenance regimen established.</td></tr>
+        {["Starting dose", "Titration", "Loading", "Maintenance"].map(phase => <tr><th scope="row">{phase}</th><td>No figure established</td></tr>)}
       </tbody>
     </table>
   </ProvenanceBlock>
@@ -65,7 +64,7 @@ export const lastReviewed = "2026-12-02";
     <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.levine1991}/`}>Levine et al., 1991</a>
   </p>
   <SectionHeading title="Injection technique" id="technique" />
-  <p>General guidance for prescribed subcutaneous medicines comes from <a class="underline" href="https://medlineplus.gov/ency/patientinstructions/000430.htm">MedlinePlus</a>. It does not establish a technique or needle gauge for MT-2.</p>
+  <p>General guidance for prescribed subcutaneous medicines comes from <a class="underline" href="https://medlineplus.gov/ency/patientinstructions/000430.htm">MedlinePlus</a>. A marking such as 29–31G describes needle gauge. The guide does not establish a gauge for MT-2.</p>
   <ul class="list-disc ml-5 space-y-2">
     <li>Rotate injection sites. Clean the skin with an alcohol pad before injection.</li>
     <li>The guide describes pinching a skin fold and using a 90° angle, or 45° when there is little fatty tissue.</li>
@@ -77,10 +76,12 @@ export const lastReviewed = "2026-12-02";
     <caption class="text-left">Storage after reconstitution · formulation-specific guidance</caption>
     <thead><tr><th scope="col">Property</th><th scope="col">Source to check</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Temperature</th><td>Confirm the refrigeration range on the supplier’s documentation for the exact formulation.</td></tr>
+      <tr><th scope="row">Temperature</th><td>2–8 °C describes a refrigerated range. Verify whether the supplier specifies it for this formulation.</td></tr>
+      <tr><th scope="row">Light and freezing</th><td>Check the instructions for light protection and restrictions on freezing or refreezing.</td></tr>
       <tr><th scope="row">Shelf life</th><td>Check for stability data after mixing. The cited pilot does not establish a discard date for this vial.</td></tr>
     </tbody>
   </table>
+  <p>Confirm storage conditions and the discard date against supplier documentation for the exact formulation.</p>
   <div class="mt-12 flex justify-center">
     <AffiliateCta source="protocol-bottom" label="Buy Melanotan 2 10mg" size="lg" />
   </div>
