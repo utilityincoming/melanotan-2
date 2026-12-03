@@ -111,7 +111,7 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
     </a>
 
     <header>
-      <DisclaimerBar />
+      {pageUrl !== home && <DisclaimerBar />}
       <Nav />
     </header>
 
@@ -132,7 +132,7 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
       <Content><slot /></Content>
     </main>
 
-    <Footer />
+    <Footer homepage={pageUrl === home} />
 
     {!noSticky && (
       <>

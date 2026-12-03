@@ -13,7 +13,7 @@ const source = Astro.props.source ?? "sticky-bar";
     target="_blank"
     class="flex items-center justify-center gap-2 bg-bronze text-ink font-semibold rounded-md px-6 py-3 text-base hover:bg-hot transition-colors glow-cta w-full max-w-md mx-auto active:scale-[0.98] transition-transform"
   >
-    {label}
+    {label}{Astro.url.pathname === "/" && " "}
     <span class="text-xs hidden sm:inline">with code {DISCOUNT_CODE}</span>
   </a>
 </div>

@@ -71,7 +71,8 @@ const comparisonRows = [
   { aspect: "Receptor affinity", mt1: "MC1R-selective", mt2: "MC1R, MC3R, MC4R, MC5R" },
   regulatoryRow,
 ];
-export const lastReviewed = "2026-12-02";
+const expectation = "Expectation · practice, not trial data";
+export const lastReviewed = "2026-12-03";
 ---
 
 <Base lastReviewed={lastReviewed}
@@ -89,11 +90,12 @@ export const lastReviewed = "2026-12-02";
   <section id="vial" data-hero class="relative md:pr-[35%] pt-6 pb-10 md:pt-10 md:pb-16 overflow-hidden">
 
 
-    <h1 class="text-balance relative">Melanotan 2 and the science of pigmentation</h1>
+    <h1 class="text-balance relative">Melanotan 2: what can you expect from a 10 mg vial?</h1>
     <p class="mt-5 text-sand-muted text-base md:text-lg prose text-balance">
       Early human studies examined how skin pigmentation changed after exposure to Melanotan 2, a synthetic peptide.
       This guide follows the published findings and shows how to read a batch report for a 10 mg research vial.
     </p>
+    <p class="mt-3 text-sm text-sand-muted">For research use only.</p>
     <p class="mt-5 text-sm text-sand-muted">
       <span class="text-hot font-semibold">{money(NET_PRICE)}</span>{" "}per vial with code {DISCOUNT_CODE}
     </p>
@@ -145,6 +147,13 @@ export const lastReviewed = "2026-12-02";
     Melanotan 1 (afamelanotide) is MC1R-selective and lacks the erectile and appetite effects.
   </p>
 
+  <section aria-labelledby="changes" class="mt-8 card">
+    <SectionHeading title="What changes, and when?" id="changes" />
+    <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
+    <p class="mt-3">If you want to know when colour first appears, look at when the researchers checked. They assessed pigmentation one week after the study ended. That follow-up tells you little about the first few days or how long colour lasted afterward.</p>
+    <a class="underline" href="#mechanism">See the pilot findings and follow-up timing</a>
+  </section>
+
   <div class="mt-8">
     <PriceCard />
   </div>
@@ -172,6 +181,17 @@ export const lastReviewed = "2026-12-02";
     <AffiliateCta source="protocol-home" label="Order a vial" size="md" />
   </div>
 
+  <section aria-labelledby="questions" class="mt-8">
+    <SectionHeading title="Four questions you might have" id="questions" />
+    <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
+    <dl class="grid gap-4 mt-3 sm:grid-cols-2">
+      <div class="card"><dt class="font-semibold">“Will I feel sick?”</dt><dd>The studies recorded nausea. They give you no reliable way to predict when it would pass.</dd></div>
+      <div class="card"><dt class="font-semibold">“What if I see no change?”</dt><dd>You can see when the pilot measured pigmentation in the <a class="underline" href="#mechanism">study summary</a>. It gives no day-by-day timetable.</dd></div>
+      <div class="card"><dt class="font-semibold">“What does a batch report prove?”</dt><dd>You can match the lot and see which tests the lab ran. A report cannot establish safety for human use.</dd></div>
+      <div class="card"><dt class="font-semibold">“What if a mole changes?”</dt><dd>If you notice a new or changing mole, have a clinician assess it. The <a class="underline" href="/side-effects/">skin findings and case report</a> explain what was observed.</dd></div>
+    </dl>
+  </section>
+
   <!-- Side Effects -->
   <SectionHeading title="What the trials reported" id="side-effects" subtitle="Findings from small clinical trials and a dermatology case report." />
   <SideEffectTable rows={sideEffectRows} />
@@ -185,6 +205,12 @@ export const lastReviewed = "2026-12-02";
   <SectionHeading title="MT-1 vs MT-2" id="comparison" subtitle="Two melanocortin peptides, different receptor profiles." />
   <ComparisonSplit />
   <ComparisonTable rows={comparisonRows} />
+  <section aria-labelledby="readers" class="mt-8">
+    <SectionHeading title="Who this is for" id="readers" />
+    <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
+    <p class="mt-3"><strong>If you are comparing research vials,</strong> start with the lot number. The <a class="underline" href="/testing-and-coa/">batch-report guide</a> shows you where to find the sample identity and test results.</p>
+    <p class="mt-3"><strong>If you are looking up afamelanotide,</strong> use the <a class="underline" href="/mt-1-vs-mt-2/">MT-1 comparison</a> to check which drug and indication each regulatory decision covers.</p>
+  </section>
   <DecisionBlock />
   <p class="mt-4 text-center">
     <a href="/mt-1-vs-mt-2/" class="text-hot underline underline-offset-2 text-sm">Compare MT-1 and MT-2 receptor activity &rarr;</a>
@@ -253,9 +279,10 @@ export const lastReviewed = "2026-12-02";
 
   <!-- Final CTA -->
   <div class="mt-20 -mx-4 px-4 py-16 text-center bg-ink-soft border-y hairline">
-    <h2 class="text-sand">One vial. Check the lot before you order.</h2>
+    <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
+    <h2 class="text-sand mt-3">One vial. Check the lot before you order.</h2>
     <p class="mt-3 text-sand-muted text-lg prose mx-auto">
-      Melanotan 2 10mg &middot; {money(NET_PRICE)} with code {DISCOUNT_CODE} &middot; {DOSES_PER_VIAL} doses
+      Melanotan 2 10mg &middot; {money(NET_PRICE)}{" "}with code {DISCOUNT_CODE} &middot; {DOSES_PER_VIAL} doses
     </p>
     <div class="mt-6 flex flex-col items-center gap-3">
       <AffiliateCta source="final-cta" label={`Buy Melanotan 2 — ${money(NET_PRICE)}`} size="lg" />
