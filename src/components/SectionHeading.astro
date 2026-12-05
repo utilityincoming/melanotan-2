@@ -8,7 +8,7 @@ export interface Props {
 const { title, id, subtitle } = Astro.props;
 ---
 
-<div class="mb-10 mt-16">
+<div class="mb-8 mt-14">
   <h2 id={id} class="text-balance">{title}</h2>
   {subtitle && <p class="mt-2 text-sand-muted text-base max-w-prose">{subtitle}</p>}
   <div class="mt-4 h-px bg-gradient-to-r from-bronze/40 to-transparent w-20" />

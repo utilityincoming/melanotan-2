@@ -92,6 +92,7 @@ export const lastReviewed = "2026-12-04";
   <section id="vial" data-hero class="relative md:pr-[35%] pt-6 pb-10 md:pt-10 md:pb-16 overflow-hidden">
 
 
+    <p class="kicker relative">Research review</p>
     <h1 class="text-balance relative">Melanotan 2: what can you expect from a 10 mg vial?</h1>
     <p class="mt-5 text-sand-muted text-base md:text-lg prose text-balance">
       Early human studies examined how skin pigmentation changed after exposure to Melanotan 2, a synthetic peptide.
@@ -99,8 +100,9 @@ export const lastReviewed = "2026-12-04";
     </p>
     <p class="mt-3 text-sm text-sand-muted">For research use only. {REGULATORY.mt2.status}.</p>
     <ReviewDate date={lastReviewed} />
-    <p class="mt-5 text-sm text-sand-muted">
-      <span class="text-hot font-semibold">{money(NET_PRICE)}</span>{" "}per vial with code {DISCOUNT_CODE}
+    <p class="price-pill text-sm text-sand-muted">
+      <span class="text-hot font-semibold">{money(NET_PRICE)}</span>
+      <span>per vial with code {DISCOUNT_CODE}</span>
     </p>
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -115,13 +117,13 @@ export const lastReviewed = "2026-12-04";
 
   <TrustBar />
 
-  <nav aria-label="On this page" class="mt-8 flex flex-wrap gap-2 text-sm">
-    <a class="rounded-full border hairline px-3 py-1 text-sand-muted underline-offset-2 hover:text-hot" href="#evidence-map">Evidence classes</a>
-    <a class="rounded-full border hairline px-3 py-1 text-sand-muted underline-offset-2 hover:text-hot" href="#mechanism">Pigmentation</a>
-    <a class="rounded-full border hairline px-3 py-1 text-sand-muted underline-offset-2 hover:text-hot" href="#side-effects">Trial findings</a>
-    <a class="rounded-full border hairline px-3 py-1 text-sand-muted underline-offset-2 hover:text-hot" href="#comparison">MT-1 vs MT-2</a>
-    <a class="rounded-full border hairline px-3 py-1 text-sand-muted underline-offset-2 hover:text-hot" href="#quality">Batch reports</a>
-    <a class="rounded-full border hairline px-3 py-1 text-sand-muted underline-offset-2 hover:text-hot" href="#limitations">Limits</a>
+  <nav aria-label="On this page" class="page-nav flex flex-wrap gap-2 text-sm">
+    <a class="chip" href="#evidence-map">Evidence classes</a>
+    <a class="chip" href="#mechanism">Pigmentation</a>
+    <a class="chip" href="#side-effects">Trial findings</a>
+    <a class="chip" href="#comparison">MT-1 vs MT-2</a>
+    <a class="chip" href="#quality">Batch reports</a>
+    <a class="chip" href="#limitations">Limits</a>
   </nav>
 
   <EvidenceMap />

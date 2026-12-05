@@ -9,8 +9,8 @@ import { claimChecks, evidenceTiers } from "../content/review";
   </p>
   <div class="mt-4 h-px bg-gradient-to-r from-bronze/40 to-transparent w-20"></div>
 
-  <div class="mt-6 overflow-x-auto">
-    <table class="w-full text-sm text-left min-w-[36rem]">
+  <div class="table-frame mt-6">
+    <table class="w-full text-sm text-left">
       <caption class="sr-only">Evidence classes used in this review, with what each class can and cannot show</caption>
       <thead class="border-b hairline">
         <tr>
@@ -38,9 +38,12 @@ import { claimChecks, evidenceTiers } from "../content/review";
   <h3 class="mt-8 text-base">Five checks before treating a sentence as a result</h3>
   <ol class="mt-3 grid gap-3 sm:grid-cols-2 list-none">
     {claimChecks.map((item, index) => (
-      <li class="card text-sm">
-        <p class="text-hot font-semibold">{index + 1}. {item.check}</p>
-        <p class="mt-1 text-sand-muted">{item.ask}</p>
+      <li class="card text-sm flex gap-3">
+        <span class="font-[Fraunces] text-hot text-lg leading-none" aria-hidden="true">{index + 1}</span>
+        <div>
+          <p class="text-sand font-semibold">{item.check}</p>
+          <p class="mt-1 text-sand-muted">{item.ask}</p>
+        </div>
       </li>
     ))}
   </ol>
