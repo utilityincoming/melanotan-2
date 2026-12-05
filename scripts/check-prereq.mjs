@@ -11,13 +11,14 @@ const labels = slots.map(slot => {
     new RegExp("utm_content=" + slot + '(?:&|")').test(attrs));
   return match.length === 1 ? text(match[0][2]).split(/20% off|with code/)[0].trim() : "";
 });
+const hero = html.match(/<section\b[^>]*\bdata-hero\b[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
 const checks = {
   headline: text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "") === "Melanotan 2: what can you expect from a 10 mg vial?",
   intro: !home.includes("Explore the research behind"),
   comparison: /import DecisionBlock from/.test(home) && html.includes("Which evidence fits your question?"),
   provenance: html.includes("Practice evidence") && html.includes("PMID 8637402"),
   actions: labels.every(Boolean) && new Set(labels).size === 6,
-  batch: (html.match(/LOT PENDING/g) ?? []).length <= 1,
+  batch: /(?:>LOT PENDING<|>LOT [^<]+<\/a>)/.test(hero) && (html.match(/LOT PENDING/g) ?? []).length <= 1,
 };
 for (const [name, passed] of Object.entries(checks)) {
   console.log(passed ? "PASS" : "FAIL", name);

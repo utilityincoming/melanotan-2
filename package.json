@@ -17,7 +17,8 @@
     "check:headers": "node scripts/check-headers.mjs",
     "check:prereq": "npm run build && node scripts/check-prereq.mjs",
     "check:expectation": "node scripts/check-expectation.mjs",
-    "check:practice": "node scripts/check-practice.mjs"
+    "check:practice": "node scripts/check-practice.mjs",
+    "check:spacing": "node scripts/check-spacing.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
