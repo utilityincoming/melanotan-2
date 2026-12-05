@@ -30,16 +30,3 @@ const labels = [["Swab", "stopper"], ["Draw", volumeMl+" mL"], ["Aim at", "vial 
     @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   }
 </style>
-<script>
-  if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("draw");
-          observer.unobserve(entry.target);
-        }
-      }
-    });
-    document.querySelectorAll("svg.strip").forEach(strip => observer.observe(strip));
-  }
-</script>
