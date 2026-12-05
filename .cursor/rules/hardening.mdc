@@ -1,0 +1,19 @@
+---
+description: Constraints and release gates for the site hardening pass
+alwaysApply: true
+---
+
+Preserve the exact source bytes of `affiliateUrl()` and all existing `utm_content` values. Compare them with the Phase 0 baseline. Keep the evidence-class table and its five checks intact.
+
+Render practice figures from a validated, typed source. Display the qualifier “common practice, not established by the cited trial” with each practice figure. Follow AGENTS.md for scientific sourcing. A populated field and a qualifier do not verify a claim. Use formulation-specific evidence for storage conditions and shelf life.
+
+Use one PR per phase and stop for review. Justify every new runtime dependency in the PR body. Keep mobile performance, accessibility and SEO at or above 95, LCP below 1.5 seconds and JavaScript below 50 KB gzip. Report existing budget breaches against the Phase 0 baseline.
+
+## Phase 1 release gates
+
+Wire these four failure conditions to `npm run check:practice` and CI:
+
+1. A required Practice field is missing, empty after trimming, or contains “No figure established” where a figure is required. Keep an unsupported figure out of publication and report the missing source.
+2. A rendered Expectation stage has neither a digit nor a time word (day, week, minute or hour, including plurals). Check each stage separately.
+3. A rendered practice table under “What researchers commonly do” contains an empty data cell, including whitespace-only cells.
+4. The homepage hero lacks a visible “LOT PENDING” badge when `BATCH.lot` is null. Inspect the rendered hero so an unrelated footer or COA badge cannot satisfy the gate.
