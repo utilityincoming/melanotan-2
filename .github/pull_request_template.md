@@ -1,1 +1,2 @@
 - [ ] Run `npm run check:prereq` on the current base before extending homepage copy.
+- [ ] Build the site and run `npm run check:practice` against the rendered pages.
