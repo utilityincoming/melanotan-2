@@ -12,29 +12,25 @@ const title = "Melanotan 1 vs Melanotan 2 in Human Peptide Research";
 const description = "Compare afamelanotide and Melanotan 2 by receptor activity, clinical research and regulatory status. See how the evidence differs between the two peptides.";
 
 const comparisonRows = [
-  { aspect: "Full name", mt1: "Melanotan 1 (afamelanotide, α-MSH analogue with Nle at position 4 and D-Phe at position 7)", mt2: "Melanotan 2 (cyclic lactam analogue of α-MSH)" },
-  { aspect: "Receptor affinity", mt1: "MC1R-selective", mt2: "MC1R, MC3R, MC4R, MC5R" },
-  { aspect: "Tanning mechanism", mt1: "MC1R → cAMP → melanogenesis", mt2: "MC1R → cAMP → melanogenesis" },
+  { aspect: "Structure", mt1: "Linear peptide, 13 amino acids", mt2: "Cyclic peptide, 7 amino acids" },
+  { aspect: "Receptor activity", mt1: "Acts primarily at MC1R", mt2: "Acts at MC1R, MC3R, MC4R and MC5R" },
+  { aspect: "Human research", mt1: "Skin pigmentation with UV exposure", mt2: "Skin pigmentation in a pilot study and erectile response in a separate crossover trial" },
   regulatoryRow,
-  { aspect: "Administration", mt1: `Subcutaneous implant (${REGULATORY.afamelanotide.brand}) or injection`, mt2: "Subcutaneous injection" },
-  { aspect: "Reported effects", mt1: "Nausea, flushing, injection-site reaction", mt2: "Nausea, decreased appetite, yawning and erections (Wessells 1998)" },
-  { aspect: "UV requirement", mt1: "Some effect without UV; amplified by UV", mt2: "MT-2 was not tested in the cited UV study" },
 ];
-export const lastReviewed = "2026-12-02";
+export const lastReviewed = "2026-12-05";
 ---
 
-<Base article={headline} cites={["dorr1996", "wessells1998"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="mt-1-vs-mt-2">
+<Base article={headline} cites={["dorr2004", "dorr1996", "wessells1998"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="mt-1-vs-mt-2">
   <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
-  <p class="mt-3 text-sand-muted text-lg max-w-2xl">
-    They share a name but not a receptor profile. Afamelanotide is marketed as {REGULATORY.afamelanotide.brand} for {REGULATORY.afamelanotide.indication}. MT-2 is a research peptide with a broader — and more side-effect-laden — receptor footprint.
+  <SectionHeading title="Are Melanotan 1 and Melanotan 2 the same?" id="comparison" />
+  <p class="mb-4 text-sand-muted text-lg max-w-2xl">
+    No. Melanotan 1 (afamelanotide) and Melanotan 2 (MT-2) are two distinct peptides derived from the same hormone, α-MSH.
+    Both act on a receptor involved in skin pigmentation. The implant used for adults with erythropoietic protoporphyria ({REGULATORY.afamelanotide.indication}) contains afamelanotide.
   </p>
-
-  <SectionHeading title="How do MT-1 and MT-2 differ?" id="comparison" />
-  <p class="mb-4 text-sand-muted">MT-1 is afamelanotide, a linear peptide. MT-2 is a cyclic peptide that acts on several melanocortin receptors. Their clinical studies examined different outcomes.</p>
   <ComparisonTable rows={comparisonRows} />
 
-  <SectionHeading title="Key Differences in Detail" id="details" />
+  <SectionHeading title="How to read the evidence" id="details" />
   <div class="text-sand-muted leading-relaxed space-y-6">
     <div>
       <h3 class="text-hot">Receptor Selectivity</h3>
@@ -60,9 +56,9 @@ export const lastReviewed = "2026-12-02";
       </p>
     </div>
     <div>
-      <h3 class="text-hot">Which Is "Better"?</h3>
+      <h3 class="text-hot">What did the human studies measure?</h3>
       <p class="mt-1">
-        Choose the evidence that matches the question. For EPP, consult the regulatory decisions above.
+        The <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr2004}/`}>2004 pigmentation study</a> examined MT-1 with UV exposure.
         For erectile response, the <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.wessells1998}/`}>Wessells crossover trial</a>
         studied MT-2 in men with psychogenic erectile dysfunction. It did not compare the two peptides.
       </p>
