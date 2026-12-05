@@ -7,14 +7,21 @@ import SectionHeading from "../components/SectionHeading.astro";
 
 const title = "About melanotan-2.com and Its Research Reference Sources";
 const description = "Learn how melanotan-2.com selects and cites studies on MT-2 and describes the limits of early findings. See how supplier referrals help fund the site.";
-export const lastReviewed = "2026-12-02";
+export const lastReviewed = "2026-12-05";
 ---
 
 <Base lastReviewed={lastReviewed} title={title} description={description} ogSlug="about">
   <h1>About {SITE_NAME}</h1>
   <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg max-w-2xl">
-    An independent reference for Melanotan 2 research. No hype. No medical advice. Research use only.
+    This guide follows a question that brought readers to the early peptide forums: what can human studies tell us about Melanotan 2 and pigmentation?
+  </p>
+
+  <SectionHeading title="A note of thanks" id="community" />
+  <p class="text-sand-muted leading-relaxed">
+    With thanks to Spencer and the contributors to the melanotan.org community forums.
+    A good forum reply could give a stranger the name of a paper, or a better way to ask a question.
+    That is the tradition we hope to carry forward here.
   </p>
 
   <SectionHeading title="What This Site Is" id="what" />
