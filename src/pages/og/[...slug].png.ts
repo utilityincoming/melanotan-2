@@ -78,7 +78,7 @@ export const GET: APIRoute = async ({ params }) => {
   });
   const svg = await satori({
     type: "div", props: {
-      style: { width: "100%", height: "100%", display: "flex", flexDirection: "column",
+      style: { width: 1200, height: 630, boxSizing: "border-box", display: "flex", flexDirection: "column",
         justifyContent: "space-between", padding: 72, backgroundColor: palette("ink") },
       children: [
         line(SITE_NAME, 28, "bronze"),
