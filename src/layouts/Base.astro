@@ -5,6 +5,8 @@ import Footer from "../components/Footer.astro";
 import DisclaimerBar from "../components/DisclaimerBar.astro";
 import StickyCta from "../components/StickyCta.astro";
 import { SITE_URL, SITE_NAME } from "../config";
+import { references } from "../content/references";
+import { PMIDS } from "../content/claims";
 
 export interface Props {
   lastReviewed: string;
@@ -15,6 +17,8 @@ export interface Props {
   noSticky?: boolean;
   noindex?: boolean;
   schema?: Record<string, unknown>;
+  /** Registered references the page links to; emitted as Article citations. */
+  cites?: (keyof typeof references)[];
 }
 
 const {
@@ -26,7 +30,14 @@ const {
   noSticky = false,
   noindex = false,
   schema,
+  cites = [],
 } = Astro.props;
+const citation = cites.map((key) => ({
+  "@type": "ScholarlyArticle",
+  name: references[key].citation,
+  url: `https://pubmed.ncbi.nlm.nih.gov/${PMIDS[key]}/`,
+  identifier: { "@type": "PropertyValue", propertyID: "PMID", value: PMIDS[key] },
+}));
 
 const pathname = Astro.url.pathname.replace(/\/+$/, "") + "/";
 const pageUrl = new URL(pathname, SITE_URL).href;
@@ -81,7 +92,8 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
         ? { "@type": "WebSite", "@id": home + "#website", url: home, name: SITE_NAME, publisher }
         : { "@id": home + "#website" },
       ...(article && { mainEntity: { "@type": "Article", headline: article,
-        mainEntityOfPage: pageUrl, image: ogImage, dateModified: lastReviewed, publisher } }),
+        mainEntityOfPage: pageUrl, image: ogImage, dateModified: lastReviewed, publisher,
+        ...(citation.length && { citation }) } }),
       publisher: pageUrl === home ? { ...publisher, "@type": "Organization", name: SITE_NAME, url: home } : publisher,
       ...(crumbs.length > 1 && { breadcrumb: { "@type": "BreadcrumbList", itemListElement: crumbs } }),
       ...schema,

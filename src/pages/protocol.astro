@@ -30,7 +30,7 @@ const mcgPerU100Unit = concentrationMgPerMl * 1000 / 100;
 export const lastReviewed = "2026-12-05";
 ---
 
-<Base article={headline} lastReviewed={lastReviewed} title={title} description={description} ogSlug="protocol">
+<Base article={headline} cites={["levine1991", "dorr1996"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="protocol">
   <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg">

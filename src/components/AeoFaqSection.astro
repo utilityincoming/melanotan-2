@@ -1,8 +1,9 @@
 ---
 import type { FaqItem } from "../content/faq";
 import SectionHeading from "./SectionHeading.astro";
-interface Props { items: FaqItem[]; title: string; id: string }
-const { items, title, id } = Astro.props;
+// schema={false} where the same questions are already marked up on /faq/.
+interface Props { items: FaqItem[]; title: string; id: string; schema?: boolean }
+const { items, title, id, schema: withSchema = true } = Astro.props;
 const schema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -41,5 +42,5 @@ const schema = {
       </details>
     ))}
   </div>
-  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
+  {withSchema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />}
 </section>

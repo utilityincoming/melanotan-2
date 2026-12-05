@@ -70,7 +70,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "How long does a vial last?",
     answer:
-      `The price example divides a 10 mg vial into ${DOSES_PER_VIAL} portions of ${DOSE_MCG} mcg. That calculation gives a portion count. It does not establish a duration of use or a shelf life.`,
+      `No duration of use is established for a vial. The price example divides a 10 mg vial into ${DOSES_PER_VIAL} portions of ${DOSE_MCG} mcg. That calculation gives a portion count. It does not establish a duration of use or a shelf life.`,
   },
   {
     question: "Can Melanotan 2 be used with other peptides?",
@@ -85,6 +85,7 @@ export const faqItems: FaqItem[] = [
   {
     question: "Does MT-2 cause moles or freckles to appear?",
     answer:
-      "The cited MT-2 studies do not establish how often new moles appear. Have a clinician assess a new or changing mole.",
+      "A case report describes new moles and darkening of existing moles after a single MT-2 injection. A case report cannot establish how often this happens. Have a clinician assess a new or changing mole.",
+    sources: [paper("Dermatology case report", PMIDS.schulze2014)],
   },
 ];
