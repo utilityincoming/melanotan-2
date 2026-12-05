@@ -93,7 +93,7 @@ h3 {
 
 /* ── Card ── */
 .card {
-  background: linear-gradient(180deg, rgba(243, 185, 114, 0.05), transparent 2.5rem), var(--color-ink-soft);
+  background: var(--color-ink-soft);
   border: 1px solid rgba(237, 228, 214, 0.1);
   border-radius: var(--radius-md);
   padding: 1.5rem;
@@ -128,9 +128,9 @@ h3 {
     position: sticky;
     top: 0;
     z-index: 30;
-    backdrop-filter: blur(8px);
   }
 }
+
 
 .chip {
   display: inline-flex;
@@ -315,5 +315,4 @@ thead th {
 @media (prefers-reduced-motion: reduce) {
   html.scroll-smooth { scroll-behavior: auto; }
   .sticky-bar { transition: none; }
-  .page-nav { backdrop-filter: none; }
 }
