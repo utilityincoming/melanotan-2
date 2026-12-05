@@ -6,6 +6,8 @@ import { Resvg } from "@resvg/resvg-js";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import VialIllustration from "../../components/viz/VialIllustration.astro";
 import satori from "satori";
+// @ts-expect-error upng-js ships no type declarations.
+import UPNG from "upng-js";
 import { readFileSync } from "node:fs";
 import { palette } from "../../lib/brand";
 
@@ -88,7 +90,10 @@ export const GET: APIRoute = async ({ params }) => {
   }, { width: 1200, height: 630, fonts: [{ name: "Fraunces", data: font, weight: 400 }] });
   vial ??= renderVial();
   const illustrated = svg.replace("</svg>", (await vial) + "</svg>");
-  return new Response(new Uint8Array(new Resvg(illustrated).render().asPng()), {
+  const { pixels, width, height } = new Resvg(illustrated).render();
+  // Quantize to a 256-colour palette: about 70% smaller with no visible change on these flat designs.
+  const png = UPNG.encode([new Uint8Array(pixels).buffer], width, height, 256);
+  return new Response(new Uint8Array(png), {
     headers: { "Content-Type": "image/png" },
   });
 };

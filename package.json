@@ -26,7 +26,8 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "satori": "^0.64.2",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "upng-js": "^2.1.0"
   },
   "devDependencies": {
     "wrangler": "^4.169.1"
