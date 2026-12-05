@@ -7,6 +7,7 @@ import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
 import ComparisonSplit from "../components/viz/ComparisonSplit.astro";
 import Base from "../layouts/Base.astro";
 import PriceCard from "../components/PriceCard.astro";
+import LotBadge from "../components/viz/LotBadge.astro";
 import PhotoSlot from "../components/viz/PhotoSlot.astro";
 import StatBlock from "../components/viz/StatBlock.astro";
 import TrustBar from "../components/TrustBar.astro";
@@ -112,6 +113,7 @@ export const lastReviewed = "2026-12-05";
     <p class="mt-4 text-sm">Start here · <a class="underline" href="/testing-and-coa/">Read a batch report</a> · <a class="underline" href="/mt-1-vs-mt-2/">Compare MT-1 and MT-2</a></p>
     <div class="mx-auto w-full max-w-[210px] mt-5 md:mt-0 md:max-w-[320px] md:absolute md:right-0 md:top-6 md:w-1/3">
       <PhotoSlot src="/photos/mt2-catalog.jpg" alt="Catalog illustration of a glass MT-2 vial labeled 10 mg with a bronze crimp cap" w={640} h={512} priority />
+      <LotBadge />
     </div>
   </section>
 

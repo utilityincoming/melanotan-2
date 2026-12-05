@@ -59,7 +59,7 @@ const href = affiliateUrl(source);
         Astro.props.class ?? "",
       ].join(" ")}
     >
-      <span>{label}</span>
+      <span>{label}</span>{showSuffix && " "}
       {showSuffix && (
         <span class="text-xs">
           {DISCOUNT_PCT}% off with code {DISCOUNT_CODE}
