@@ -71,22 +71,6 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
 
     <meta name="twitter:image:alt" content={title} />
 
-    <!-- Preload fonts -->
-    <link
-      rel="preload"
-      href="/fonts/fraunces-v38-latin-600.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/fraunces-v38-latin-700.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -134,38 +118,13 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
 
     <Footer homepage={pageUrl === home} />
 
-    {!noSticky && (
-      <>
-        <StickyCta
-          source="sticky-bottom"
-          visible
-        />
-        <script>
-          // Show sticky bar after 85% of hero scroll
-          const bar = document.querySelector(".sticky-bar");
-          if (bar) {
-            const hero = document.querySelector("[data-hero]");
-            const footer = document.querySelector("footer");
-            let heroOut = !hero;
-            let footerIn = false;
-            const paint = () => bar.classList.toggle("visible", heroOut && !footerIn);
-            if (hero) {
-              new IntersectionObserver(([entry]) => {
-                if (!entry) return;
-                heroOut = !entry.isIntersecting;
-                paint();
-              }, { threshold: 0 }).observe(hero);
-            }
-            if (footer) {
-              new IntersectionObserver(([entry]) => {
-                if (!entry) return;
-                footerIn = entry.isIntersecting;
-                paint();
-              }, { rootMargin: "0px 0px 80px 0px" }).observe(footer);
-            }
-          }
-        </script>
-      </>
-    )}
+    {!noSticky && <StickyCta source="sticky-bottom" visible />}
+    <script>
+      import "../scripts/navigation";
+      import "../scripts/copy-code";
+      import "../scripts/photo-fallback";
+      import "../scripts/diagram-motion";
+      import "../scripts/sticky-cta";
+    </script>
   </body>
 </html>

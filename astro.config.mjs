@@ -9,7 +9,10 @@ export default defineConfig({
   build: { assets: "assets", inlineStylesheets: "never" },
   integrations: [mdx()],
   vite: {
-    build: { assetsInlineLimit: 0 },
+    build: {
+      assetsInlineLimit: 0,
+      cssCodeSplit: false,
+    },
     plugins: [tailwindcss()],
   },
 });
