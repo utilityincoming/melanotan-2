@@ -115,7 +115,7 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
       <Nav />
     </header>
 
-    <main id="main-content" class="flex-1 mx-auto max-w-4xl w-full px-4 pt-8 pb-16">
+    <main id="main-content" class="flex-1 mx-auto max-w-4xl w-full px-4 pt-8 pb-28">
       {crumbs.length > 1 && (
         <nav aria-label="Breadcrumb" class="mb-4 text-xs text-sand-muted">
           <ol class="flex flex-wrap items-baseline gap-x-2">
@@ -146,22 +146,22 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
           if (bar) {
             const hero = document.querySelector("[data-hero]");
             const footer = document.querySelector("footer");
-            const observer = new IntersectionObserver(
-              ([e]) => {
-                if (!e) return;
-                bar.classList.toggle("visible", !e.isIntersecting);
-              },
-              { threshold: 0.15 }
-            );
-            if (hero) observer.observe(hero);
+            let heroOut = !hero;
+            let footerIn = false;
+            const paint = () => bar.classList.toggle("visible", heroOut && !footerIn);
+            if (hero) {
+              new IntersectionObserver(([entry]) => {
+                if (!entry) return;
+                heroOut = !entry.isIntersecting;
+                paint();
+              }, { threshold: 0 }).observe(hero);
+            }
             if (footer) {
-              new IntersectionObserver(
-                ([e]) => {
-                  if (!e) return;
-                  bar.classList.toggle("visible", !e.isIntersecting);
-                },
-                { rootMargin: "0px 0px 80px 0px" }
-              ).observe(footer);
+              new IntersectionObserver(([entry]) => {
+                if (!entry) return;
+                footerIn = entry.isIntersecting;
+                paint();
+              }, { rootMargin: "0px 0px 80px 0px" }).observe(footer);
             }
           }
         </script>
