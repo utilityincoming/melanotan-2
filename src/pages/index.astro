@@ -18,6 +18,8 @@ import ComparisonTable from "../components/ComparisonTable.astro";
 import AeoFaqSection from "../components/AeoFaqSection.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import CodeCopy from "../components/CodeCopy.astro";
+import EvidenceMap from "../components/EvidenceMap.astro";
+import ReviewDate from "../components/ReviewDate.astro";
 import { faqItems, overviewFaq } from "../content/faq";
 import {
   DISCOUNT_PCT,
@@ -28,8 +30,8 @@ import {
   COST_PER_DOSE,
 } from "../config";
 
-const title = "Melanotan 2 Research Guide to Pigmentation and MT-2";
-const description = "Learn how Melanotan 2 interacts with melanocortin receptors, what human studies reported about pigmentation, and how to interpret a vial's batch report.";
+const title = "Melanotan 2 review: studies, limits, and vial checks";
+const description = "A structured review of Melanotan 2. It separates small human trials, case reports, studies of a different peptide, and batch-report limits. Research use only.";
 
 const timingEvents = [
   {
@@ -72,7 +74,7 @@ const comparisonRows = [
   regulatoryRow,
 ];
 const expectation = "Expectation · practice, not trial data";
-export const lastReviewed = "2026-12-03";
+export const lastReviewed = "2026-12-04";
 ---
 
 <Base lastReviewed={lastReviewed}
@@ -95,7 +97,8 @@ export const lastReviewed = "2026-12-03";
       Early human studies examined how skin pigmentation changed after exposure to Melanotan 2, a synthetic peptide.
       This guide follows the published findings and shows how to read a batch report for a 10 mg research vial.
     </p>
-    <p class="mt-3 text-sm text-sand-muted">For research use only.</p>
+    <p class="mt-3 text-sm text-sand-muted">For research use only. {REGULATORY.mt2.status}.</p>
+    <ReviewDate date={lastReviewed} />
     <p class="mt-5 text-sm text-sand-muted">
       <span class="text-hot font-semibold">{money(NET_PRICE)}</span>{" "}per vial with code {DISCOUNT_CODE}
     </p>
@@ -111,6 +114,17 @@ export const lastReviewed = "2026-12-03";
   </section>
 
   <TrustBar />
+
+  <nav aria-label="On this page" class="mt-8 flex flex-wrap gap-2 text-sm">
+    <a class="rounded-full border hairline px-3 py-1 text-sand-muted underline-offset-2 hover:text-hot" href="#evidence-map">Evidence classes</a>
+    <a class="rounded-full border hairline px-3 py-1 text-sand-muted underline-offset-2 hover:text-hot" href="#mechanism">Pigmentation</a>
+    <a class="rounded-full border hairline px-3 py-1 text-sand-muted underline-offset-2 hover:text-hot" href="#side-effects">Trial findings</a>
+    <a class="rounded-full border hairline px-3 py-1 text-sand-muted underline-offset-2 hover:text-hot" href="#comparison">MT-1 vs MT-2</a>
+    <a class="rounded-full border hairline px-3 py-1 text-sand-muted underline-offset-2 hover:text-hot" href="#quality">Batch reports</a>
+    <a class="rounded-full border hairline px-3 py-1 text-sand-muted underline-offset-2 hover:text-hot" href="#limitations">Limits</a>
+  </nav>
+
+  <EvidenceMap />
 
   <!-- Mechanism -->
   <SectionHeading title="How does MT-2 affect pigmentation?" id="mechanism" />
