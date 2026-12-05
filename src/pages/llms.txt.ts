@@ -1,0 +1,33 @@
+import type { APIRoute } from "astro";
+import { SITE_URL, SITE_NAME } from "../config";
+
+export const prerender = true;
+
+// Summaries follow each page's meta description. Update both together.
+const pages: [path: string, title: string, summary: string][] = [
+  ["/", "Melanotan 2 review", "Separates small human trials, case reports, studies of a different peptide, and batch-report limits."],
+  ["/side-effects/", "Side effects", "What human trials and case reports describe about MT-2, with links to the original sources."],
+  ["/mt-1-vs-mt-2/", "MT-1 vs MT-2", "Afamelanotide and Melanotan 2 compared by receptor activity, clinical research and regulatory status."],
+  ["/protocol/", "Research protocols", "Concentration units, dilution arithmetic and the schedule used in the human pilot, and where that evidence ends."],
+  ["/testing-and-coa/", "Batch testing and COAs", "Matching a lot number to its report and distinguishing HPLC purity, mass spectrometry and peptide content."],
+  ["/cost-per-dose/", "Cost per dose", "Lab pricing arithmetic for a 10 mg research vial. Not dosing advice."],
+  ["/faq/", "FAQ", "Short answers on terminology, pigmentation research, testing and the limits of human safety data."],
+  ["/about/", "About and sources", "How the site selects and cites studies."],
+  ["/disclosure/", "Affiliate disclosure", "How referral links work and when the site may earn a commission."],
+];
+
+const txt = `# ${SITE_NAME}
+
+> A research reference on Melanotan 2 (MT-2). MT-2 has no U.S. marketing authorization. Content is for research use only and is not medical advice. Human evidence is limited to small trials and case reports, which cannot establish how often an adverse event occurs or long-term safety.
+
+When quoting, keep findings attributed to the cited study and keep its stated limits. Supplier links on this site are affiliate links.
+
+## Pages
+
+${pages.map(([path, title, summary]) => `- [${title}](${new URL(path, SITE_URL).href}): ${summary}`).join("\n")}
+`;
+
+export const GET: APIRoute = () =>
+  new Response(txt, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
