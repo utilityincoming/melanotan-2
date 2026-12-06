@@ -4,6 +4,7 @@ import ReviewDate from "../components/ReviewDate.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
+import PeptideStructure from "../components/viz/PeptideStructure.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
@@ -17,7 +18,7 @@ const comparisonRows = [
   { aspect: "Human research", mt1: "Skin pigmentation with UV exposure", mt2: "Skin pigmentation in a pilot study and erectile response in a separate crossover trial" },
   regulatoryRow,
 ];
-export const lastReviewed = "2026-12-05";
+export const lastReviewed = "2026-12-06";
 ---
 
 <Base article={headline} cites={["dorr2004", "dorr1996", "wessells1998"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="mt-1-vs-mt-2">
@@ -28,6 +29,7 @@ export const lastReviewed = "2026-12-05";
     No. Melanotan 1 (afamelanotide) and Melanotan 2 (MT-2) are two distinct peptides derived from the same hormone, α-MSH.
     Both act on a receptor involved in skin pigmentation. The implant used for adults with erythropoietic protoporphyria ({REGULATORY.afamelanotide.indication}) contains afamelanotide.
   </p>
+  <PeptideStructure />
   <ComparisonTable rows={comparisonRows} />
 
   <SectionHeading title="How to read the evidence" id="details" />

@@ -1,0 +1,23 @@
+---
+const mt1 = Array.from({ length: 13 }, (_, i) => [12 + 16 * i, 43 + (i % 2) * 8]);
+const mt2 = [[45, 46], [77, 46], [92, 20], [122, 20], [137, 46], [122, 72], [92, 72]];
+---
+<figure class="card mb-5">
+  <figcaption class="font-semibold text-sand">Simplified peptide structure</figcaption>
+  <div class="grid gap-4 mt-3 sm:grid-cols-2">
+    {[{ label: "MT-1 · linear", points: mt1 }, { label: "MT-2 · cyclic", points: mt2 }].map(({ label, points }) => (
+      <div>
+        <p class="text-sm text-sand-muted">{label}</p>
+        <svg viewBox="0 0 216 92" width="216" height="92" class="max-w-full" aria-hidden="true">
+          <polyline points={points.map(p => p.join(",")).join(" ")} fill="none" stroke="var(--diagram-muted)" stroke-width="2" />
+          {points === mt2 && <path d="M92 72 L77 46" stroke="var(--diagram-accent)" stroke-width="3" stroke-dasharray="4 2" />}
+          {points.map(([cx, cy]) => <circle {cx} {cy} r="5" fill="var(--diagram-ink)" />)}
+        </svg>
+      </div>
+    ))}
+  </div>
+  <p class="mt-2 text-sm text-sand-muted">
+    Each dot represents one amino acid. MT-1 has 13 in an open chain. In MT-2, a side-chain bond between aspartate and lysine
+    (dashed line) closes a ring around six of its seven residues. <a class="underline" href="https://pubchem.ncbi.nlm.nih.gov/compound/92432">MT-2 structure in PubChem</a>.
+  </p>
+</figure>
