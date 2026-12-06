@@ -53,6 +53,17 @@ export const overviewFaq: FaqItem[] = [
 export const faqItems: FaqItem[] = [
   ...overviewFaq,
   {
+    question: "Is Melanotan-2 an aphrodisiac? Does the same dose work for men and women?",
+    answer: "An MT-2 study recorded erections in 8 of 10 men with psychogenic erectile dysfunction. An erection alone tells us little about desire or satisfaction. The study enrolled no women, so it cannot show whether men and women respond equally to the same dose.",
+    sources: [paper("Wessells crossover trial in men", PMIDS.wessells1998)],
+  },
+  {
+    question: "What can someone with low sexual desire expect from bremelanotide (PT-141)?",
+    answer: "Bremelanotide (Vyleesi) is a different drug from MT-2. Its U.S. indication covers premenopausal women with acquired, generalized hypoactive sexual desire disorder (HSDD). In two trials, women taking bremelanotide reported greater gains in desire and greater reductions in distress about low desire than women taking placebo. The groups showed no significant difference in the change in the number of satisfying sexual events.",
+    bullets: ["If low desire is distressing, tell your clinician when it began, whether it varies with the situation and which medicines you take. These details help determine whether the treatment fits your concerns."],
+    sources: [{ label: "Vyleesi prescribing information (indication and clinical studies)", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf" }],
+  },
+  {
     question: "How is Melanotan 2 administered?",
     answer:
       "MT-2 is typically supplied as a lyophilized powder requiring reconstitution with bacteriostatic water. It is administered via subcutaneous injection. Vials commonly contain 10 mg of peptide, reconstituted to a concentration allowing for measured microgram dosing.",
