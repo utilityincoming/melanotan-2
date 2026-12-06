@@ -1,12 +1,33 @@
 ---
 import { COA_PLACEHOLDERS } from "../content/coa";
+
+const exampleLot = "EX-042";
 ---
 
 <figure class="card mb-5">
   <figcaption class="mb-4">
-    <strong class="text-hot">Illustrative certificate of analysis</strong>
-    <p class="mt-1 text-sm text-sand-muted">Match the lot first, then check the laboratory results for that sample.</p>
+    <strong class="text-hot">Example report</strong>
+    <p class="mt-1 text-sm text-sand-muted">In this example, the vial and report carry the same lot number.</p>
   </figcaption>
+  <div class="mb-4 grid gap-3 sm:grid-cols-2">
+    <div class="flex flex-col items-center justify-center rounded-lg border border-hot/25 bg-ink py-4">
+      <div aria-hidden="true" class="h-3 w-12 rounded-sm border border-bronze bg-ink-soft"></div>
+      <div aria-hidden="true" class="h-2 w-9 border-x border-bronze"></div>
+      <div class="rounded-t-2xl rounded-b-lg border border-bronze px-4 py-5 text-center">
+        <p class="text-sm text-sand-muted">Vial label</p>
+        <p class="lot">Lot {exampleLot}</p>
+      </div>
+    </div>
+    <div class="flex items-center justify-center rounded-lg border border-hot/25 bg-ink p-4">
+      <div class="w-full max-w-52 border border-sand-muted/50 bg-ink-soft p-4">
+        <p class="display text-sand">Certificate of analysis</p>
+        <div class="mt-3 border-t border-sand-muted/40 pt-2">
+          <p class="text-sm text-sand-muted">Sample identifier</p>
+          <p class="lot">Lot {exampleLot}</p>
+        </div>
+      </div>
+    </div>
+  </div>
   <dl class="divide-y divide-hot/20 rounded-lg border border-hot/25 bg-ink">
     {Object.values(COA_PLACEHOLDERS).map(({ label, instruction }) => (
       <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-3 px-4 py-3">
@@ -16,3 +37,11 @@ import { COA_PLACEHOLDERS } from "../content/coa";
     ))}
   </dl>
 </figure>
+
+<style>
+  .lot {
+    color: var(--color-hot);
+    font-family: ui-monospace, monospace;
+    font-weight: 600;
+  }
+</style>
