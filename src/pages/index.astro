@@ -21,7 +21,7 @@ import AffiliateCta from "../components/AffiliateCta.astro";
 import CodeCopy from "../components/CodeCopy.astro";
 import EvidenceMap from "../components/EvidenceMap.astro";
 import ReviewDate from "../components/ReviewDate.astro";
-import { faqItems, overviewFaq } from "../content/faq";
+import { faqItems, overviewFaq, sexualDesireAnchor } from "../content/faq";
 import {
   DISCOUNT_PCT,
   NET_PRICE,
@@ -156,6 +156,7 @@ export const lastReviewed = "2026-12-05";
       <p>
         MC4R activation produces appetite suppression and spontaneous erections. {erectionFinding}
       </p>
+      <a class="underline" href={`/faq/#${sexualDesireAnchor}`}>Does MT-2 affect sexual desire?</a>
     </div>
   </div>
   <p class="mt-4 text-sand-muted text-sm prose">

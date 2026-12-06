@@ -20,13 +20,21 @@ const schema = {
 <section aria-labelledby={id}>
   <SectionHeading title={title} id={id} />
   <div class="space-y-3">
-    {items.map((item, i) => (
-      <details class="card group" open={i === 0}>
+    {items.map((item, i) => {
+      const Card = item.id ? "article" : "details";
+      return (
+      <Card class="card group" open={!item.id && i === 0}>
+        {item.id ? (
+          <h3 id={item.id} class="anchor text-sand font-medium text-base">
+            <a class="underline" href={`#${item.id}`}>{item.question}</a>
+          </h3>
+        ) : (
         <summary class="cursor-pointer list-none">
           <h3 class="flex items-center justify-between gap-3 text-sand font-medium text-base">
             {item.question}<span aria-hidden="true" class="text-hot transition-transform group-open:rotate-45 after:content-['+']"></span>
           </h3>
         </summary>
+        )}
         <div data-answer class="mt-3 text-sand-muted text-sm leading-relaxed border-t hairline pt-3">
           <p>{item.answer}</p>
           {item.bullets && <ul class="ml-5 mt-2 list-disc">{item.bullets.map(line => <li>{line}</li>)}</ul>}
@@ -39,8 +47,9 @@ const schema = {
         </div>
         {item.sources && <ul aria-label="Sources" class="mt-3 flex flex-wrap gap-x-4 text-sm">{item.sources.map(source =>
           <li><a class="underline inline-block py-1" href={source.href}>{source.label}</a></li>)}</ul>}
-      </details>
-    ))}
+      </Card>
+      );
+    })}
   </div>
   {withSchema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />}
 </section>
