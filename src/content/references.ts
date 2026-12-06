@@ -4,6 +4,10 @@ export interface Reference {
 }
 
 export const references = {
+  sawyer1980: {
+    key: "sawyer1980",
+    citation: 'Sawyer TK, Sanfilippo PJ, Hruby VJ, et al. "4-Norleucine, 7-D-phenylalanine-alpha-melanocyte-stimulating hormone: a highly potent alpha-melanotropin with ultralong biological activity." Proc Natl Acad Sci USA. 1980.',
+  },
   dorr1996: {
     key: "dorr1996",
     citation:
