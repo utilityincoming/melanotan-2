@@ -6,7 +6,7 @@ const id = crypto.randomUUID();
 ---
 <svg class="block w-full mx-auto max-w-md mb-4" viewBox="0 0 280 72" role="img" aria-labelledby={id} aria-describedby={id+"-desc"}>
   <title id={id}>{labels.join(" and ")} receptor profiles</title>
-  <desc id={id+"-desc"}>One highlighted receptor represents MC1R selectivity. Four highlighted receptors represent the broader MT-2 profile detailed in the table.</desc>
+  <desc id={id+"-desc"}>One highlighted receptor marks MC1R as the primary site of MT-1 activity. Four highlighted receptors represent the broader MT-2 profile detailed in the table.</desc>
   <path d="M140 7v56" stroke="var(--diagram-muted)" opacity=".5"/>
   {labels.map((label, panel) => <g>
     <text x={70+panel*140} y="22" text-anchor="middle" font-size="14" fill="var(--diagram-ink)">{label}</text>

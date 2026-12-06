@@ -8,7 +8,7 @@ const id = crypto.randomUUID();
 <figure class="mb-5 border-y hairline py-4">
   <svg class="block mx-auto w-full max-w-md" viewBox="0 0 280 204" role="img" aria-labelledby={id} aria-describedby={id+"-desc"}>
     <title id={id}>{ligand} and two melanocortin receptors</title>
-    <desc id={id+"-desc"}>Seven helices cross a lipid bilayer in each receptor. MC1R signalling contributes to pigmentation. MC4R signalling influences appetite and erectile response. MC3R and MC5R are omitted.</desc>
+    <desc id={id+"-desc"}>Seven helices cross a lipid bilayer in each receptor. MC1R signalling contributes to pigmentation. MC3R and MC5R are omitted.</desc>
     <defs>
       <pattern id={id+"-lipids"} width="11" height="36" patternUnits="userSpaceOnUse" y="76">
         <g fill="var(--diagram-muted)" stroke="var(--diagram-muted)" stroke-width="var(--stroke-1)">
@@ -23,9 +23,8 @@ const id = crypto.randomUUID();
       <text x="72" y="67">MC1R</text><text x="208" y="67">MC4R</text>
       <path d="M4 76h38v36H4zM102 76h76v36h-76zM238 76h38v36h-38z" fill={`url(#${id}-lipids)`}/>
       <ReceptorNode x={72} y={94} scale={1.55}/><ReceptorNode x={208} y={94} scale={1.55}/>
-      <path d="M72 112v19m-4-5 4 5 4-5m132-14v19m-4-5 4 5 4-5" stroke="var(--diagram-accent)" fill="none"/>
+      <path d="M72 112v19m-4-5 4 5 4-5" stroke="var(--diagram-accent)" fill="none"/>
       <text x="72" y="152">Melanogenesis</text>
-      <text x="208" y="152">Appetite and</text><text x="208" y="170">erectile response</text>
       <text x="140" y="198" font-size="12" fill="var(--diagram-muted)">MC3R and MC5R omitted</text>
     </g>
   </svg>
