@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import DisclaimerBar from "../components/DisclaimerBar.astro";
 import StickyCta from "../components/StickyCta.astro";
 import { SITE_URL, SITE_NAME } from "../config";
+import { palette } from "../lib/brand";
 import { references } from "../content/references";
 import { PMIDS } from "../content/claims";
 
@@ -54,6 +55,8 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={palette("ink")} />
+    <meta name="color-scheme" content="dark" />
 
     <title>{title}</title>
     {noindex && <meta name="robots" content="noindex" />}
