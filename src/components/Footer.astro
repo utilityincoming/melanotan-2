@@ -1,12 +1,11 @@
 ---
-import { SITE_NAME } from "../config";
 import { REGULATORY } from "../content/claims";
 interface Props { homepage?: boolean }
 const { homepage = false } = Astro.props;
 ---
 <footer class="border-t hairline mt-24 py-10 text-center text-sand-muted text-sm">
   <p>
-    &copy; {new Date().getFullYear()} {SITE_NAME}.{!homepage && " All content for research purposes only."}
+    &copy; 2027 Melanotan-2.com
   </p>
   <p class="mt-1">
     {homepage ? <><strong>For research use only.</strong>{" "}MT-2 has no regulatory approval for human use. This site summarizes published research for general information.</> : <>MT-2: {REGULATORY.mt2.status}. For research use only. This site does not provide medical advice.</>}
