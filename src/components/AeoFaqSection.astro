@@ -38,10 +38,14 @@ const schema = {
         <div data-answer class="mt-3 text-sand-muted text-sm leading-relaxed border-t hairline pt-3">
           <p>{item.answer}</p>
           {item.bullets && <ul class="ml-5 mt-2 list-disc">{item.bullets.map(line => <li>{line}</li>)}</ul>}
-          {item.table && <div class="mt-3 overflow-x-auto"><table aria-label={item.question} class="w-full text-left">
-            <thead><tr>{item.table.headers.map(h => <th scope="col" class="p-2">{h}</th>)}</tr></thead>
-            <tbody>{item.table.rows.map(([property, ...values]) => <tr class="border-t hairline">
-              <th scope="row" class="p-2">{property}</th>{values.map(value => <td class="p-2">{value}</td>)}
+          {item.table && <div class="mt-3 overflow-x-auto"><table aria-label={item.question} class="max-sm:block w-full text-left">
+            <thead class="max-sm:sr-only"><tr>{item.table.headers.map(h => <th scope="col" class="p-2">{h}</th>)}</tr></thead>
+            <tbody class="max-sm:block">{item.table.rows.map(([property, ...values]) => <tr class="border-t hairline max-sm:grid max-sm:gap-2 max-sm:py-3">
+              <th scope="row" class="sm:p-2">{property}</th>
+              {values.map((value, i) => <td class="sm:p-2">
+                <span aria-hidden="true" class="block text-xs text-hot sm:hidden">{item.table.headers[i + 1]}</span>
+                {value}
+              </td>)}
             </tr>)}</tbody>
           </table></div>}
         </div>
