@@ -14,6 +14,7 @@ jobs:
       - run: npm ci
       - run: npm run check:stale
       - run: npm run check:prereq
+      - run: npm run check:fragments
       - run: npm run check:spacing
       - run: npm run check:expectation
       - run: npx --yes --package=@lhci/cli@0.15.1 lhci autorun --config=.github/homepage-lighthouse.cjs
