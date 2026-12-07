@@ -79,12 +79,14 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     const route = file.slice(4).replace(/index\.html$/, "");
     errors.push(...markerErrors(readFileSync(file, "utf8"), route));
   }
-  await Promise.all([...sources].map(async ([url, ids]) => {
+  // Avoid a burst of requests to the same publication service.
+  for (const [url, ids] of sources) {
     const failure = await checkSource(url);
     if (failure) errors.push(`${ids.join(", ")}: ${url} — ${failure}`);
-  }));
+    await new Promise(resolve => setTimeout(resolve, 400));
+  }
   if (errors.length) {
-    console.error(errors.join("\n"));
+    for (const error of errors) console.error(process.env.GITHUB_ACTIONS ? `::error::${error}` : error);
     process.exitCode = 1;
   } else console.log(`Checked ${Object.keys(claims).length} claims, ${pages.length} pages and ${sources.size} distinct verified-source URLs.`);
 }
