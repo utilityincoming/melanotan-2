@@ -10,6 +10,14 @@ async function violations(page: Page, route: string) {
     const issues: string[] = [];
     const primary = document.querySelectorAll('[data-priority="primary"]');
     if (primary.length !== 1 || !primary[0]?.closest("[data-price-card]")) issues.push("primary CTA");
+    for (const link of document.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+      if (!new URL(link.href).searchParams.has("utm_content")) continue;
+      const note = link.closest("[data-referral-group]")?.querySelector<HTMLElement>("[data-affiliate-disclosure]");
+      if (!note || !note.checkVisibility() || !note.innerText.includes("earn a commission") ||
+          note.getBoundingClientRect().bottom > link.getBoundingClientRect().top + 1) {
+        issues.push(`disclosure: ${link.href}`);
+      }
+    }
     const found: string[] = [];
     for (const node of document.querySelectorAll<HTMLElement>("[data-claim]")) {
       const id = node.dataset.claim!;
