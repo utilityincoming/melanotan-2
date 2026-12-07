@@ -77,8 +77,12 @@ export const lastReviewed = "2026-12-07";
   </div>
 
   <SectionHeading title="Injection technique" id="technique" />
-  <p>The listed equipment is a {figures.needle.value}. The MT-2 pilot does not specify this equipment.</p>
-  <p>For prescribed subcutaneous medicines, the general technique guide describes {figures.angle.value} at the injection site.</p>
+  <p>The listed equipment is a {figures.needle.value}. The MT-2 pilot does not specify this equipment.{" "}
+    <a class="text-sm underline" href="/figures/#needle">{verificationStatus(figures.needle)}<span class="sr-only"> for equipment</span></a>
+  </p>
+  <p>For prescribed subcutaneous medicines, the general technique guide describes {figures.angle.value} at the injection site.{" "}
+    <a class="text-sm underline" href="/figures/#angle">{verificationStatus(figures.angle)}<span class="sr-only"> for injection angle</span></a>
+  </p>
   <p class="mt-2 text-sm">General technique source · <a class="underline" href={figures.angle.sourceHref}>MedlinePlus, Giving a subcutaneous injection</a>.</p>
 
   <SectionHeading title="Storage and stability" id="storage" />
