@@ -304,17 +304,15 @@ export const lastReviewed = "2026-12-06";
     <a href="/faq/" class="text-hot underline underline-offset-2 text-sm">See all {faqItems.length} questions &rarr;</a>
   </p>
 
-  <!-- Final CTA -->
-  <div class="mt-20 -mx-4 px-4 py-16 text-center bg-ink-soft border-y hairline">
-    <h2 class="text-sand mt-3">One vial. Check the lot before you order.</h2>
-    <p class="mt-3 text-sand-muted text-lg prose mx-auto">
-      Melanotan 2 10 mg &middot; estimated {money(NET_PRICE)}{" "}with code {DISCOUNT_CODE} &middot; {DOSES_PER_VIAL} doses
-    </p>
-    <div class="mt-6 flex flex-col items-center gap-3">
-      <AffiliateCta source="final-cta" label={`Buy Melanotan 2 — ${estimatedPrice(NET_PRICE)}`} size="lg" />
-      <p class="text-sand-muted text-xs">
-        Check the discount in your supplier cart.
+  <section aria-labelledby="vial-listing" class="card mt-section grid items-center gap-6 md:grid-cols-2 md:gap-10">
+    <div>
+      <h2 id="vial-listing" class="text-sand">Melanotan 2, 10 mg vial</h2>
+      <p class="mt-3 text-sand-muted">
+        Estimated <strong class="text-sand">{money(NET_PRICE)}</strong> if code{" "}
+        <span class="font-mono text-sand">{DISCOUNT_CODE}</span> applies.
+        Confirm the final price at checkout.
       </p>
     </div>
-  </div>
+    <AffiliateCta source="final-cta" label="View the vial at Amino Club" size="md" showSuffix={false} />
+  </section>
 </Base>
