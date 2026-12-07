@@ -7,11 +7,6 @@ import AffiliateCta from "../components/AffiliateCta.astro";
 import { faqItems } from "../content/faq";
 import { DISCOUNT_CODE, DISCOUNT_PCT, NET_PRICE } from "../config";
 
-const indexedQuestions = faqItems.map(item => ({
-  ...item,
-  id: item.id ?? item.question.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, ""),
-}));
-
 const title = "Melanotan 2 Research FAQ on MT-2, Testing and Safety";
 const description = "Find answers to questions about Melanotan 2 terminology, pigmentation research, vial pricing, batch testing and the limits of the available human safety data.";
 export const lastReviewed = "2026-12-06";
@@ -33,14 +28,14 @@ export const lastReviewed = "2026-12-06";
     <summary class="cursor-pointer font-semibold text-hot">Jump to a question</summary>
     <nav aria-label="Jump to a question" class="mt-3">
       <ul class="grid gap-x-6 sm:grid-cols-2">
-        {indexedQuestions.map(({ id, question }) => (
+        {faqItems.map(({ id, question }) => (
           <li><a class="inline-block py-2 underline" href={`#${id}`}>{question}</a></li>
         ))}
       </ul>
     </nav>
   </details>
 
-  <AeoFaqSection title="All Questions" id="questions" items={indexedQuestions} />
+  <AeoFaqSection title="All Questions" id="questions" items={faqItems} permalinks />
 
   <div class="mt-12 flex justify-center">
     <AffiliateCta source="faq" label={`Buy MT-2 — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="lg" />

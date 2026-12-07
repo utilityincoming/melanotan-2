@@ -1,11 +1,11 @@
 import { DOSES_PER_VIAL, DOSE_MCG } from "../config";
 import { protocolEvidence, uvStudy } from "./study-findings";
-import { REGULATORY, regulatoryRow, PMIDS, mt2ApprovalQuestion, mt2AgencyNotice } from "./claims";
+import { REGULATORY, regulatoryRow, PMIDS, mt2ApprovalAnchor, mt2ApprovalQuestion, mt2AgencyNotice } from "./claims";
 
 export const sexualDesireAnchor = "mt-2-sexual-desire";
 
 export interface FaqItem {
-  id?: string;
+  id: string;
   question: string;
   answer: string;
   bullets?: string[];
@@ -17,17 +17,20 @@ const paper = (label: string, pmid: string) => ({ label, href: `https://pubmed.n
 
 export const overviewFaq: FaqItem[] = [
   {
+    id: "what-is-melanotan-2-mt-2",
     question: "What is Melanotan-2 (MT-2)?",
     answer: "Melanotan-2 is a synthetic cyclic heptapeptide modeled on alpha-melanocyte-stimulating hormone (alpha-MSH). Researchers studied it in humans for its effects on pigmentation and erectile response.",
     bullets: ["Structure: seven amino acids with a lactam ring.", "Receptor targets include MC1R, MC3R, MC4R and MC5R."],
     sources: [paper("Phase I pigmentation study", PMIDS.dorr1996), paper("Erectile response trial", PMIDS.wessells1998)],
   },
   {
+    id: "how-does-melanotan-2-work-in-the-body",
     question: "How does Melanotan-2 work in the body?",
     answer: "MT-2 activates melanocortin receptors. In pigment-producing skin cells, MC1R signaling increases cyclic AMP and stimulates production of eumelanin, a dark pigment. The cited study of UV exposure used MT-1, so it cannot quantify the effect of UV on MT-2.",
     sources: [paper("Human pigmentation pilot", PMIDS.dorr1996), paper("MT-1 and UV study", PMIDS.dorr2004)],
   },
   {
+    id: "what-is-the-difference-between-melanotan-1-and-melanotan-2",
     question: "What is the difference between Melanotan-1 and Melanotan-2?",
     answer: "Melanotan-1 (afamelanotide) is a linear peptide studied for photoprotection. Melanotan-2 is a shorter cyclic peptide that activates several melanocortin receptors. Human MT-2 studies examined pigmentation and erectile response.",
     table: {
@@ -41,11 +44,13 @@ export const overviewFaq: FaqItem[] = [
     sources: [{ label: "Regulatory decisions and comparison", href: "/mt-1-vs-mt-2/" }],
   },
   {
+    id: mt2ApprovalAnchor,
     question: mt2ApprovalQuestion,
     answer: `No. MT-2 has no U.S. marketing authorization for medical or cosmetic use. The regulatory decisions for afamelanotide concern a different drug and its indication for erythropoietic protoporphyria.`,
     sources: [mt2AgencyNotice],
   },
   {
+    id: "what-are-the-documented-side-effects-and-risks-of-melanotan-2",
     question: "What are the documented side effects and risks of Melanotan-2?",
     answer: "Small trials reported nausea, reduced appetite, fatigue, yawning and erections. Separate case reports describe serious events after exposure. These reports cannot establish how often an event occurs or quantify long-term risk.",
     bullets: ["Skin changes: a case report describes new moles and darkening of existing moles. Have a clinician assess a new or changing mole.", "Emergency symptoms: seek emergency care for an erection lasting four hours or longer."],
@@ -69,36 +74,43 @@ export const faqItems: FaqItem[] = [
     sources: [{ label: "Vyleesi prescribing information (indication and clinical studies)", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f1d0c1b5-2f39-4bad-a6a4-0066e3ad5dcf" }],
   },
   {
+    id: "how-is-melanotan-2-administered",
     question: "How is Melanotan 2 administered?",
     answer:
       "MT-2 is typically supplied as a lyophilized powder requiring reconstitution with bacteriostatic water. It is administered via subcutaneous injection. Vials commonly contain 10 mg of peptide, reconstituted to a concentration allowing for measured microgram dosing.",
   },
   {
+    id: "do-the-published-studies-establish-a-dosing-schedule-for-mt-2",
     question: "Do the published studies establish a dosing schedule for MT-2?",
     answer:
       `${protocolEvidence.pilot} ${protocolEvidence.comparison} ${protocolEvidence.limit}`,
   },
   {
+    id: "does-melanotan-2-work-without-uv-exposure",
     question: "Does Melanotan 2 work without UV exposure?",
     answer:
       uvStudy,
   },
   {
+    id: "how-long-does-a-vial-last",
     question: "How long does a vial last?",
     answer:
       `No duration of use is established for a vial. The price example divides a 10 mg vial into ${DOSES_PER_VIAL} portions of ${DOSE_MCG} mcg. That calculation gives a portion count. It does not establish a duration of use or a shelf life.`,
   },
   {
+    id: "can-melanotan-2-be-used-with-other-peptides",
     question: "Can Melanotan 2 be used with other peptides?",
     answer:
       "No published human data exists on MT-2 co-administration with other research peptides. The safety profile of combination protocols is unknown. Researchers are advised to test compounds in isolation.",
   },
   {
+    id: "why-is-third-party-testing-important",
     question: "Why is third-party testing important?",
     answer:
       "Research peptides are not regulated as pharmaceuticals. A batch-specific certificate of analysis (COA) identifies the sample and the tests performed. Check which results the laboratory actually reports, including whether peptide content was measured separately from chromatographic purity. Without a third-party COA, the contents of a vial are unverified.",
   },
   {
+    id: "does-mt-2-cause-moles-or-freckles-to-appear",
     question: "Does MT-2 cause moles or freckles to appear?",
     answer:
       "A case report describes new moles and darkening of existing moles after a single MT-2 injection. A case report cannot establish how often this happens. Have a clinician assess a new or changing mole.",
