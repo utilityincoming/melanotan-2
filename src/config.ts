@@ -4,6 +4,7 @@
 
 export const AFFILIATE_CODE = "MELANOTAN";
 const BASE = "https://aminoclub.com";
+const MT2_PRODUCT = "melanotan-ii";
 const UTM_SOURCE = "affiliate_marketing";
 
 export function affiliateUrl(source: string): string {
@@ -12,7 +13,7 @@ export function affiliateUrl(source: string): string {
     code: AFFILIATE_CODE,
     utm_content: source,
   });
-  return `${BASE}?${params.toString()}`;
+  return `${BASE}/us/products/${MT2_PRODUCT}?${params.toString()}`;
 }
 
 // ── Pricing (all computed values derived from these) ──
@@ -33,7 +34,7 @@ export const GOOGLE_ANALYTICS_ID = ""; // populate after setup
 const catalogLinks = {
   "kit-water": "amino-h2o",
   "router-mt1": "melanotan-i",
-  "router-mt2": "melanotan-ii",
+  "router-mt2": MT2_PRODUCT,
 } as const;
 
 export const WATER_10ML_PRICE = 14.99;
