@@ -1,7 +1,5 @@
 ---
-const stem = "/photos/mt2-catalog";
-const sizes = "(min-width: 768px) min(33vw, 320px), 210px";
-const candidates = (format: string) => `${stem}-480.${format} 480w, ${stem}-960.${format} 960w`;
+import { catalogImage as stem, catalogSizes as sizes, catalogCandidates as candidates } from "../../lib/catalog-image";
 ---
 <picture>
   <source type="image/avif" srcset={candidates("avif")} {sizes} />
