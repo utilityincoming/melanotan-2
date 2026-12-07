@@ -43,13 +43,36 @@ export function markerErrors(html, route) {
 export async function checkSource(url, request = fetch) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const probe = async method => {
-        const response = await request(url, { method, signal: AbortSignal.timeout(10000) });
+      const probe = method => request(url, { method, signal: AbortSignal.timeout(10000) });
+      let response = await probe("HEAD");
+      const pmid = /^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/([1-9]\d*)\/?$/.exec(url)?.[1];
+      if ([403, 405, 501].includes(response.status) || (pmid && response.status === 203)) {
         await response.body?.cancel();
-        return response.status;
-      };
-      let status = await probe("HEAD");
-      if ([403, 405, 501].includes(status)) status = await probe("GET");
+        response = await probe("GET");
+      }
+      const status = response.status;
+      if (pmid && status === 203) {
+        const html = await response.text();
+        if (!html.includes('const challengeDomain = "pubmed.ncbi.nlm.nih.gov"') ||
+            !html.includes("const challengeId =")) return "HTTP 203 without a recognized PubMed browser check";
+
+        const api = new URL("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi");
+        api.search = new URLSearchParams({ db: "pubmed", id: pmid, retmode: "json" }).toString();
+        const summary = await request(api.href, { method: "GET", signal: AbortSignal.timeout(10000) });
+        if (summary.status !== 200) {
+          await summary.body?.cancel();
+          throw new Error(`NCBI ESummary HTTP ${summary.status}`);
+        }
+        const { result } = await summary.json();
+        const record = result?.[pmid];
+        if (result?.uids?.length !== 1 || result.uids[0] !== pmid ||
+            record?.uid !== pmid || record.error || !record.title?.trim()) {
+          return `NCBI ESummary did not confirm PMID ${pmid}`;
+        }
+        console.log(`PubMed page probe blocked (HTTP 203); NCBI ESummary confirmed PMID ${pmid}.`);
+        return;
+      }
+      await response.body?.cancel();
       if (status === 200) return;
       if (status !== 429 && status < 500) return `HTTP ${status}`;
       throw new Error(`HTTP ${status}`);
