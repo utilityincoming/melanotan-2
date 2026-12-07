@@ -14,20 +14,20 @@ const { rows, studyTypes } = Astro.props;
 ---
 
 <div class="overflow-x-auto">
-  <table class="w-full text-sm text-left">
-    <thead class="border-b hairline">
+  <table aria-label="Reported effects and study findings" class="max-sm:block w-full text-sm text-left">
+    <thead class="max-sm:sr-only border-b hairline">
       <tr>
-        <th class="py-3 pr-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Effect</th>
-        <th class="py-3 px-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Study finding</th>
-        <th class="py-3 pl-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Source</th>
+        <th scope="col" class="py-3 pr-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Effect</th>
+        <th scope="col" class="py-3 px-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Study finding</th>
+        <th scope="col" class="py-3 pl-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Source</th>
       </tr>
     </thead>
-    <tbody>
+    <tbody class="max-sm:block">
       {rows.map((row: SideEffectRow) => (
-        <tr class="border-b hairline">
-          <td class="py-3 pr-4 text-sand font-medium">{row.effect}</td>
-          <td class="py-3 px-4">{row.notes}</td>
-          <td class="py-3 pl-4 text-sand-muted">
+        <tr class="border-b hairline max-sm:grid max-sm:gap-1 max-sm:py-3">
+          <th scope="row" class="sm:py-3 sm:pr-4 text-sand font-medium">{row.effect}</th>
+          <td class="sm:py-3 sm:px-4">{row.notes}</td>
+          <td class="sm:py-3 sm:pl-4 text-sand-muted">
             {studyTypes?.[row.pmid] && <span class="block text-xs text-hot">{studyTypes[row.pmid]}</span>}
             <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`}>{row.source} (PMID {row.pmid})</a>
           </td>
