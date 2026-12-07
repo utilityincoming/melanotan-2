@@ -8,7 +8,7 @@ const { homepage = false } = Astro.props;
     &copy; 2027 Melanotan-2.com
   </p>
   <p class="mt-1">
-    {homepage ? <><strong>For research use only.</strong>{" "}MT-2 has no regulatory approval for human use. This site summarizes published research for general information.</> : <>MT-2: {REGULATORY.mt2.status}. For research use only. This site does not provide medical advice.</>}
+    {homepage ? <>We summarize published studies on Melanotan 2 and link to the original research.{" "}<strong>For research use only.</strong>{" "}MT-2 has no regulatory approval for human use.</> : <>MT-2: {REGULATORY.mt2.status}. For research use only. This site does not provide medical advice.</>}
   </p>
   <div class="mt-4 flex justify-center gap-6">
     <a href="/disclosure/" class="hover:text-hot transition-colors">Disclosure</a>
