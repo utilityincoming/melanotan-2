@@ -6,7 +6,11 @@ export interface SideEffectRow {
   notes: string;
 }
 
-const { rows } = Astro.props;
+interface Props {
+  rows: SideEffectRow[];
+  studyTypes?: Record<string, string>;
+}
+const { rows, studyTypes } = Astro.props;
 ---
 
 <div class="overflow-x-auto">
@@ -23,7 +27,10 @@ const { rows } = Astro.props;
         <tr class="border-b hairline">
           <td class="py-3 pr-4 text-sand font-medium">{row.effect}</td>
           <td class="py-3 px-4">{row.notes}</td>
-          <td class="py-3 pl-4 text-sand-muted"><a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`}>{row.source} (PMID {row.pmid})</a></td>
+          <td class="py-3 pl-4 text-sand-muted">
+            {studyTypes?.[row.pmid] && <span class="block text-xs text-hot">{studyTypes[row.pmid]}</span>}
+            <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`}>{row.source} (PMID {row.pmid})</a>
+          </td>
         </tr>
       ))}
     </tbody>

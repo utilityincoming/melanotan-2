@@ -13,7 +13,12 @@ const headline = "Melanotan 2 Side Effects";
 const title = "Melanotan 2 Side Effects and Findings From Human Studies";
 const description = "Read what human trials and case reports describe about MT-2, including nausea, changes in moles and prolonged erections, with links to the original sources.";
 
-export const lastReviewed = "2026-12-06";
+const studyTypes = {
+  [PMIDS.dorr1996]: "Controlled trial",
+  [PMIDS.wessells1998]: "Controlled trial",
+  [PMIDS.schulze2014]: "Case report",
+};
+export const lastReviewed = "2026-12-07";
 ---
 
 <Base article={headline} cites={["dorr1996", "wessells1998", "schulze2014"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="side-effects">
@@ -33,7 +38,20 @@ export const lastReviewed = "2026-12-06";
     The trial was too small to estimate your individual risk.{" "}
     <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.wessells1998}/`}>Wessells et al., 1998</a>.
   </p>
-  <SideEffectTable rows={sideEffectRows} />
+  <section aria-labelledby="evidence-key" class="card mb-4">
+    <h3 id="evidence-key">How to read these findings</h3>
+    <dl class="mt-3 grid gap-3 sm:grid-cols-2 text-sm">
+      <div>
+        <dt class="font-semibold text-hot">Controlled trial</dt>
+        <dd>Researchers compared MT-2 with placebo. In the crossover trial, participants reported nausea more often after MT-2.</dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-hot">Case report</dt>
+        <dd>Clinicians documented mole changes in one patient. This observation cannot tell us how often those changes occur.</dd>
+      </div>
+    </dl>
+  </section>
+  <SideEffectTable rows={sideEffectRows} studyTypes={studyTypes} />
 
   <SectionHeading title="Case report: new and darkening moles" id="mole-changes" />
   <p class="text-sand-muted leading-relaxed">
