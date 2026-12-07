@@ -1,0 +1,72 @@
+---
+import { SITE_URL } from "../config";
+---
+{import.meta.env.PUBLIC_PLAUSIBLE_ENABLED === "true" && (
+  <div class="mt-4" data-analytics-site={SITE_URL} hidden>
+    <label class="inline-flex min-h-11 items-center gap-2">
+      <input type="checkbox" autocomplete="off" />
+      Share anonymous usage statistics
+    </label>
+    <p>Optional. Includes page views, supplier clicks and page performance.</p>
+  </div>
+)}
+<script>
+  const control = document.querySelector<HTMLElement>("[data-analytics-site]");
+  if (control) {
+    const site = new URL(control.dataset.analyticsSite!);
+    const input = control.querySelector("input")!;
+    const key = "analytics-opt-in";
+    const privacySignal = () => navigator.doNotTrack === "1" ||
+      (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+    function allowed() {
+      try { return !privacySignal() && localStorage.getItem(key) === "yes"; }
+      catch { return false; }
+    }
+    function send(name: string, props: Record<string, string | number> = {}) {
+      if (!allowed()) return;
+      void fetch("https://plausible.io/api/event", {
+        method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer",
+        body: JSON.stringify({ name, domain: site.hostname, url: site.origin + location.pathname, props }),
+      }).catch(() => {});
+    }
+    let counted = false;
+    function sync() {
+      input.checked = allowed();
+      if (input.checked && !counted) {
+        send("pageview");
+        counted = true;
+      }
+    }
+    if (!privacySignal()) control.hidden = false;
+    input.addEventListener("change", () => {
+      try {
+        if (input.checked) localStorage.setItem(key, "yes");
+        else localStorage.removeItem(key);
+      } catch { /* Storage unavailable. Keep measurement off. */ }
+      sync();
+    });
+    window.addEventListener("storage", sync);
+    window.addEventListener("pageshow", sync);
+    sync();
+    if (allowed()) {
+      void import("web-vitals").then(({ onLCP, onCLS, onINP }) => {
+        const report = ({ name, value }: { name: string; value: number }) =>
+          send("web_vital", { metric: name, value: Math.round(value * 1000) / 1000 });
+        onLCP(report);
+        onCLS(report);
+        onINP(report);
+      }).catch(() => {});
+    }
+    function referral(event: MouseEvent) {
+      if (!allowed() || !(event.target instanceof Element)) return;
+      const anchor = event.target.closest<HTMLAnchorElement>("a[rel~=sponsored]");
+      if (!anchor) return;
+      const slot = new URL(anchor.href).searchParams.get("utm_content");
+      if (slot) send("affiliate_click", {
+        supplier: "Amino Club", page: location.pathname, section_id: slot, cta_variant: "control",
+      });
+    }
+    document.addEventListener("click", event => { if (event.button === 0) referral(event); });
+    document.addEventListener("auxclick", event => { if (event.button === 1) referral(event); });
+  }
+</script>
