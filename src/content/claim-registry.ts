@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import { PMIDS, analyticalValidationUrl } from "./claims";
+import { PMIDS, analyticalValidationUrl } from "./claims.ts";
 
 const phrase = z.string().trim().min(1);
 const core = z.object({
@@ -43,10 +43,10 @@ const entries = {
   storageLife: missing("Discard 30 days after mixing", "A supplier in-use expiry covering the formulation, diluent and container.", "Shelf life"),
   structure: pilot("MT-2 is a synthetic, lactam-bridged cyclic heptapeptide analogue of α-MSH."),
   pilotDesign: pilot("Three male volunteers participated in the placebo-controlled MT-2 pilot. The starting dose was 0.01 mg/kg of body weight. Participants received MT-II and saline on alternating weekdays over two consecutive weeks."),
-  pilotPigment: pilot("Two of the three volunteers showed increased pigmentation one week after MT-2 dosing ended."),
-  pilotNausea: pilot("Some volunteers reported nausea during the pilot. The abstract gives no day of onset."),
-  onset: pilot("The pilot reported pigmentation at follow-up. It gives no day-by-day sequence of freckle or skin changes."),
-  duration: pilot("The abstract reports the week-three assessment. It gives no duration for the colour change."),
+  pilotPigment: pilot("2 of the 3 volunteers showed increased pigmentation one week after MT-2 dosing ended."),
+  pilotNausea: pilot("In the 2-week pilot, volunteers reported nausea. The abstract gives no day of onset."),
+  onset: pilot("The pilot reported pigmentation 1 week after dosing ended. It gives no day-by-day sequence of freckle or skin changes."),
+  duration: pilot("The abstract reports the assessment at week 3. It gives no duration for the colour change."),
   scheduleLimit: pilot("The cited pilot did not measure how often researchers use a loading dose or a maintenance schedule. Its pigmentation findings do not establish a routine schedule."),
   fatigue: pilot("One participant experienced both drowsiness and fatigue at the highest dose tested in the pilot."),
   flushing: pilot("The MT-2 pilot abstract describes increased facial pigmentation at follow-up. It gives no separate account of facial flushing."),

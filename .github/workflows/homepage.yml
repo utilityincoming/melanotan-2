@@ -31,3 +31,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run check:practice
+      - run: npm run check:claim-fixtures
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check:invariants
+      - run: npm run check:claims2
