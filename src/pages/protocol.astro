@@ -49,7 +49,7 @@ export const lastReviewed = "2026-12-07";
       <li>Draw {volumeMl} mL of bacteriostatic water into a sterile syringe.</li>
       <li>Insert the needle through the stopper at an angle, aiming the stream at the glass wall — not directly at the powder.</li>
       <li>Gently roll the vial between palms. Do not shake. Let it sit for 5–10 minutes if cloudy.</li>
-      <li>Check the supplier’s requirements for refrigeration and protection from light after mixing.</li>
+      <li>Check the vial label for refrigeration and protection from light. The reported range is {figures.storageTemp.value}<FigureStatus figure={figures.storageTemp} />.</li>
     </ol>
     <ReconstitutionDiagram volumeMl={volumeMl} />
   </div>
@@ -75,7 +75,7 @@ export const lastReviewed = "2026-12-07";
   </div>
 
   <SectionHeading title="Injection technique" id="technique" />
-  <p>The listed equipment is a {figures.needle.value}<FigureStatus figure={figures.needle} />. The MT-2 pilot does not specify this equipment.</p>
+  <p>The practice reference lists a {figures.needle.value}<FigureStatus figure={figures.needle} />. The MT-2 pilot does not specify this equipment.</p>
   <p>For prescribed subcutaneous medicines, the general technique guide describes {figures.angle.value}<FigureStatus figure={figures.angle} /> at the injection site.</p>
   <p class="mt-2 text-sm">General technique source · <a class="underline" href={figures.angle.sourceHref}>MedlinePlus, Giving a subcutaneous injection</a>.</p>
   <KitBlock />
