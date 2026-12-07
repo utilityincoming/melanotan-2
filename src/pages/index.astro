@@ -1,10 +1,11 @@
 ---
+import ClaimText from "../components/ClaimText.astro";
+import { claims } from "../content/claim-registry";
 import ProvenanceBlock from "../components/ProvenanceBlock.astro";
 import { sideEffectRows, uvStudy, erectionFinding } from "../content/study-findings";
-import { FORMAT_COST, REGULATORY, regulatoryRow, PMIDS, SUBJECT_COUNT } from "../content/claims";
+import { FORMAT_COST, REGULATORY, regulatoryRow, PMIDS } from "../content/claims";
 import { money } from "../lib/format";
 import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
-import ComparisonSplit from "../components/viz/ComparisonSplit.astro";
 import Base from "../layouts/Base.astro";
 import PriceCard from "../components/PriceCard.astro";
 import LotBadge from "../components/viz/LotBadge.astro";
@@ -48,7 +49,7 @@ const timingEvents = [
     date: "1991",
     title: "MT-1 and skin pigmentation",
     description:
-      "In a trial of 28 men, skin darkened in participants who received NDP-α-MSH (MT-1). The placebo group showed no darkening.",
+      claims.mt1Trial.text,
     citation: { label: "Levine et al., 1991", pmid: PMIDS.levine1991 },
   },
   {
@@ -56,7 +57,7 @@ const timingEvents = [
     featured: true,
     title: "MT-2 Phase I trial",
     description:
-      "Two of the three volunteers showed increased pigmentation one week after MT-2 dosing ended.",
+      claims.pilotPigment.text,
     citation: { label: "Dorr et al., 1996", pmid: PMIDS.dorr1996 },
   },
   {
@@ -69,7 +70,7 @@ const timingEvents = [
     date: "2004",
     title: "MT-1 and UV exposure",
     description:
-      "In the sunlight study, tanning on the back lasted at least three weeks longer in the MT-1 group than in the sunlight-only group.",
+      claims.mt1Uv.text,
     citation: { label: "Dorr et al., 2004", pmid: PMIDS.dorr2004 },
   },
 ];
@@ -77,7 +78,7 @@ const timingEvents = [
 
 
 const comparisonRows = [
-  { aspect: "Receptor activity", mt1: "Acts primarily at MC1R", mt2: "MC1R, MC3R, MC4R, MC5R" },
+  { aspect: "Human study findings", mt1: claims.mt1Trial.text, mt2: claims.erections.text },
   regulatoryRow,
 ];
 const expectation = "Expectation · practice, not trial data";
@@ -139,8 +140,8 @@ export const lastReviewed = "2026-12-06";
   <!-- Mechanism -->
   <SectionHeading title="How does MT-2 affect pigmentation?" id="mechanism" />
 
-  <p class="mt-3 text-sand-muted">Melanotan 2 activates melanocortin receptors. In pigment-producing skin cells, signaling through MC1R stimulates production of eumelanin, a dark pigment.</p>
-  <p class="mb-5 text-sand-muted">In a phase I pilot study{SUBJECT_COUNT.verified ? ` of ${SUBJECT_COUNT.value} volunteers` : ""}, two participants showed increased skin pigmentation at follow-up. <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>Dorr et al., 1996</a>.</p>
+  <p class="mt-3 text-sand-muted"><ClaimText id="mechanism" cite /></p>
+  <p class="mb-5 text-sand-muted"><ClaimText id="pilotPigment" /> <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>Dorr et al., 1996</a>.</p>
   <ReceptorSchematic />
 
   <div class="grid md:grid-cols-2 gap-5">
@@ -150,8 +151,7 @@ export const lastReviewed = "2026-12-06";
         MC1R &mdash; Tanning
       </h3>
       <p>
-        MC1R activation on melanocytes triggers cAMP-dependent melanogenesis — the
-        production of eumelanin, the dark pigment behind tanning. Dorr and colleagues measured pigmentation one week after the study ended.
+        <ClaimText id="mechanism" /> <ClaimText id="pilotPigment" />
       </p>
     </div>
     <div class="card prose text-sand-muted text-sm leading-relaxed space-y-3">
@@ -166,20 +166,20 @@ export const lastReviewed = "2026-12-06";
     </div>
   </div>
   <p class="mt-4 text-sand-muted text-sm prose">
-    MT-2 is a cyclic heptapeptide analogue of α-MSH. It binds MC1R, MC3R, MC4R, and MC5R.
+    <ClaimText id="structure" cite /> <ClaimText id="receptorProfile" cite />
   </p>
 
   <section aria-labelledby="changes" class="mt-8 card">
     <SectionHeading title="What changes, and when?" id="changes" />
-    <p class="my-3">Two participants showed increased pigmentation when researchers checked one week after the pilot ended. <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>Dorr et al., 1996</a>.</p>
+    <p class="my-3"><ClaimText id="pilotPigment" /> <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>Dorr et al., 1996</a>.</p>
     <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
     <dl class="grid gap-3 mt-3 sm:grid-cols-2">
-      <div><dt class="font-semibold">Days 1–3</dt><dd>Some volunteers reported nausea during the pilot. The abstract gives no day of onset.</dd></div>
-      <div><dt class="font-semibold">Days 4–10</dt><dd>The pilot was still underway. Researchers reported skin colour at follow-up, leaving the order of freckle and skin changes unknown.</dd></div>
-      <div><dt class="font-semibold">Weeks 2–3</dt><dd>One week after the two-week study period, researchers measured increased pigmentation in two volunteers.</dd></div>
-      <div><dt class="font-semibold">Week 4 onward</dt><dd>Follow-up ended in week three. The study gives no duration for the colour change.</dd></div>
+      <div><dt class="font-semibold">Days 1–3</dt><dd><ClaimText id="pilotNausea" /></dd></div>
+      <div><dt class="font-semibold">Days 4–10</dt><dd><ClaimText id="onset" /></dd></div>
+      <div><dt class="font-semibold">Weeks 2–3</dt><dd><ClaimText id="pilotPigment" /></dd></div>
+      <div><dt class="font-semibold">Week 4 onward</dt><dd><ClaimText id="duration" /></dd></div>
     </dl>
-    <p class="mt-3 text-sm">The pilot reported pigmentation at follow-up. It did not establish a maintenance schedule.</p>
+    <p class="mt-3 text-sm"><ClaimText id="scheduleLimit" /></p>
   </section>
 
   <div class="mt-8">
@@ -214,10 +214,10 @@ export const lastReviewed = "2026-12-06";
     <SectionHeading title="Four questions you might have" id="questions" />
     <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
     <dl class="grid gap-4 mt-3 sm:grid-cols-2">
-      <div class="card"><dt class="font-semibold">“Will I feel sick?”</dt><dd>Nausea was more common after MT-2 than after placebo in the crossover trial. The study gives no reliable timeline for when it settles.</dd></div>
+      <div class="card"><dt class="font-semibold">“Will I feel sick?”</dt><dd><ClaimText id="nausea" /> The study gives no reliable timeline for when it settles.</dd></div>
       <div class="card"><dt class="font-semibold">“What if I see no change?”</dt><dd>There’s no established day by which you should see a change. The <a class="underline" href="#changes">pilot timeline</a> shows when researchers checked.</dd></div>
-      <div class="card"><dt class="font-semibold">“What does a batch report prove?”</dt><dd>A batch report gives results for the tested sample. Match its lot number to the vial, then <a class="underline" href="/testing-and-coa/">check which tests the lab ran</a>. Those results cannot establish safety for human use.</dd></div>
-      <div class="card"><dt class="font-semibold">“What if a mole changes?”</dt><dd>Have a clinician assess any new or changing mole, including a change in colour, shape or border. A <a class="underline" href="/side-effects/">published case report</a> describes skin changes after MT-2 exposure.</dd></div>
+      <div class="card"><dt class="font-semibold">“What does a batch report prove?”</dt><dd><ClaimText id="lotMatch" /> Match its lot number to the vial, then <a class="underline" href="/testing-and-coa/">check which tests the lab ran</a>. Those results cannot establish safety for human use.</dd></div>
+      <div class="card"><dt class="font-semibold">“What if a mole changes?”</dt><dd><ClaimText id="moleReferral" cite /> A <a class="underline" href="/side-effects/">published case report</a> describes skin changes after MT-2 exposure.</dd></div>
     </dl>
   </section>
 
@@ -232,7 +232,6 @@ export const lastReviewed = "2026-12-06";
 
   <!-- Comparison -->
   <SectionHeading title="MT-1 vs MT-2" id="comparison" subtitle="Two melanocortin peptides, different receptor profiles." />
-  <ComparisonSplit />
   <ComparisonTable rows={comparisonRows} />
   <section aria-labelledby="readers" class="mt-8">
     <SectionHeading title="Who this is for" id="readers" />
@@ -264,7 +263,7 @@ export const lastReviewed = "2026-12-06";
     </div>
     <div class="card prose text-sand-muted text-sm leading-relaxed space-y-2">
       <h3 class="text-hot !text-base">Residual Solvents</h3>
-      <p>Synthesis uses organic solvents and TFA. A legitimate COA reports residual levels against safety thresholds.</p>
+      <p><ClaimText id="solvents" /></p>
     </div>
   </div>
   <p class="mt-4 text-sand-muted text-sm prose">
@@ -277,7 +276,7 @@ export const lastReviewed = "2026-12-06";
   <div class="space-y-3">
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">Not a substitute for sun protection.</strong>
-      <span class="block mt-0.5">MT-2 does not prevent UV damage.</span>
+      <span class="block mt-0.5">The cited MT-2 pilot did not establish protection against UV damage.</span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">UV evidence concerns MT-1.</strong>
@@ -285,15 +284,15 @@ export const lastReviewed = "2026-12-06";
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">Nausea in human trials.</strong>
-      <span class="block mt-0.5">Participants reported nausea more often after MT-2 than after placebo (Wessells 1998).</span>
+      <span class="block mt-0.5"><ClaimText id="nausea" cite /></span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">Moles change.</strong>
-      <span class="block mt-0.5">Have a new or changing mole assessed by a clinician.</span>
+      <span class="block mt-0.5"><ClaimText id="moleReferral" /></span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">Long-term safety remains uncertain.</strong>
-      <span class="block mt-0.5">The cited short-term trials cannot establish long-term safety.</span>
+      <span class="block mt-0.5"><ClaimText id="followUpLimit" /></span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">{REGULATORY.mt2.status}.</strong>

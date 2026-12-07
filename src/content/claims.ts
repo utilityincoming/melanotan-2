@@ -8,7 +8,7 @@ const approvals = [
 
 export const REGULATORY = {
   afamelanotide: { brand: "Scenesse", indication: "EPP", approvals },
-  mt2: { status: "Not approved by any regulatory agency" },
+  mt2: { status: "Described by the FDA as an unapproved new drug in its US regulatory notice" },
 } as const;
 
 const { brand, indication } = REGULATORY.afamelanotide;
@@ -44,3 +44,5 @@ export const mt2AgencyNotice = {
   label: "FDA regulatory notice",
   href: "https://www.fda.gov/regulatory-information/electronic-reading-room/notice-opportunity-hearing-nooh-manookian-edward-8516",
 };
+
+export const analyticalValidationUrl = "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q2r2-validation-analytical-procedures";

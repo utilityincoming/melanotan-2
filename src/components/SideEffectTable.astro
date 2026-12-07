@@ -1,16 +1,11 @@
 ---
-export interface SideEffectRow {
-  effect: string;
-  source: string;
-  pmid: string;
-  notes: string;
-}
-
+import { claims, type ClaimId } from "../content/claim-registry";
+import ClaimText from "./ClaimText.astro";
 interface Props {
-  rows: SideEffectRow[];
-  studyTypes?: Record<string, string>;
+  rows: ReadonlyArray<readonly [string, ClaimId]>;
+  showStudyTypes?: boolean;
 }
-const { rows, studyTypes } = Astro.props;
+const { rows, showStudyTypes } = Astro.props;
 ---
 
 <div class="overflow-x-auto">
@@ -23,16 +18,20 @@ const { rows, studyTypes } = Astro.props;
       </tr>
     </thead>
     <tbody class="max-sm:block">
-      {rows.map((row: SideEffectRow) => (
+      {rows.map(([effect, id]) => {
+        const claim = claims[id];
+        const pmid = claim.sourceHref?.match(/\/(\d+)\/$/)?.[1] ?? "";
+        return (
         <tr class="border-b hairline max-sm:grid max-sm:gap-1 max-sm:py-3">
-          <th scope="row" class="sm:py-3 sm:pr-4 text-sand font-medium">{row.effect}</th>
-          <td class="sm:py-3 sm:px-4">{row.notes}</td>
+          <th scope="row" class="sm:py-3 sm:pr-4 text-sand font-medium">{effect}</th>
+          <td class="sm:py-3 sm:px-4"><ClaimText id={id} /></td>
           <td class="sm:py-3 sm:pl-4 text-sand-muted">
-            {studyTypes?.[row.pmid] && <span class="block text-xs text-hot">{studyTypes[row.pmid]}</span>}
-            <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`}>{row.source} (PMID {row.pmid})</a>
+            {showStudyTypes && <span class="block text-xs text-hot">{claim.class === "case report" ? "Case report" : "Controlled trial"}</span>}
+            <a class="underline" href={claim.sourceHref ?? undefined}>{claim.source} (PMID {pmid})</a>
           </td>
         </tr>
-      ))}
+      );
+      })}
     </tbody>
   </table>
 </div>

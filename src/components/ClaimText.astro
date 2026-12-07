@@ -1,0 +1,8 @@
+---
+import { claims, type ClaimId } from "../content/claim-registry";
+import FigureStatus from "./FigureStatus.astro";
+interface Props { id: ClaimId; cite?: boolean }
+const { id, cite = false } = Astro.props;
+const claim = claims[id];
+---
+<span data-claim={id}>{claim.text}{(claim.figureLabel || claim.status === "unverified") && <FigureStatus figure={claim} />}</span>{cite && claim.sourceHref && <>{" "}<a class="underline" href={claim.sourceHref}>{claim.source}</a></>}

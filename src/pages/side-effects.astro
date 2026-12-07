@@ -1,6 +1,7 @@
 ---
+import ClaimText from "../components/ClaimText.astro";
 import { sideEffectRows } from "../content/study-findings";
-import { PMIDS, SUBJECT_COUNT } from "../content/claims";
+import { PMIDS } from "../content/claims";
 import ReviewDate from "../components/ReviewDate.astro";
 import RelatedLinks from "../components/RelatedLinks.astro";
 import Base from "../layouts/Base.astro";
@@ -13,23 +14,18 @@ const headline = "Melanotan 2 Side Effects";
 const title = "Melanotan 2 Side Effects and Findings From Human Studies";
 const description = "Read what human trials and case reports describe about MT-2, including nausea, changes in moles and prolonged erections, with links to the original sources.";
 
-const studyTypes = {
-  [PMIDS.dorr1996]: "Controlled trial",
-  [PMIDS.wessells1998]: "Controlled trial",
-  [PMIDS.schulze2014]: "Case report",
-};
 export const lastReviewed = "2026-12-07";
 ---
 
 <Base article={headline} cites={["dorr1996", "wessells1998", "schulze2014"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="side-effects">
   <h1>{headline}</h1>
   <p class="mt-3 text-sand-muted max-w-2xl">
-    In a crossover trial of 10 men, participants reported nausea, reduced appetite, stretching and yawning more often after MT-2 than after placebo.
+    <ClaimText id="trialSummary" cite />
   </p>
 
   <aside aria-labelledby="emergency" class="mt-3 border-l-2 border-hot pl-3">
     <h2 id="emergency" class="text-base font-semibold">When to seek emergency care</h2>
-    <p class="text-base">Seek emergency care for an erection lasting four hours or longer.</p>
+    <p class="text-base"><ClaimText id="emergency" cite /></p>
   </aside>
   <ReviewDate date={lastReviewed} />
 
@@ -43,31 +39,30 @@ export const lastReviewed = "2026-12-07";
     <dl class="mt-3 grid gap-3 sm:grid-cols-2 text-sm">
       <div>
         <dt class="font-semibold text-hot">Controlled trial</dt>
-        <dd>Researchers compared MT-2 with placebo. In the crossover trial, participants reported nausea more often after MT-2.</dd>
+        <dd><ClaimText id="nausea" /></dd>
       </div>
       <div>
         <dt class="font-semibold text-hot">Case report</dt>
-        <dd>Clinicians documented mole changes in one patient. This observation cannot tell us how often those changes occur.</dd>
+        <dd><ClaimText id="newMoles" /></dd>
       </div>
     </dl>
   </section>
-  <SideEffectTable rows={sideEffectRows} studyTypes={studyTypes} />
+  <SideEffectTable rows={sideEffectRows} showStudyTypes />
 
   <SectionHeading title="Case report: new and darkening moles" id="mole-changes" />
   <p class="text-sand-muted leading-relaxed">
-    One patient developed new moles and noticed existing moles darken after MT-2 exposure. A single case cannot tell us how often this happens.
-    Have a clinician assess any new or changing mole.{" "}
+    <ClaimText id="darkening" /> <ClaimText id="newMoles" />{" "}
+    <ClaimText id="moleReferral" cite />{" "}
     <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.schulze2014}/`}>Schulze et al., 2014</a>.
   </p>
   <p class="mt-2"><a class="underline" href="/faq/#does-mt-2-cause-moles-or-freckles-to-appear">What did the case report say about mole changes?</a></p>
 
   <SectionHeading title="Limits of the evidence" id="data" />
   <div class="text-sand-muted leading-relaxed space-y-4">
-    <p><strong>Facial flushing.</strong> The MT-2 pilot abstract reports increased facial pigmentation in two volunteers one week after dosing ended. It gives no separate account of facial flushing.{" "}
+    <p><strong>Facial flushing.</strong> <ClaimText id="flushing" />{" "}
       <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>Dorr et al., 1996</a>.</p>
-    <p>The Dorr phase I pilot{SUBJECT_COUNT.verified ? ` enrolled ${SUBJECT_COUNT.value} volunteers` : " was small"}.
-      The Wessells crossover trial enrolled men with psychogenic erectile dysfunction and monitored erections for six hours.
-      Neither trial measured long-term melanoma risk or established a frequency for new or changing moles.</p>
+    <p><ClaimText id="pilotDesign" /> <ClaimText id="monitoring" />{" "}
+      <ClaimText id="followUpLimit" /></p>
   </div>
 
   <div class="mt-12 flex justify-center">

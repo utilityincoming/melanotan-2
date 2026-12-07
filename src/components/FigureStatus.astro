@@ -1,11 +1,11 @@
 ---
-import type { Figure } from "../content/figures";
+import type { Claim } from "../content/claim-registry";
 
-interface Props { figure: Figure }
+interface Props { figure: Claim }
 const { figure } = Astro.props;
 const markers = {
   unverified: { symbol: "○", title: "No public source verified" },
-  "general technique": { symbol: "▹", title: "General technique source" },
+  secondary: { symbol: "▹", title: figure.class === "general technique" ? "General technique source" : "Secondary source" },
   verified: { symbol: "✓", title: `Verified · ${figure.source}` },
 };
 const { symbol, title } = markers[figure.status];
