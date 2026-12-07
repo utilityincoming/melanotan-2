@@ -17,6 +17,8 @@ const headline = "Sources for protocol figures";
         <h2 class="mt-1 text-lg"><a href={`#${id}`}>{figure.label}</a></h2>
         <p class="mt-2">Quoted figure: {figure.value}</p>
         <p class="mt-2 text-sm">{figure.sourceHref ? <a class="underline" href={figure.sourceHref}>{figure.source}</a> : figure.source}</p>
+        {figure.needed && <p class="mt-2 text-sm">Evidence needed: {figure.needed}</p>}
+        <p class="mt-2 text-xs text-sand-muted">Source checked <time datetime={figure.checkedOn}>{figure.checkedOn}</time></p>
       </section>
     ))}
   </div>
