@@ -27,7 +27,7 @@ const comparisons = [250, 500, 1000].map(mcg => ({
   label: mcg === 1000 ? "1000 mcg (1 mg)" : `${mcg} mcg`,
   doses: vialMcg / mcg,
 }));
-export const lastReviewed = "2026-12-02";
+export const lastReviewed = "2026-12-07";
 ---
 
 <Base article={headline} lastReviewed={lastReviewed} title={title} description={description} ogSlug="cost-per-dose">
@@ -61,6 +61,11 @@ export const lastReviewed = "2026-12-02";
       <p class="text-sand-muted text-xs mt-0.5">{money(NET_PRICE)} &divide; {DOSES_PER_VIAL}</p>
     </div>
   </div>
+
+  <p class="mt-4 text-sm text-sand-muted">
+    This estimate uses the {vialMcg / 1000} mg stated on the vial label.{" "}
+    <a class="underline" href="/testing-and-coa/#purity">How to check peptide content on a batch report</a>.
+  </p>
 
   <SectionHeading title="Cost by Dose Size" id="by-dose" />
   <div class="overflow-x-auto">
