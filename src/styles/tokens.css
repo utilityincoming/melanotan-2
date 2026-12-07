@@ -8,6 +8,11 @@
   --color-ink-soft: #1a1817;
   --color-sand-muted: #b8a99a;
 
+  --spacing-layout: 1.25rem;
+  --spacing-section: clamp(2.5rem, 5vw, 3.5rem);
+  --text-display: clamp(2rem, 5vw, 3.5rem);
+  --leading-display: 1.15;
+
   --radius-sm: 6px;
   --radius-md: 12px;
 }
@@ -52,11 +57,11 @@ h3,
   font-family: "Fraunces", Georgia, serif;
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: var(--leading-display);
 }
 
 h1 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: var(--text-display);
   color: var(--color-sand);
 }
 
