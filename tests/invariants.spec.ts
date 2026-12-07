@@ -2,15 +2,22 @@ import { expect, test, type Page } from "@playwright/test";
 import { globSync } from "node:fs";
 import { indexFigures, expectedFigures } from "../scripts/check-claims2.mjs";
 
+import { NET_PRICE } from "../src/config";
+import { money } from "../src/lib/format";
+
 const routes = globSync("dist/**/*.html").map(file => file.slice(4).replace(/index\.html$/, ""));
 if (!routes.includes("/") || !routes.includes("/404.html")) throw Error("Build all pages before testing");
 
 async function violations(page: Page, route: string) {
-  return page.evaluate(({ route, expected, ids }) => {
+  return page.evaluate(({ route, expected, ids, price }) => {
     const issues: string[] = [];
     const primary = document.querySelectorAll('[data-priority="primary"]');
     if (primary.length !== 1 || !primary[0]?.closest("[data-price-card]")) issues.push("primary CTA");
     for (const link of document.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+      if ((link.relList.contains("sponsored") || new URL(link.href).searchParams.has("utm_content")) &&
+          link.innerText.includes(price) && !link.innerText.toLowerCase().replace(/\s+/g, " ").includes(`estimated ${price}`)) {
+        issues.push("unqualified referral price");
+      }
       if (!new URL(link.href).searchParams.has("utm_content")) continue;
       const note = link.closest("[data-referral-group]")?.querySelector<HTMLElement>("[data-affiliate-disclosure]");
       if (!note || !note.checkVisibility() || !note.innerText.includes("earn a commission") ||
@@ -51,7 +58,7 @@ async function violations(page: Page, route: string) {
       }
     }
     return issues;
-  }, { route, expected: expectedFigures(route), ids: indexFigures });
+  }, { route, price: money(NET_PRICE), expected: expectedFigures(route), ids: indexFigures });
 }
 
 for (const route of routes) {
@@ -67,12 +74,14 @@ const broken = [
   ["/protocol/", "marker removed", '[data-claim="needle"] sup', "marker: needle"],
   ["/figures/", "figure removed", '[data-claim="angle"]', "figure occurrence inventory"],
   ["/", "extra primary", '[data-priority="secondary"]', "primary CTA"],
+  ["/cost-per-dose/", "price loses its qualifier", 'a[href*="utm_content=cost-per-dose"]', "unqualified referral price"],
   ["/", "joined text", "h1", "spacing: 020%"],
 ] as const;
 for (const [route, fault, selector, expected] of broken) {
   test(`rejects fixture: ${fault}`, async ({ page }) => {
     await page.goto(route);
     if (fault === "stage loses its number") await page.locator(selector).first().evaluate(el => { el.textContent = "MT-2 in the first week"; });
+    else if (fault === "price loses its qualifier") await page.locator(selector).evaluate(el => { el.textContent = el.textContent!.replace(/estimated /i, ""); });
     else if (fault === "stage removed") await page.locator(selector).first().evaluate(el => el.remove());
     else if (fault === "extra primary") await page.locator(selector).first().evaluate(el => el.setAttribute("data-priority", "primary"));
     else if (fault === "joined text") await page.locator(selector).evaluate(el => { el.innerHTML = "<span>10</span><strong>20%</strong>"; });

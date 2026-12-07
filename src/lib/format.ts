@@ -9,3 +9,5 @@ export function doseCost(net: number, doses: number): string {
 export function perMonth(costPerDose: number, dosesPerMonth: number): string {
   return money(costPerDose * dosesPerMonth);
 }
+
+export const estimatedPrice = (amount: number) => `estimated ${money(amount)}`;

@@ -4,7 +4,7 @@ import { claims } from "../content/claim-registry";
 import ProvenanceBlock from "../components/ProvenanceBlock.astro";
 import { sideEffectRows, uvStudy, erectionFinding } from "../content/study-findings";
 import { FORMAT_COST, REGULATORY, regulatoryRow, PMIDS } from "../content/claims";
-import { money } from "../lib/format";
+import { estimatedPrice, money } from "../lib/format";
 import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
 import Base from "../layouts/Base.astro";
 import PriceCard from "../components/PriceCard.astro";
@@ -114,7 +114,7 @@ export const lastReviewed = "2026-12-06";
     </p>
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
-      <AffiliateCta source="hero" label={`Get the vial — estimated ${money(NET_PRICE)}`} size="lg" />
+      <AffiliateCta source="hero" label={`Get the vial — ${estimatedPrice(NET_PRICE)}`} size="lg" />
       <CodeCopy code={DISCOUNT_CODE} />
     </div>
     <p class="mt-4 text-sm">Start here · <a class="underline" href="/testing-and-coa/">Read a batch report</a> · <a class="underline" href="/mt-1-vs-mt-2/">Compare MT-1 and MT-2</a></p>
@@ -313,7 +313,7 @@ export const lastReviewed = "2026-12-06";
       Melanotan 2 10 mg &middot; estimated {money(NET_PRICE)}{" "}with code {DISCOUNT_CODE} &middot; {DOSES_PER_VIAL} doses
     </p>
     <div class="mt-6 flex flex-col items-center gap-3">
-      <AffiliateCta source="final-cta" label={`Buy Melanotan 2 — estimated ${money(NET_PRICE)}`} size="lg" />
+      <AffiliateCta source="final-cta" label={`Buy Melanotan 2 — ${estimatedPrice(NET_PRICE)}`} size="lg" />
       <p class="text-sand-muted text-xs">
         Check the discount in your supplier cart.
       </p>

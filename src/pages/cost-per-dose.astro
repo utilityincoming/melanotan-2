@@ -1,6 +1,6 @@
 ---
 import { FORMAT_COST } from "../content/claims";
-import { money, doseCost, perMonth } from "../lib/format";
+import { estimatedPrice, money, doseCost, perMonth } from "../lib/format";
 import DoseScale from "../components/viz/DoseScale.astro";
 import ReviewDate from "../components/ReviewDate.astro";
 import RelatedLinks from "../components/RelatedLinks.astro";
@@ -34,11 +34,13 @@ export const lastReviewed = "2026-12-07";
   <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg max-w-2xl">
-    Transparent pricing breakdown. Every number is computed from a single config source.
     Research use only.
   </p>
 
   <SectionHeading title="The Numbers" id="numbers" />
+  <p class="mb-4 text-sand-muted">
+    The examples below use an estimated vial price of {money(NET_PRICE)} if code {DISCOUNT_CODE} takes {DISCOUNT_PCT}% off {money(PRICE_LIST)}. Confirm the final price at checkout.
+  </p>
   <div class="grid gap-4 sm:grid-cols-2">
     <div class="card">
       <p class="text-sand-muted text-xs uppercase tracking-wider">List Price</p>
@@ -46,9 +48,9 @@ export const lastReviewed = "2026-12-07";
       <p class="text-sand-muted text-xs mt-0.5">10 mg lyophilized vial</p>
     </div>
     <div class="card">
-      <p class="text-sand-muted text-xs uppercase tracking-wider">With {DISCOUNT_CODE}</p>
+      <p class="text-sand-muted text-xs uppercase tracking-wider">Estimated with {DISCOUNT_CODE}</p>
       <p class="text-2xl font-[Fraunces] text-hot mt-1">{money(NET_PRICE)}</p>
-      <p class="text-sand-muted text-xs mt-0.5">{DISCOUNT_PCT}% off at checkout</p>
+      <p class="text-sand-muted text-xs mt-0.5">Assumes a {DISCOUNT_PCT}% discount</p>
     </div>
     <div class="card">
       <p class="text-sand-muted text-xs uppercase tracking-wider">Doses per Vial ({DOSE_MCG} mcg)</p>
@@ -99,14 +101,10 @@ export const lastReviewed = "2026-12-07";
       These are budgeting examples.
     </p>
     {FORMAT_COST.value === true && <p>Smaller formats cost more per milligram.</p>}
-    <p>
-      All prices are computed from the single config source. The discount code {DISCOUNT_CODE}{" "}applies a flat {DISCOUNT_PCT}% to the list price of {money(PRICE_LIST)}. No hidden fees. No
-      subscription upsells.
-    </p>
   </div>
 
   <div class="mt-12 flex justify-center">
-    <AffiliateCta source="cost-per-dose" label={`Get MT-2 at ${money(NET_PRICE)} — Code ${DISCOUNT_CODE}`} size="lg" />
+    <AffiliateCta source="cost-per-dose" label={`View MT-2 — ${estimatedPrice(NET_PRICE)}`} size="lg" />
   </div>
   <RelatedLinks links={[
     { href: "/protocol/", label: "Research protocols" },
