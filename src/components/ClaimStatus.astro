@@ -1,0 +1,13 @@
+---
+import type { Claim } from "../content/claim-registry";
+
+interface Props { claim: Claim }
+const { claim } = Astro.props;
+const markers = {
+  unverified: { symbol: "○", title: "No public source verified" },
+  secondary: { symbol: "▹", title: claim.class === "general technique" ? "General technique source" : "Secondary source" },
+  verified: { symbol: "✓", title: `Verified · ${claim.source}` },
+};
+const { symbol, title } = markers[claim.status];
+---
+<sup class="text-hot" title={title}><span aria-hidden="true">{symbol}</span><span class="sr-only">{title}</span></sup>
