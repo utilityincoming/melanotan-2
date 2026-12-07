@@ -4,7 +4,8 @@ import { affiliateUrl, DISCOUNT_CODE, NET_PRICE } from "../config";
 import { money } from "../lib/format";
 const homepage = Astro.url.pathname === "/";
 const visible = Astro.props.visible ?? false;
-const label = Astro.props.label ?? (Astro.url.pathname === "/" ? `Buy — ${money(NET_PRICE)}` : "Get Melanotan 2");
+const showEstimate = homepage || Astro.url.pathname.replace(/\/$/, "") === "/protocol";
+const label = Astro.props.label ?? (homepage ? "Buy" : "Get Melanotan 2");
 const source = Astro.props.source ?? "sticky-bar";
 ---
 
@@ -15,9 +16,9 @@ const source = Astro.props.source ?? "sticky-bar";
     rel="sponsored noopener"
     target="_blank"
     data-priority={homepage ? "secondary" : "primary"}
-    class:list={[homepage ? "border border-bronze text-bronze" : "bg-bronze text-ink glow-cta", "flex items-center justify-center gap-2 font-semibold rounded-md px-6 py-3 text-base hover:bg-hot hover:text-ink transition-colors w-full max-w-md mx-auto active:scale-[0.98] transition-transform"]}
+    class:list={[homepage ? "border border-bronze text-bronze" : "bg-bronze text-ink glow-cta", showEstimate && "flex-col", "flex items-center justify-center gap-2 font-semibold rounded-md px-6 py-3 text-base hover:bg-hot hover:text-ink transition-colors w-full max-w-md mx-auto active:scale-[0.98] transition-transform"]}
   >
-    {label}{!homepage && ` — ${money(NET_PRICE)}`}{" "}
-    <span class="text-xs hidden sm:inline">with code {DISCOUNT_CODE}</span>
+    {label} — {showEstimate && "estimated "}{money(NET_PRICE)}{" "}
+    <span class:list={["text-xs", showEstimate ? "block" : "hidden sm:inline"]}>{showEstimate ? `Confirm code ${DISCOUNT_CODE} at checkout` : `with code ${DISCOUNT_CODE}`}</span>
   </a>
 </div>
