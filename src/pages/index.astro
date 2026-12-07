@@ -189,7 +189,7 @@ export const lastReviewed = "2026-12-06";
   <!-- Why 10 mg -->
   <SectionHeading title="Why 10 mg?" id="why-10mg" />
 
-  <div class="grid sm:grid-cols-2 gap-4 mb-6">
+  <div class="grid sm:grid-cols-2 gap-layout mb-6">
     <StatBlock value={DOSES_PER_VIAL} label="Doses per vial" detail={`at ${DOSE_MCG} mcg each`} />
     <StatBlock value={money(COST_PER_DOSE)} label="Per dose" detail={`at net price ${money(NET_PRICE)}`} />
   </div>
@@ -248,24 +248,24 @@ export const lastReviewed = "2026-12-06";
   <!-- Supplier Quality -->
   <SectionHeading title="Supplier Quality &amp; Testing" id="quality" />
 
-  <div class="grid sm:grid-cols-2 gap-4">
-    <div class="card prose text-sand-muted text-sm leading-relaxed space-y-2">
+  <ul class="divide-y hairline border-y" aria-labelledby="quality">
+    <li class="grid gap-1 py-4 text-sm leading-relaxed text-sand-muted sm:grid-cols-[12rem_1fr] sm:gap-layout">
       <h3 class="text-hot !text-base">HPLC Purity</h3>
       <p>High-performance liquid chromatography separates and quantifies sample components. The reported peak-area percentage depends on the analytical method.</p>
-    </div>
-    <div class="card prose text-sand-muted text-sm leading-relaxed space-y-2">
+    </li>
+    <li class="grid gap-1 py-4 text-sm leading-relaxed text-sand-muted sm:grid-cols-[12rem_1fr] sm:gap-layout">
       <h3 class="text-hot !text-base">Mass Spectrometry</h3>
       <p>Compare the observed mass with the expected value and ion form listed on the report.</p>
-    </div>
-    <div class="card prose text-sand-muted text-sm leading-relaxed space-y-2">
+    </li>
+    <li class="grid gap-1 py-4 text-sm leading-relaxed text-sand-muted sm:grid-cols-[12rem_1fr] sm:gap-layout">
       <h3 class="text-hot !text-base">Peptide Content</h3>
       <p>Look for a separate measurement of peptide content. A chromatographic purity percentage alone cannot establish the amount in a vial.</p>
-    </div>
-    <div class="card prose text-sand-muted text-sm leading-relaxed space-y-2">
+    </li>
+    <li class="grid gap-1 py-4 text-sm leading-relaxed text-sand-muted sm:grid-cols-[12rem_1fr] sm:gap-layout">
       <h3 class="text-hot !text-base">Residual Solvents</h3>
       <p><ClaimText id="solvents" /></p>
-    </div>
-  </div>
+    </li>
+  </ul>
   <p class="mt-4 text-sand-muted text-sm prose">
     <a href="/testing-and-coa/" class="text-hot underline underline-offset-2">Read the testing &amp; COA guide &rarr;</a>
   </p>

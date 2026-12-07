@@ -27,7 +27,7 @@ const featured = events.filter(event => event.featured).map(event => event.date)
       </a>
     ))}
   </nav>
-  <div class="studies mt-5 grid gap-5 sm:grid-cols-2">
+  <div class="studies mt-layout grid gap-layout sm:grid-cols-2">
     {events.map(event => (
       <section id={`study-${event.date}`} tabindex="-1" class:list={["study border-t hairline pt-3 scroll-mt-6", { featured: event.featured }]}>
         <p class="text-xs text-bronze">{event.date}</p>
