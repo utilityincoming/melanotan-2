@@ -1,5 +1,6 @@
 ---
-import { figures, verificationStatus } from "../content/figures";
+import FigureStatus from "../components/FigureStatus.astro";
+import { figures } from "../content/figures";
 import { REGULATORY } from "../content/claims";
 import ProvenanceBlock from "../components/ProvenanceBlock.astro";
 import ReviewDate from "../components/ReviewDate.astro";
@@ -55,34 +56,26 @@ export const lastReviewed = "2026-12-07";
   <SectionHeading title="Trial and practice schedules" id="loading" />
   <ProvenanceBlock>
     <table class="mt-3 w-full text-left">
-      <caption class="text-left">Reported practice figures. The cited pilot did not establish this schedule or measure how often it is used.{" "}<a class="underline" href="/figures/">Check the sources for these figures</a>.</caption>
+      <caption class="text-left">Reported practice figures. The cited pilot did not establish this schedule or measure how often it is used.</caption>
       <thead><tr><th scope="col">Phase</th><th scope="col">Figure supplied</th></tr></thead>
       <tbody>
         {scheduleRows.map(([phase, key]) => (
           <tr id={key === "maintenance" ? key : undefined}>
             <th scope="row">{phase}</th>
-            <td>
-              <span class="block">{figures[key].value}</span>
-              <a class="text-sm underline" href={`/figures/#${key}`}>
-                {verificationStatus(figures[key])}<span class="sr-only"> for {phase}</span>
-              </a>
-            </td>
+            <td>{figures[key].value}<FigureStatus figure={figures[key]} /></td>
           </tr>
         ))}
       </tbody>
     </table>
+    <p class="mt-2 text-sm text-sand-muted">○ unverified · ✓ verified · ▹ general technique · <a class="underline" href="/figures/">sources</a></p>
   </ProvenanceBlock>
   <div class="mt-8 flex justify-center">
     <AffiliateCta source="protocol-loading" label={`Get MT-2 — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
   </div>
 
   <SectionHeading title="Injection technique" id="technique" />
-  <p>The listed equipment is a {figures.needle.value}. The MT-2 pilot does not specify this equipment.{" "}
-    <a class="text-sm underline" href="/figures/#needle">{verificationStatus(figures.needle)}<span class="sr-only"> for equipment</span></a>
-  </p>
-  <p>For prescribed subcutaneous medicines, the general technique guide describes {figures.angle.value} at the injection site.{" "}
-    <a class="text-sm underline" href="/figures/#angle">{verificationStatus(figures.angle)}<span class="sr-only"> for injection angle</span></a>
-  </p>
+  <p>The listed equipment is a {figures.needle.value}<FigureStatus figure={figures.needle} />. The MT-2 pilot does not specify this equipment.</p>
+  <p>For prescribed subcutaneous medicines, the general technique guide describes {figures.angle.value}<FigureStatus figure={figures.angle} /> at the injection site.</p>
   <p class="mt-2 text-sm">General technique source · <a class="underline" href={figures.angle.sourceHref}>MedlinePlus, Giving a subcutaneous injection</a>.</p>
 
   <SectionHeading title="Storage and stability" id="storage" />
@@ -90,9 +83,9 @@ export const lastReviewed = "2026-12-07";
     <caption class="text-left">Storage after reconstitution · formulation-specific guidance</caption>
     <thead><tr><th scope="col">Property</th><th scope="col">Figure</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Temperature</th><td>{figures.storageTemp.value} · <a class="underline" href="/figures/#storageTemp">{verificationStatus(figures.storageTemp)}</a></td></tr>
+      <tr><th scope="row">Temperature</th><td>{figures.storageTemp.value}<FigureStatus figure={figures.storageTemp} /></td></tr>
       <tr><th scope="row">Light and freezing</th><td>Check the instructions for light protection and restrictions on freezing or refreezing.</td></tr>
-      <tr><th scope="row">Shelf life</th><td>{figures.storageLife.value} · <a class="underline" href="/figures/#storageLife">{verificationStatus(figures.storageLife)}</a></td></tr>
+      <tr><th scope="row">Shelf life</th><td>{figures.storageLife.value}<FigureStatus figure={figures.storageLife} /></td></tr>
     </tbody>
   </table>
   <p>Confirm against the label on your vial.</p>

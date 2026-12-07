@@ -1,6 +1,6 @@
 import { PRACTICE } from "./practice";
 
-type Figure = {
+export type Figure = {
   label: string;
   value: string;
   class: "practice consensus" | "supplier documentation" | "general technique";
