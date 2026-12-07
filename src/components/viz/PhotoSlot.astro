@@ -1,15 +1,12 @@
 ---
-import VialIllustration from "./VialIllustration.astro";
-interface Props { src?: string; alt: string; w: number; h: number; caption?: string; priority?: boolean }
-const { src, alt, w, h, caption, priority = false } = Astro.props;
-const stem = src?.replace(/\.[^.\/]+$/, "");
+const stem = "/photos/mt2-catalog";
+const sizes = "(min-width: 768px) min(33vw, 320px), 210px";
+const candidates = (format: string) => `${stem}-480.${format} 480w, ${stem}-960.${format} 960w`;
 ---
-<figure>
-  {src && <picture data-vial-photo>
-    <source type="image/avif" srcset={stem+".avif"} />
-    <source type="image/webp" srcset={stem+".webp"} />
-    <img class="block w-full h-auto" {src} {alt} width={w} height={h} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : "auto"} />
-  </picture>}
-  <div hidden={Boolean(src)} data-vial-illustration><VialIllustration decorative={!alt} /></div>
-  {caption && <figcaption class="text-center text-xs text-sand-muted">{caption}</figcaption>}
-</figure>
+<picture>
+  <source type="image/avif" srcset={candidates("avif")} {sizes} />
+  <source type="image/webp" srcset={candidates("webp")} {sizes} />
+  <img class="block w-full h-auto" src={stem + ".jpg"} srcset={candidates("jpg")} {sizes}
+    width="960" height="768" loading="eager" fetchpriority="high" decoding="async"
+    alt="A slender glass aliquot vial angled across a dark field. Fine reflections trace its shoulders, a satin crimp closes the neck, and a trace of pale material rests in the heel." />
+</picture>
