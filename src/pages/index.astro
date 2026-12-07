@@ -109,12 +109,12 @@ export const lastReviewed = "2026-12-06";
     <p class="mt-3 text-sm text-sand-muted">For research use only. {REGULATORY.mt2.status}.</p>
     <ReviewDate date={lastReviewed} />
     <p class="price-pill text-sm text-sand-muted">
-      <span class="text-hot font-semibold">{money(NET_PRICE)}</span>
+      <span class="text-hot font-semibold">Estimated {money(NET_PRICE)}</span>
       {" "}<span>per vial with code {DISCOUNT_CODE}</span>
     </p>
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
-      <AffiliateCta source="hero" label={`Get the vial — ${money(NET_PRICE)}`} size="lg" />
+      <AffiliateCta source="hero" label={`Get the vial — estimated ${money(NET_PRICE)}`} size="lg" />
       <CodeCopy code={DISCOUNT_CODE} />
     </div>
     <p class="mt-4 text-sm">Start here · <a class="underline" href="/testing-and-coa/">Read a batch report</a> · <a class="underline" href="/mt-1-vs-mt-2/">Compare MT-1 and MT-2</a></p>
@@ -310,10 +310,10 @@ export const lastReviewed = "2026-12-06";
   <div class="mt-20 -mx-4 px-4 py-16 text-center bg-ink-soft border-y hairline">
     <h2 class="text-sand mt-3">One vial. Check the lot before you order.</h2>
     <p class="mt-3 text-sand-muted text-lg prose mx-auto">
-      Melanotan 2 10 mg &middot; {money(NET_PRICE)}{" "}with code {DISCOUNT_CODE} &middot; {DOSES_PER_VIAL} doses
+      Melanotan 2 10 mg &middot; estimated {money(NET_PRICE)}{" "}with code {DISCOUNT_CODE} &middot; {DOSES_PER_VIAL} doses
     </p>
     <div class="mt-6 flex flex-col items-center gap-3">
-      <AffiliateCta source="final-cta" label={`Buy Melanotan 2 — ${money(NET_PRICE)}`} size="lg" />
+      <AffiliateCta source="final-cta" label={`Buy Melanotan 2 — estimated ${money(NET_PRICE)}`} size="lg" />
       <p class="text-sand-muted text-xs">
         Check the discount in your supplier cart.
       </p>
