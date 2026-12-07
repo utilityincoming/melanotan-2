@@ -10,7 +10,7 @@ import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 const headline = "Testing & Certificate of Analysis";
 const title = "Melanotan 2 Batch Testing and Certificate of Analysis";
 const description = "Read a Melanotan 2 certificate of analysis, match the lot number to the vial and distinguish HPLC purity, mass spectrometry results and peptide content.";
-export const lastReviewed = "2026-12-02";
+export const lastReviewed = "2026-12-07";
 ---
 
 <Base article={headline} lastReviewed={lastReviewed} title={title} description={description} ogSlug="testing-and-coa">
@@ -42,23 +42,29 @@ export const lastReviewed = "2026-12-02";
   <p class="mb-4 text-sand-muted">Compare the lot identifier on the vial with the identifier on the report. Then check the laboratory, test date, method and result for that sample.</p>
   <LotBadge />
   <CoaExample />
+  <section aria-labelledby="purity" class="card mb-5">
+    <h3 id="purity">What does purity tell you?</h3>
+    <dl class="mt-4 grid gap-4 sm:grid-cols-2">
+      <div class="border-l border-bronze pl-4">
+        <dt class="font-semibold text-hot">HPLC peak area (%)</dt>
+        <dd class="mt-1 text-sm text-sand-muted">
+          The peptide peak’s share of the total integrated peak area. This percentage depends on the method and detector used.
+        </dd>
+      </div>
+      <div class="border-l border-bronze pl-4">
+        <dt class="font-semibold text-hot">Peptide content (mg per vial)</dt>
+        <dd class="mt-1 text-sm text-sand-muted">
+          The measured mass of the peptide per vial. Look for a separate quantitative assay result with these units.
+        </dd>
+      </div>
+    </dl>
+    <p class="mt-4 text-sm">If the report gives only peak area, the mass of peptide in the vial remains unknown.</p>
+  </section>
   <div class="text-sand-muted leading-relaxed space-y-4">
-    <div class="card">
-      <h3 class="text-hot">HPLC Purity</h3>
-      <p class="mt-1 text-sm">
-        HPLC separates sample components. A reported peak-area percentage depends on the method and detector used.
-      </p>
-    </div>
     <div class="card">
       <h3 class="text-hot">Mass Spectrometry</h3>
       <p class="mt-1 text-sm">
         Mass spectrometry measures mass-to-charge ratios. Compare the observed ion with the expected ion reported by the laboratory.
-      </p>
-    </div>
-    <div class="card">
-      <h3 class="text-hot">Peptide Content</h3>
-      <p class="mt-1 text-sm">
-        Look for a separate peptide-content result and its units. A chromatographic purity percentage alone does not establish the mass of peptide in the vial.
       </p>
     </div>
     <div class="card">
