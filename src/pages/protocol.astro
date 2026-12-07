@@ -9,6 +9,7 @@ import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import SyringeRuler from "../components/viz/SyringeRuler.astro";
 import ReconstitutionDiagram from "../components/viz/ReconstitutionDiagram.astro";
+import KitBlock from "../components/KitBlock.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
 import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
@@ -77,6 +78,7 @@ export const lastReviewed = "2026-12-07";
   <p>The listed equipment is a {figures.needle.value}<FigureStatus figure={figures.needle} />. The MT-2 pilot does not specify this equipment.</p>
   <p>For prescribed subcutaneous medicines, the general technique guide describes {figures.angle.value}<FigureStatus figure={figures.angle} /> at the injection site.</p>
   <p class="mt-2 text-sm">General technique source · <a class="underline" href={figures.angle.sourceHref}>MedlinePlus, Giving a subcutaneous injection</a>.</p>
+  <KitBlock />
 
   <SectionHeading title="Storage and stability" id="storage" />
   <table class="w-full text-left">

@@ -1,0 +1,13 @@
+---
+import { catalogUrl } from "../config";
+---
+<section class="mt-5" aria-labelledby="catalog-options">
+  <h3 id="catalog-options">Compare the supplier listings</h3>
+  <div class="mt-3 grid gap-3 sm:grid-cols-2">
+    {(["router-mt2", "router-mt1"] as const).map((slot) => (
+      <a class="card block underline" href={catalogUrl(slot)} rel="sponsored noopener" target="_blank">
+        {slot === "router-mt2" ? "Melanotan II (MT-2)" : "Melanotan I (MT-1)"} at Amino Club
+      </a>
+    ))}
+  </div>
+</section>

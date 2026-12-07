@@ -14,7 +14,9 @@ import TrustBar from "../components/TrustBar.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import TimelineRail from "../components/viz/TimelineRail.astro";
 import SideEffectTable from "../components/SideEffectTable.astro";
-import DecisionBlock from "../components/DecisionBlock.astro";
+import DecisionRouter from "../components/DecisionRouter.astro";
+import KitBlock from "../components/KitBlock.astro";
+import EmailCapture from "../components/EmailCapture.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
 import AeoFaqSection from "../components/AeoFaqSection.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
@@ -198,6 +200,7 @@ export const lastReviewed = "2026-12-06";
   <!-- Timeline -->
   <SectionHeading title="Research Timeline" id="timeline" subtitle="Key publications in MT-2 research history." />
   <TimelineRail events={timingEvents} />
+  <EmailCapture />
 
   <!-- Protocol -->
   <SectionHeading title="What a research cycle tested" id="protocol" />
@@ -237,7 +240,8 @@ export const lastReviewed = "2026-12-06";
     <p class="mt-3"><strong>If you’re comparing MT-2 vial prices,</strong> start with the <a class="underline" href="/cost-per-dose/">10 mg price breakdown</a>. To check the amount of peptide measured for a particular lot, look for a separate content result on its <a class="underline" href="/testing-and-coa/#purity">batch report</a>.</p>
     <p class="mt-3"><strong>If you are looking up afamelanotide,</strong> use the <a class="underline" href="/mt-1-vs-mt-2/">MT-1 comparison</a> to check which drug and indication each regulatory decision covers.</p>
   </section>
-  <DecisionBlock />
+  <KitBlock />
+  <DecisionRouter />
   <p class="mt-4 text-center">
     <a href="/mt-1-vs-mt-2/" class="text-hot underline underline-offset-2 text-sm">Compare MT-1 and MT-2 receptor activity &rarr;</a>
   </p>

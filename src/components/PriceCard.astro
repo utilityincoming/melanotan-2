@@ -4,7 +4,7 @@ import { PRICE_LIST, DISCOUNT_PCT, NET_PRICE, DISCOUNT_CODE, DOSES_PER_VIAL, COS
 import AffiliateCta from "./AffiliateCta.astro";
 ---
 
-<div class="card relative overflow-hidden border-bronze/20">
+<div data-price-card class="card relative overflow-hidden border-bronze/20">
   <div class="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-hot/10 px-2.5 py-0.5 text-xs font-semibold text-hot">
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
     {DISCOUNT_PCT}% OFF
@@ -22,7 +22,7 @@ import AffiliateCta from "./AffiliateCta.astro";
   </p>
 
   <div class="mt-5">
-    <AffiliateCta source="price-card" label="Buy at Amino Club" size="md" />
+    <AffiliateCta priority="primary" source="price-card" label="Buy at Amino Club" size="md" />
   </div>
 
   <p class="text-sand-muted text-xs mt-3">
