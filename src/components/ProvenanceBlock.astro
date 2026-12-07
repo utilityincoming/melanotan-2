@@ -1,22 +1,20 @@
 ---
-import { protocol } from "../content/protocols";
-const { trialDose, trialSchedule, trialSource, practiceDose, practiceSchedule, practiceNote } = protocol;
+import ClaimText from "./ClaimText.astro";
+import { PMIDS } from "../content/claims";
 ---
 
 <div class="grid gap-6 md:grid-cols-2">
   <section>
     <h3 class="font-semibold">What the trials did</h3>
-    <p>{trialDose} {trialSchedule}</p>
+    <p><ClaimText id="pilotDesign" /></p>
     <p class="mt-2 text-sm">
-      {trialSource.citation} <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${trialSource.pmid}/`}>PMID {trialSource.pmid}</a>
+      Dorr et al., 1996 · <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>PMID {PMIDS.dorr1996}</a>
     </p>
   </section>
   <section>
     <h3 class="font-semibold">What researchers commonly do</h3>
     <p class="text-sm">Practice evidence · source and scope</p>
-    {practiceDose && <p>{practiceDose}</p>}
-    {practiceSchedule && <p>{practiceSchedule}</p>}
-    <p>{practiceNote}</p>
+    <p><ClaimText id="scheduleLimit" /></p>
     <slot />
   </section>
 </div>

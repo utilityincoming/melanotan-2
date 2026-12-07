@@ -1,3 +1,4 @@
+import { claims } from "./claim-registry";
 import { DOSES_PER_VIAL, DOSE_MCG } from "../config";
 import { protocolEvidence, uvStudy } from "./study-findings";
 import { REGULATORY, regulatoryRow, PMIDS, mt2ApprovalAnchor, mt2ApprovalQuestion, mt2AgencyNotice } from "./claims";
@@ -19,25 +20,24 @@ export const overviewFaq: FaqItem[] = [
   {
     id: "what-is-melanotan-2-mt-2",
     question: "What is Melanotan-2 (MT-2)?",
-    answer: "Melanotan-2 is a synthetic cyclic heptapeptide modeled on alpha-melanocyte-stimulating hormone (alpha-MSH). Researchers studied it in humans for its effects on pigmentation and erectile response.",
-    bullets: ["Structure: seven amino acids with a lactam ring.", "Receptor targets include MC1R, MC3R, MC4R and MC5R."],
+    answer: claims.structure.text,
+    bullets: [claims.pilotPigment.text, claims.erections.text],
     sources: [paper("Phase I pigmentation study", PMIDS.dorr1996), paper("Erectile response trial", PMIDS.wessells1998)],
   },
   {
     id: "how-does-melanotan-2-work-in-the-body",
     question: "How does Melanotan-2 work in the body?",
-    answer: "MT-2 activates melanocortin receptors. In pigment-producing skin cells, MC1R signaling increases cyclic AMP and stimulates production of eumelanin, a dark pigment. The cited study of UV exposure used MT-1, so it cannot quantify the effect of UV on MT-2.",
+    answer: [claims.receptorProfile.text, claims.mechanism.text, claims.uvLimit.text].join(" "),
     sources: [paper("Human pigmentation pilot", PMIDS.dorr1996), paper("MT-1 and UV study", PMIDS.dorr2004)],
   },
   {
     id: "what-is-the-difference-between-melanotan-1-and-melanotan-2",
     question: "What is the difference between Melanotan-1 and Melanotan-2?",
-    answer: "Melanotan-1 (afamelanotide) is a linear peptide studied for photoprotection. Melanotan-2 is a shorter cyclic peptide that activates several melanocortin receptors. Human MT-2 studies examined pigmentation and erectile response.",
+    answer: [claims.mt1Trial.text, claims.structure.text].join(" "),
     table: {
       headers: ["Property", "Melanotan-1", "Melanotan-2"],
       rows: [
-        ["Structure", "Linear, 13 amino acids", "Cyclic, 7 amino acids"],
-        ["Receptor activity", "Primarily MC1R", "MC1R, MC3R, MC4R and MC5R"],
+        ["Human study findings", claims.mt1Uv.text, claims.erections.text],
         ["Regulatory status", regulatoryRow.mt1, REGULATORY.mt2.status],
       ],
     },
@@ -52,8 +52,8 @@ export const overviewFaq: FaqItem[] = [
   {
     id: "what-are-the-documented-side-effects-and-risks-of-melanotan-2",
     question: "What are the documented side effects and risks of Melanotan-2?",
-    answer: "Small trials reported nausea, reduced appetite, fatigue, yawning and erections. Separate case reports describe serious events after exposure. These reports cannot establish how often an event occurs or quantify long-term risk.",
-    bullets: ["Skin changes: a case report describes new moles and darkening of existing moles. Have a clinician assess a new or changing mole.", "Emergency symptoms: seek emergency care for an erection lasting four hours or longer."],
+    answer: claims.trialSummary.text,
+    bullets: [claims.darkening.text, claims.newMoles.text, claims.moleReferral.text, claims.emergency.text],
     sources: [paper("MT-2 crossover trial", PMIDS.wessells1998), paper("Dermatology case report", PMIDS.schulze2014), { label: "Priapism case report", href: "https://pubmed.ncbi.nlm.nih.gov/33460908/" }],
   },
 ];
