@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "check:budget": "node scripts/budget.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:claims": "node scripts/check-claims.mjs",
     "prebuild": "npm run check:claims && npm run check:links && npm run check:headers",
