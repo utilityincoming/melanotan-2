@@ -34,3 +34,9 @@ export const figures = {
   storageTemp: { ...storage, label: "Storage temperature", value: PRACTICE.storageTemp },
   storageLife: { ...storage, label: "Discard window", value: PRACTICE.storageLife },
 } satisfies Record<Exclude<keyof typeof PRACTICE, "qualifier">, Figure>;
+
+export function verificationStatus(figure: Figure): string {
+  if (figure.sourceHref) return `Source available · ${figure.class}`;
+  if (figure.class === "supplier documentation") return "Product instructions unverified";
+  return "Practice figure unverified";
+}
