@@ -29,3 +29,17 @@ export const COST_PER_DOSE = Math.round((NET_PRICE * 100) / DOSES_PER_VIAL) / 10
 export const SITE_URL = "https://melanotan-2.com";
 export const SITE_NAME = new URL(SITE_URL).hostname;
 export const GOOGLE_ANALYTICS_ID = ""; // populate after setup
+
+const catalogLinks = {
+  "kit-water": "amino-h2o",
+  "router-mt1": "melanotan-i",
+  "router-mt2": "melanotan-ii",
+} as const;
+
+export const WATER_10ML_PRICE = 14.99;
+
+export function catalogUrl(slot: keyof typeof catalogLinks): string {
+  const url = new URL(affiliateUrl(slot));
+  url.pathname = `/us/products/${catalogLinks[slot]}`;
+  return url.href;
+}

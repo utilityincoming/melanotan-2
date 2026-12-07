@@ -4,7 +4,7 @@ import { affiliateUrl, DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 export interface Props {
   source: string;
   label?: string;
-  variant?: "primary" | "secondary" | "inline";
+  priority?: "primary" | "secondary" | "inline";
   size?: "sm" | "md" | "lg";
   showSuffix?: boolean;
   class?: string;
@@ -13,12 +13,12 @@ export interface Props {
 const {
   source,
   label = "Get Melanotan 2",
-  variant = "primary",
+  priority = "secondary",
   size = "md",
   showSuffix = true,
 } = Astro.props;
 
-const variantClasses = {
+const priorityClasses = {
   primary:
     "bg-bronze text-ink font-semibold hover:bg-hot glow-cta",
   secondary:
@@ -37,24 +37,26 @@ const href = affiliateUrl(source);
 ---
 
 {
-  variant === "inline" ? (
+  priority === "inline" ? (
     <a
       href={href}
+      data-priority={priority}
       rel="sponsored noopener"
       target="_blank"
-      class={[variantClasses[variant], Astro.props.class ?? ""].join(" ")}
+      class={[priorityClasses[priority], Astro.props.class ?? ""].join(" ")}
     >
       {label}
     </a>
   ) : (
     <a
       href={href}
+      data-priority={priority}
       rel="sponsored noopener"
       target="_blank"
       class={[
         "inline-flex flex-col items-center justify-center rounded-md transition-all duration-200",
         "active:scale-[0.98]",
-        variantClasses[variant],
+        priorityClasses[priority],
         sizeClasses[size],
         Astro.props.class ?? "",
       ].join(" ")}
