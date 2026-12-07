@@ -9,6 +9,7 @@ import satori from "satori";
 // @ts-expect-error upng-js ships no type declarations.
 import UPNG from "upng-js";
 import { readFileSync } from "node:fs";
+import { catalogImage } from "../../lib/catalog-image";
 import { palette } from "../../lib/brand";
 
 const font = readFileSync("src/assets/fraunces-og.woff");
@@ -26,6 +27,10 @@ let vial: Promise<string> | undefined;
 export const prerender = true;
 
 const pages: Record<string, { title: string; subtitle: string }> = {
+  home: {
+    title: "Melanotan 2 review",
+    subtitle: "Studies, limits, and vial checks",
+  },
   default: {
     title: SITE_NAME,
     subtitle: "Research-grade peptide data. No hype.",
@@ -72,6 +77,7 @@ export const getStaticPaths: GetStaticPaths = () =>
   Object.keys(pages).map((slug) => ({ params: { slug } }));
 
 export const GET: APIRoute = async ({ params }) => {
+  const homepage = params.slug === "home";
   const meta = pages[params.slug ?? "default"] ?? pages.default!;
   const line = (text: string, fontSize: number, color: string) => ({
     type: "div", props: { style: { fontSize, color: palette(color) }, children: text },
@@ -83,16 +89,24 @@ export const GET: APIRoute = async ({ params }) => {
       children: [
         line(SITE_NAME, 28, "bronze"),
         { type: "div", props: { style: { display: "flex", flexDirection: "column", gap: 24, width: 690 },
-          children: [line(meta.title, 64, "sand"), line(meta.subtitle, 30, "sand-muted")] } },
+          children: [line(meta.title, homepage ? 84 : 64, "sand"), line(meta.subtitle, homepage ? 38 : 30, "sand-muted")] } },
         line("Research Use Only", 24, "bronze"),
       ],
     },
   }, { width: 1200, height: 630, fonts: [{ name: "Fraunces", data: font, weight: 400 }] });
-  vial ??= renderVial();
-  const illustrated = svg.replace("</svg>", (await vial) + "</svg>");
+  let artwork: string;
+  if (homepage) {
+    const photo = readFileSync(`public${catalogImage}-960.jpg`).toString("base64");
+    artwork = `<svg x="758" width="442" height="630" viewBox="0 0 442 630">
+      <image href="data:image/jpeg;base64,${photo}" width="442" height="630" preserveAspectRatio="xMidYMid slice"/>
+    </svg>`;
+  } else {
+    artwork = await (vial ??= renderVial());
+  }
+  const illustrated = svg.replace("</svg>", artwork + "</svg>");
   const { pixels, width, height } = new Resvg(illustrated).render();
   // Quantize to a 256-colour palette: about 70% smaller with no visible change on these flat designs.
-  const png = UPNG.encode([new Uint8Array(pixels).buffer], width, height, 256);
+  const png = UPNG.encode([new Uint8Array(pixels).buffer], width, height, homepage ? 0 : 256);
   return new Response(new Uint8Array(png), {
     headers: { "Content-Type": "image/png" },
   });
