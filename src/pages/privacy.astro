@@ -44,6 +44,7 @@ export const lastReviewed = "2026-12-02";
 
   <SectionHeading title="Cookies" id="cookies" />
   <div class="text-sand-muted leading-relaxed space-y-3">
+    {import.meta.env.PUBLIC_PLAUSIBLE_ENABLED === "true" && <p>You can opt in to Plausible statistics in the footer and turn them off there at any time. Your browser stores your choice locally. Plausible receives the page path, supplier click placement and performance measurements. Global Privacy Control and Do Not Track disable collection.</p>}
     <p>This site does not set cookies. No first-party cookies. No third-party cookies.</p>
   </div>
 

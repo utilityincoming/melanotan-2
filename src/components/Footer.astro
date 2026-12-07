@@ -1,4 +1,5 @@
 ---
+import AnalyticsPreference from "./AnalyticsPreference.astro";
 import { REGULATORY } from "../content/claims";
 interface Props { homepage?: boolean }
 const { homepage = false } = Astro.props;
@@ -19,4 +20,5 @@ const { homepage = false } = Astro.props;
     <p class="font-semibold">Sources</p>
     <a href="/figures/" class="hover:text-hot transition-colors">Protocol figures and sources</a>
   </nav>
+  <AnalyticsPreference />
 </footer>
