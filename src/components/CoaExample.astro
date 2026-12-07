@@ -1,4 +1,5 @@
 ---
+import VialIllustration from "./viz/VialIllustration.astro";
 import { COA_PLACEHOLDERS } from "../content/coa";
 
 const exampleLot = "EX-042";
@@ -11,12 +12,9 @@ const exampleLot = "EX-042";
   </figcaption>
   <div class="mb-4 grid gap-3 sm:grid-cols-2">
     <div class="flex flex-col items-center justify-center rounded-lg border border-hot/25 bg-ink py-4">
-      <div aria-hidden="true" class="h-3 w-12 rounded-sm border border-bronze bg-ink-soft"></div>
-      <div aria-hidden="true" class="h-2 w-9 border-x border-bronze"></div>
-      <div class="rounded-t-2xl rounded-b-lg border border-bronze px-4 py-5 text-center">
-        <p class="text-sm text-sand-muted">Vial label</p>
-        <p class="lot">Lot {exampleLot}</p>
-      </div>
+      <div class="w-28"><VialIllustration decorative /></div>
+      <p class="text-sm text-sand-muted">Vial label</p>
+      <p class="lot">Lot {exampleLot}</p>
     </div>
     <div class="flex items-center justify-center rounded-lg border border-hot/25 bg-ink p-4">
       <div class="w-full max-w-52 border border-sand-muted/50 bg-ink-soft p-4">

@@ -32,7 +32,7 @@ Vercel serves production from `dist/`. Its headers and trailing-slash policy are
 
 The push and pull-request workflow runs the freshness and homepage checks and audits the built homepage with Lighthouse. The command list above covers the repository scripts; editorial review, broader accessibility testing and verifying sources remain separate work.
 
-For homepage photography, place matching JPEG, AVIF and WebP exports in `public/photos/`, supply the JPEG path, intrinsic dimensions and descriptive alt text to PhotoSlot. The slot displays the vial illustration when the photo is absent or fails.
+The homepage catalog picture uses 480 px and 960 px AVIF, WebP and JPEG exports in `public/photos/`. Keep `mt2-catalog.jpg` as the fallback. The COA lot-match example uses the vector vial illustration.
 
 ## Domain launch and recovery checklist
 
