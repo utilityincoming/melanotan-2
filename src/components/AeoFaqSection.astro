@@ -2,8 +2,8 @@
 import type { FaqItem } from "../content/faq";
 import SectionHeading from "./SectionHeading.astro";
 // schema={false} where the same questions are already marked up on /faq/.
-interface Props { items: FaqItem[]; title: string; id: string; schema?: boolean }
-const { items, title, id, schema: withSchema = true } = Astro.props;
+interface Props { items: FaqItem[]; title: string; id: string; schema?: boolean; permalinks?: boolean }
+const { items, title, id, schema: withSchema = true, permalinks = false } = Astro.props;
 const schema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -21,10 +21,10 @@ const schema = {
   <SectionHeading title={title} id={id} />
   <div class="space-y-3">
     {items.map((item, i) => {
-      const Card = item.id ? "article" : "details";
+      const Card = permalinks ? "article" : "details";
       return (
-      <Card class="card group" open={!item.id && i === 0}>
-        {item.id ? (
+      <Card class="card group" open={!permalinks && i === 0}>
+        {permalinks ? (
           <h3 id={item.id} class="anchor text-sand font-medium text-base">
             <a class="underline" href={`#${item.id}`}>{item.question}</a>
           </h3>
