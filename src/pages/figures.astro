@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ReviewDate from "../components/ReviewDate.astro";
-import { figures } from "../content/figures";
+import { figures, verificationStatus } from "../content/figures";
 
 export const lastReviewed = "2026-12-07";
 const headline = "Sources for protocol figures";
@@ -13,9 +13,7 @@ const headline = "Sources for protocol figures";
   <div class="mt-6 grid gap-4 sm:grid-cols-2">
     {Object.entries(figures).map(([id, figure]) => (
       <section id={id} class="card anchor">
-        <p class="text-sm font-semibold text-hot">{figure.sourceHref
-          ? `Source available · ${figure.class}`
-          : figure.class === "supplier documentation" ? "Product instructions unverified" : "Practice figure unverified"}</p>
+        <p class="text-sm font-semibold text-hot">{verificationStatus(figure)}</p>
         <h2 class="mt-1 text-lg"><a href={`#${id}`}>{figure.label}</a></h2>
         <p class="mt-2">Quoted figure: {figure.value}</p>
         <p class="mt-2 text-sm">{figure.sourceHref ? <a class="underline" href={figure.sourceHref}>{figure.source}</a> : figure.source}</p>

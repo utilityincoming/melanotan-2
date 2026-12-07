@@ -1,5 +1,5 @@
 ---
-import { figures } from "../content/figures";
+import { figures, verificationStatus } from "../content/figures";
 import { REGULATORY } from "../content/claims";
 import ProvenanceBlock from "../components/ProvenanceBlock.astro";
 import ReviewDate from "../components/ReviewDate.astro";
@@ -16,10 +16,10 @@ const title = "Melanotan 2 Research Protocols and Concentration Examples";
 const description = "Understand MT-2 concentration units, dilution arithmetic and the schedule used in the human pilot. See where the evidence for a routine schedule ends.";
 
 const scheduleRows = [
-  ["Starting dose", figures.startDose.value],
-  ["Titration", figures.titration.value],
-  ["Loading", figures.loading.value],
-  ["Maintenance", figures.maintenance.value],
+  ["Starting dose", "startDose"],
+  ["Titration", "titration"],
+  ["Loading", "loading"],
+  ["Maintenance", "maintenance"],
 ] as const;
 
 const volumeMl = 2;
@@ -58,7 +58,17 @@ export const lastReviewed = "2026-12-07";
       <caption class="text-left">Reported practice figures. The cited pilot did not establish this schedule or measure how often it is used.{" "}<a class="underline" href="/figures/">Check the sources for these figures</a>.</caption>
       <thead><tr><th scope="col">Phase</th><th scope="col">Figure supplied</th></tr></thead>
       <tbody>
-        {scheduleRows.map(([phase, figure]) => <tr id={phase === "Maintenance" ? "maintenance" : undefined}><th scope="row">{phase}</th><td>{figure}</td></tr>)}
+        {scheduleRows.map(([phase, key]) => (
+          <tr id={key === "maintenance" ? key : undefined}>
+            <th scope="row">{phase}</th>
+            <td>
+              <span class="block">{figures[key].value}</span>
+              <a class="text-sm underline" href={`/figures/#${key}`}>
+                {verificationStatus(figures[key])}<span class="sr-only"> for {phase}</span>
+              </a>
+            </td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </ProvenanceBlock>
@@ -76,9 +86,9 @@ export const lastReviewed = "2026-12-07";
     <caption class="text-left">Storage after reconstitution · formulation-specific guidance</caption>
     <thead><tr><th scope="col">Property</th><th scope="col">Figure</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Temperature</th><td>{figures.storageTemp.value} · <a class="underline" href="/figures/#storageTemp">Product instructions unverified</a></td></tr>
+      <tr><th scope="row">Temperature</th><td>{figures.storageTemp.value} · <a class="underline" href="/figures/#storageTemp">{verificationStatus(figures.storageTemp)}</a></td></tr>
       <tr><th scope="row">Light and freezing</th><td>Check the instructions for light protection and restrictions on freezing or refreezing.</td></tr>
-      <tr><th scope="row">Shelf life</th><td>{figures.storageLife.value} · <a class="underline" href="/figures/#storageLife">Product instructions unverified</a></td></tr>
+      <tr><th scope="row">Shelf life</th><td>{figures.storageLife.value} · <a class="underline" href="/figures/#storageLife">{verificationStatus(figures.storageLife)}</a></td></tr>
     </tbody>
   </table>
   <p>Confirm against the label on your vial.</p>
