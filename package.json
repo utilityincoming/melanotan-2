@@ -20,7 +20,10 @@
     "check:expectation": "node scripts/check-expectation.mjs",
     "check:practice": "node scripts/check-practice.mjs",
     "check:spacing": "node scripts/check-spacing.mjs",
-    "check:fragments": "python3 scripts/check-fragments.py"
+    "check:fragments": "python3 scripts/check-fragments.py",
+    "check:claims2": "node --use-env-proxy scripts/check-claims2.mjs",
+    "check:invariants": "playwright test",
+    "check:claim-fixtures": "node --test scripts/claims2-fixtures.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -32,6 +35,7 @@
     "upng-js": "^2.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "wrangler": "^4.169.1"
   }
 }
