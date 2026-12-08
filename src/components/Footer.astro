@@ -4,21 +4,26 @@ import { REGULATORY } from "../content/claims";
 interface Props { homepage?: boolean }
 const { homepage = false } = Astro.props;
 ---
-<footer class="border-t hairline mt-24 py-10 text-center text-sand-muted text-sm">
-  <p>
-    &copy; 2027 Melanotan-2.com
-  </p>
-  <p class="mt-1">
-    {homepage ? <>We summarize published studies on Melanotan 2 and link to the original research.{" "}<strong>For research use only.</strong>{" "}MT-2: {REGULATORY.mt2.status}.</> : <>MT-2: {REGULATORY.mt2.status}. For research use only. This site does not provide medical advice.</>}
-  </p>
-  <div class="mt-4 flex justify-center gap-6">
-    <a href="/disclosure/" class="hover:text-hot transition-colors">Disclosure</a>
-    <a href="/privacy/" class="hover:text-hot transition-colors">Privacy</a>
-    <a href="/about/" class="hover:text-hot transition-colors">About</a>
+<footer class="mt-section border-t border-bronze bg-ink-soft text-sand">
+  <div class="mx-auto max-w-4xl px-layout py-8 md:py-10">
+    <div class="flex flex-col items-start gap-1 md:flex-row md:items-center md:justify-between md:gap-8">
+      <div>
+        <h2>Follow the research.</h2>
+        <p class="mt-2 text-sand-muted">Read the original studies and see where the protocol figures come from.</p>
+      </div>
+      <a href="/figures/" class="inline-flex min-h-11 shrink-0 items-center text-bronze underline underline-offset-4 hover:text-hot">Protocol figures and sources</a>
+    </div>
+    <p class="mt-4 max-w-prose text-base leading-relaxed text-sand">
+      {homepage ? <>For research use only. MT-2: {REGULATORY.mt2.status}.</> : <>MT-2: {REGULATORY.mt2.status}. For research use only. This site does not provide medical advice.</>}
+    </p>
+    <div class="mt-6 flex flex-col border-t border-bronze/40 pt-4 text-sm text-sand-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; 2027 Melanotan-2.com</p>
+      <nav aria-label="Footer" class="flex flex-wrap gap-x-5">
+        <a href="/disclosure/" class="inline-flex min-h-11 items-center hover:text-hot">Disclosure</a>
+        <a href="/privacy/" class="inline-flex min-h-11 items-center hover:text-hot">Privacy</a>
+        <a href="/about/" class="inline-flex min-h-11 items-center hover:text-hot">About</a>
+      </nav>
+    </div>
+    <AnalyticsPreference />
   </div>
-  <nav aria-label="Sources" class="mt-4">
-    <p class="font-semibold">Sources</p>
-    <a href="/figures/" class="hover:text-hot transition-colors">Protocol figures and sources</a>
-  </nav>
-  <AnalyticsPreference />
 </footer>
