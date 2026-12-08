@@ -44,9 +44,13 @@ export const lastReviewed = "2026-12-07";
     </p>
     <SyringeRuler mcgPerUnit={mcgPerU100Unit} />
     <ol class="list-decimal ml-5 space-y-2">
-      <li><ClaimText id="procedure" /></li>
-      <li>Check the vial label for refrigeration and protection from light. The reported range is <ClaimText id="storageTemp" />.</li>
+      <li>Check the stopper preparation instructions before opening the vial.</li>
+      <li>Confirm the specified diluent and volume. The {volumeMl} mL above is the final volume in a calculation.</li>
+      <li>Check how the manufacturer directs the diluent to be added.</li>
+      <li>Check the mixing method and the expected appearance. If the solution is cloudy, set it aside until the supplier confirms the acceptance criteria.</li>
+      <li>Confirm light protection, refrigeration and the discard date for the mixed product. The quoted temperature is <ClaimText id="storageTemp" />.</li>
     </ol>
+    <p class="text-sm"><ClaimText id="procedure" /></p>
   </div>
 
   <SectionHeading title="Trial and practice schedules" id="loading" />
@@ -70,7 +74,7 @@ export const lastReviewed = "2026-12-07";
   </div>
 
   <SectionHeading title="Injection technique" id="technique" />
-  <p>The practice reference lists a <ClaimText id="needle" />. The MT-2 pilot does not specify this equipment.</p>
+  <p>Reported equipment: <ClaimText id="needle" />. The MT-2 pilot does not specify this equipment.</p>
   <p>For prescribed subcutaneous medicines, the general technique guide describes <ClaimText id="angle" /> at the injection site.</p>
   <p class="mt-2 text-sm">General technique source · <a class="underline" href={claims.angle.sourceHref ?? undefined}>MedlinePlus, Giving a subcutaneous injection</a>.</p>
   <KitBlock />

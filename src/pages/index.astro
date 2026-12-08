@@ -246,18 +246,19 @@ export const lastReviewed = "2026-12-08";
   <!-- Supplier Quality -->
   <SectionHeading title="Supplier Quality &amp; Testing" id="quality" />
 
+  <p class="mb-3 text-sm text-sand-muted">○ unverified supplier result · <a class="underline" href="/figures/">source status guide</a></p>
   <ul class="divide-y hairline border-y" aria-labelledby="quality">
     <li class="grid gap-1 py-4 text-sm leading-relaxed text-sand-muted sm:grid-cols-[12rem_1fr] sm:gap-layout">
       <h3 class="text-hot !text-base">HPLC Purity</h3>
-      <p>High-performance liquid chromatography separates and quantifies sample components. The reported peak-area percentage depends on the analytical method.</p>
+      <p><ClaimText id="purityReport" /></p>
     </li>
     <li class="grid gap-1 py-4 text-sm leading-relaxed text-sand-muted sm:grid-cols-[12rem_1fr] sm:gap-layout">
       <h3 class="text-hot !text-base">Mass Spectrometry</h3>
-      <p>Compare the observed mass with the expected value and ion form listed on the report.</p>
+      <p><ClaimText id="massReport" /></p>
     </li>
     <li class="grid gap-1 py-4 text-sm leading-relaxed text-sand-muted sm:grid-cols-[12rem_1fr] sm:gap-layout">
       <h3 class="text-hot !text-base">Peptide Content</h3>
-      <p>Look for a separate measurement of peptide content. A chromatographic purity percentage alone cannot establish the amount in a vial.</p>
+      <p><ClaimText id="contentReport" /></p>
     </li>
     <li class="grid gap-1 py-4 text-sm leading-relaxed text-sand-muted sm:grid-cols-[12rem_1fr] sm:gap-layout">
       <h3 class="text-hot !text-base">Residual Solvents</h3>

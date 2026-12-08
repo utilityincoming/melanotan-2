@@ -30,7 +30,7 @@ async function violations(page: Page, route: string) {
       const id = node.dataset.claim!;
       if (!ids.includes(id)) continue;
       found.push(id);
-      if (node.querySelectorAll("sup").length !== 1 || !node.querySelector("sup .sr-only")?.textContent?.trim()) issues.push(`marker: ${id}`);
+      if (node.querySelectorAll("sup").length !== 1 || !node.querySelector('sup [role="img"][title]')?.getAttribute("aria-label")?.trim()) issues.push(`marker: ${id}`);
     }
     if (found.sort().join() !== expected.sort().join()) issues.push("figure occurrence inventory");
     document.querySelectorAll("details").forEach(detail => { detail.open = true; });

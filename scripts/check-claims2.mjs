@@ -29,8 +29,8 @@ export function markerErrors(html, route) {
     if (!claim.figureLabel && claim.status !== "unverified") return;
     const markers = node.children.filter(child => child.name === "sup");
     const symbol = { verified: "✓", secondary: "▹", unverified: "○" }[claim.status];
-    if (markers.length !== 1 || !text(markers[0]).startsWith(symbol) ||
-        !markers[0].children.some(child => child.attributes?.class === "sr-only" && text(child).trim())) {
+    if (markers.length !== 1 || text(markers[0]) !== symbol ||
+        !markers[0].children.some(child => child.attributes?.role === "img" && child.attributes.title?.trim() && child.attributes.title === child.attributes["aria-label"])) {
       errors.push(`${route} ${id}: missing or incorrect accessible status marker`);
     }
   });

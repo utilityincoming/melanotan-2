@@ -68,6 +68,9 @@ const entries = {
   procedure: missing("Product-specific instructions for adding diluent, mixing and assessing appearance have not been verified.", "Supplier instructions for preparation, acceptable appearance and rejection criteria."),
   lotMatch: secondary("ICH Q2(R2), Validation of Analytical Procedures", analyticalValidationUrl, "Read each result against the analytical procedure and its intended purpose."),
   followUpLimit: pilot("The pilot reports short-term observations. It cannot quantify long-term safety or the frequency of mole changes."),
+  purityReport: missing("Look for the chromatogram and the reported peak-area percentage. The result depends on the analytical method.", "A lot-specific HPLC report with the method and chromatogram."),
+  massReport: missing("Compare the observed mass with the expected value and ion form on the report.", "A lot-specific mass spectrum and the identity acceptance criteria."),
+  contentReport: missing("Look for a separate measurement of peptide content per vial. Peak-area purity alone does not establish the amount.", "A lot-specific quantitative content assay."),
   solvents: missing("The solvent specification for this product has not been verified.", "A process-specific solvent list and release specification."),
 } satisfies Record<string, Entry>;
 
