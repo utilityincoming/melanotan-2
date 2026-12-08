@@ -11,7 +11,7 @@ const headline = "Sources for protocol figures";
   <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
   <p class="mt-3 max-w-2xl">These are the figures quoted on the <a class="underline" href="/protocol/">protocol page</a>.</p>
-  <p class="max-w-2xl">Unverified means we haven’t found a public source that confirms that figure. Each entry identifies the document that could confirm it.</p>
+  <p class="max-w-2xl">○ Unverified · ✓ verified · ▹ general technique. Each unverified entry names the document needed to confirm it.</p>
   <div class="mt-6 grid gap-4 sm:grid-cols-2">
     {figureIds.map(id => {
       const figure = claims[id];
@@ -20,7 +20,7 @@ const headline = "Sources for protocol figures";
         <p class="text-sm font-semibold text-hot">{figure.status}</p>
         <h2 class="mt-1 text-lg"><a href={`#${figure.id}`}>{figure.figureLabel}</a></h2>
         <p class="mt-2">Quoted figure: <ClaimText id={id} /></p>
-        <p class="mt-2 text-sm">{figure.sourceHref ? <a class="underline" href={figure.sourceHref}>{figure.source}</a> : figure.source}</p>
+        {figure.sourceHref && <p class="mt-2 text-sm"><a class="underline" href={figure.sourceHref}>{figure.source}</a></p>}
         {figure.status === "unverified" && <p class="mt-2 text-sm">Evidence needed: {figure.needed}</p>}
         <p class="mt-2 text-xs text-sand-muted">Source checked <time datetime={figure.checkedOn}>{figure.checkedOn}</time></p>
       </section>

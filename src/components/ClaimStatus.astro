@@ -10,4 +10,4 @@ const markers = {
 };
 const { symbol, title } = markers[claim.status];
 ---
-<sup class="text-hot" title={title}><span aria-hidden="true">{symbol}</span><span class="sr-only">{title}</span></sup>
+<sup class="text-hot"><span role="img" title={title} aria-label={title}>{symbol}</span></sup>
