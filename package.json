@@ -29,6 +29,7 @@
     "@astrojs/mdx": "^8.1.6",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
+    "@vercel/speed-insights": "^2.1.1",
     "astro": "^7.4.13",
     "satori": "^0.64.2",
     "tailwindcss": "^4.3.5",

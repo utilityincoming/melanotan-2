@@ -9,6 +9,7 @@ import { SITE_URL, SITE_NAME } from "../config";
 import { palette } from "../lib/brand";
 import { references } from "../content/references";
 import { PMIDS } from "../content/claims";
+import SpeedInsights from "@vercel/speed-insights/astro";
 
 export interface Props {
   lastReviewed: string;
@@ -136,6 +137,7 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
     <Footer homepage={pageUrl === home} />
 
     {!noSticky && <StickyCta source="sticky-bottom" visible />}
+    <SpeedInsights />
     <script>
       import "../scripts/navigation";
       import "../scripts/copy-code";
