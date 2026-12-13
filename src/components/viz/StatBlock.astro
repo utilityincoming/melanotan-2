@@ -3,7 +3,7 @@ interface Props { value: string | number; unit?: string; label: string; detail: 
 const { value, unit, label, detail } = Astro.props;
 ---
 <div class="border-t border-bronze pt-3">
-  <p class="text-3xl font-bold font-[Fraunces] text-hot">{value} {unit && <small>{unit}</small>}</p>
+  <p class="text-3xl font-semibold font-[Fraunces] text-hot">{value} {unit && <small>{unit}</small>}</p>
   <p class="text-sand-muted text-xs mt-1 uppercase tracking-wider">{label}</p>
   <p class="text-sand-muted text-xs mt-0.5">{detail}</p>
 </div>
