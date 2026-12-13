@@ -1,3 +1,4 @@
+import { setTimeout as sleep } from "node:timers/promises";
 import { globSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parse, walkSync, TEXT_NODE } from "ultrahtml";
@@ -40,8 +41,17 @@ export function markerErrors(html, route) {
   return errors;
 }
 
-export async function checkSource(url, request = fetch) {
+const maxCooldownMs = 60_000;
+
+function cooldown(response, attempt) {
+  const value = response.headers.get("retry-after")?.trim() ?? "";
+  const delay = /^\d+$/.test(value) ? Number(value) * 1000 : Date.parse(value) - Date.now();
+  return Math.max(2000 * 2 ** attempt, delay || 0);
+}
+
+export async function checkSource(url, request = fetch, wait = sleep) {
   for (let attempt = 0; attempt < 3; attempt++) {
+    let rateLimit;
     try {
       const probe = method => request(url, { method, signal: AbortSignal.timeout(10000) });
       let response = await probe("HEAD");
@@ -60,6 +70,7 @@ export async function checkSource(url, request = fetch) {
         api.search = new URLSearchParams({ db: "pubmed", id: pmid, retmode: "json" }).toString();
         const summary = await request(api.href, { method: "GET", signal: AbortSignal.timeout(10000) });
         if (summary.status !== 200) {
+          if (summary.status === 429) rateLimit = summary;
           await summary.body?.cancel();
           throw new Error(`NCBI ESummary HTTP ${summary.status}`);
         }
@@ -74,11 +85,15 @@ export async function checkSource(url, request = fetch) {
       }
       await response.body?.cancel();
       if (status === 200) return;
+      if (status === 429) rateLimit = response;
       if (status !== 429 && status < 500) return `HTTP ${status}`;
       throw new Error(`HTTP ${status}`);
     } catch (error) {
       if (attempt === 2) return error.message;
-      await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+      const delay = rateLimit ? cooldown(rateLimit, attempt) : 500 * (attempt + 1);
+      if (delay > maxCooldownMs) return error.message + " (Retry-After exceeds 60s, retry CI later)";
+      if (rateLimit) console.warn(error.message + " for " + url + ", waiting " + delay + " ms");
+      await wait(delay);
     }
   }
 }
@@ -106,7 +121,12 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   for (const [url, ids] of sources) {
     const failure = await checkSource(url);
     if (failure) errors.push(`${ids.join(", ")}: ${url} — ${failure}`);
-    await new Promise(resolve => setTimeout(resolve, 400));
+    // Stop the batch on a persistent limit instead of hammering the same service.
+    if (failure?.includes("HTTP 429")) {
+      errors.push("Source verification incomplete due to rate limiting. Retry CI later.");
+      break;
+    }
+    await sleep(400);
   }
   if (errors.length) {
     for (const error of errors) console.error(process.env.GITHUB_ACTIONS ? `::error::${error}` : error);
