@@ -1,13 +1,54 @@
 ---
 import { SITE_NAME } from "../config";
-import { REGULATORY } from "../content/claims";
+import { references } from "../content/references";
+import { claims } from "../content/claim-registry";
+import { sexualDesireAnchor } from "../content/faq";
+import { PMIDS, REGULATORY } from "../content/claims";
 import ReviewDate from "../components/ReviewDate.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 
+const notes = [
+  {
+    key: "dorr1996", byline: "Dorr et al. · 1996 · MT-2",
+    heading: "Pigmentation in the phase I pilot",
+    finding: claims.pilotPigment.text,
+    context: "With just three participants, the pilot offers little guidance on how often others would see the same change.",
+    href: "/#changes", link: "When researchers measured pigmentation",
+  },
+  {
+    key: "levine1991", byline: "Levine et al. · 1991 · MT-1",
+    heading: "Skin darkening compared with placebo",
+    finding: claims.mt1Trial.text,
+    context: "The researchers followed participants for seven weeks after treatment.",
+    href: "/mt-1-vs-mt-2/#study-peptides", link: "Compare the peptides studied",
+  },
+  {
+    key: "dorr2004", byline: "Dorr et al. · 2004 · MT-1",
+    heading: "How long pigmentation lasted after sunlight exposure",
+    finding: claims.mt1Uv.text,
+    context: "This comparison involved eight participants and tested MT-1 only.",
+    href: "/mt-1-vs-mt-2/#details", link: "How to interpret the UV evidence",
+  },
+  {
+    key: "wessells1998", byline: "Wessells et al. · 1998 · MT-2",
+    heading: "Erectile response in a crossover trial",
+    finding: claims.erections.text,
+    context: "Researchers monitored the presence, duration and rigidity of erections over six hours.",
+    href: "/side-effects/#table", link: "Other reported effects",
+  },
+  {
+    key: "wessells2000", byline: "Wessells et al. · 2000 · MT-2",
+    heading: "Sexual desire and erectile response in review",
+    finding: "In a review covering 20 men with erectile dysfunction, the authors reported increased desire after 13 of 19 MT-2 doses and 4 of 21 placebo doses.",
+    context: "These counts refer to doses. Participants rated desire by questionnaire while a device measured rigidity.",
+    href: `/faq/#${sexualDesireAnchor}`, link: "What the studies tell us about sexual desire",
+  },
+] as const;
+
 const title = "About melanotan-2.com and Its Research Reference Sources";
 const description = "Learn how melanotan-2.com selects and cites studies on MT-2 and describes the limits of early findings. See how supplier referrals help fund the site.";
-export const lastReviewed = "2026-12-05";
+export const lastReviewed = "2026-12-13";
 ---
 
 <Base lastReviewed={lastReviewed} title={title} description={description} ogSlug="about">
@@ -61,12 +102,27 @@ export const lastReviewed = "2026-12-05";
 
   <p class="mt-5"><a class="underline" href="/figures/">Sources for protocol figures</a></p>
 
-  <SectionHeading title="References" id="references" />
-  <div class="text-sand-muted text-sm leading-relaxed space-y-2">
-    <p>Dorr RT, Lines R, Levine N, et al. Life Sci. 1996;58(20):1777-1784.</p>
-    <p>Levine N, Sheftel SN, Eytan T, et al. JAMA. 1991;266(19):2730-2736.</p>
-    <p>Dorr RT, Ertl G, Levine N, et al. Arch Dermatol. 2004;140(7):827-835.</p>
-    <p>Wessells H, Fuciarelli K, Hansen J, et al. J Urol. 1998;160(2):389-393.</p>
-    <p>Wessells H, Levine N, Hadley ME, et al. Int J Impot Res. 2000;12 Suppl 4:S74-S79.</p>
-  </div>
+  <section aria-labelledby="references">
+    <SectionHeading title="References" id="references" subtitle="Research notes on pigmentation, UV exposure and sexual response." />
+    <ol class="divide-y divide-bronze/25">
+      {notes.map(({ key, byline, heading, finding, context, href, link }) => (
+        <li class="py-5 first:pt-0">
+          <p class="kicker">{byline}</p>
+          <h3 class="text-sand">{heading}</h3>
+          <p class="mt-2 max-w-prose leading-relaxed">{finding}</p>
+          <p class="mt-1 max-w-prose text-sm leading-relaxed text-sand-muted">{context}</p>
+          <a class="inline-block py-3 text-sm text-hot underline underline-offset-4" href={href}>{link}</a>
+          <details>
+            <summary class="cursor-pointer py-3 text-sm text-sand-muted focus-visible:outline-2 focus-visible:outline-bronze">
+              Study details<span class="sr-only"> for {byline}</span>
+            </summary>
+            <p class="max-w-prose border-l border-bronze/50 pl-4 text-sm leading-relaxed text-sand-muted">
+              {references[key].citation}{" "}
+              <a class="underline underline-offset-4" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS[key]}/`}>PubMed · PMID {PMIDS[key]}</a>
+            </p>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </section>
 </Base>
