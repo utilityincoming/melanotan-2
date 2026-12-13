@@ -1,21 +1,24 @@
 ---
 export interface Props {
   code: string;
+  price: string;
 }
 
-const { code } = Astro.props;
+const { code, price } = Astro.props;
 ---
 
-<div data-copy-card class="card flex items-center justify-between gap-3">
-  <div class="min-w-0 flex-1">
-    <span class="text-sand-muted text-xs uppercase tracking-wider">Discount Code</span>
-    <p class="text-hot font-mono text-lg font-semibold mt-0.5" data-copy-value>{code}</p>
-    <p role="status" class="text-xs text-sand-muted" data-copy-status></p>
+<div data-copy-card class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-bronze/40 bg-ink-soft px-3 py-2 text-left">
+  <div>
+    <span class="block text-xs text-sand-muted">Est. per vial</span>
+    <span class="text-lg font-semibold text-sand">{price}</span>
   </div>
-  <button
-    type="button"
-    class="copy-btn shrink-0 rounded-md border border-bronze/40 px-3 py-1.5 text-xs text-bronze hover:bg-bronze hover:text-ink transition-colors"
-  >
+  <div class="border-l border-bronze/40 pl-3">
+    <span class="block text-xs text-sand-muted">Discount code</span>
+    <span class="text-hot font-mono font-semibold" data-copy-value>{code}</span>
+  </div>
+  <button type="button" aria-label="Copy discount code"
+    class="copy-btn min-h-11 min-w-11 rounded-md border border-bronze/40 px-3 text-sm text-bronze hover:bg-bronze hover:text-ink transition-colors">
     Copy
   </button>
+  <p role="status" class="basis-full text-center text-sm text-sand-muted empty:hidden" data-copy-status></p>
 </div>

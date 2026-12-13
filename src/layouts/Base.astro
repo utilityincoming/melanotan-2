@@ -61,7 +61,7 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
     <meta name="theme-color" content={palette("ink")} />
     <meta name="color-scheme" content="dark" />
 
-    {pageUrl === home && <link rel="preload" as="image" type="image/avif" media="(min-width: 768px) and (max-width: 1023px)" imagesrcset={catalogCandidates("avif")} imagesizes={catalogSizes} fetchpriority="high" />}
+    {pageUrl === home && <link rel="preload" as="image" type="image/avif" media="(max-width: 1023px)" imagesrcset={catalogCandidates("avif")} imagesizes={catalogSizes} fetchpriority="high" />}
     <title>{title}</title>
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
