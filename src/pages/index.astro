@@ -55,14 +55,13 @@ const timingEvents = [
     date: "1996",
     featured: true,
     title: "MT-2 Phase I trial",
-    description:
-      claims.pilotPigment.text,
+    description: "Pigmentation increased in 2 of 3 at the week-3 check.",
     citation: { label: "Dorr et al., 1996", pmid: PMIDS.dorr1996 },
   },
   {
     date: "1998",
     title: "MT-2 and erectile response",
-    description: erectionFinding,
+    description: "The trial compared erectile response after MT-2 and placebo.",
     citation: { label: "Wessells et al., 1998", pmid: PMIDS.wessells1998 },
   },
   {
@@ -77,11 +76,20 @@ const timingEvents = [
 
 
 const comparisonRows = [
-  { aspect: "Human study findings", mt1: claims.mt1Trial.text, mt2: claims.erections.text },
-  regulatoryRow,
+  { aspect: "Human study findings", mt1: claims.mt1Trial.text, mt2: "Erections occurred in 8 of 10 men in the crossover trial." },
+  { ...regulatoryRow, mt2: "US regulator classifies MT-2 as an unapproved new drug." },
 ];
+const homeFaq = overviewFaq.map(item => {
+  if (item.id === "what-is-melanotan-2-mt-2") {
+    return { ...item, bullets: ["2 of 3 showed increased pigmentation at follow-up.", "The crossover study recorded erectile responses in 8 of 10 men."] };
+  }
+  if (item.answer === claims.trialSummary.text) {
+    return { ...item, answer: "Compared with placebo, MT-2 led to more reports of nausea, reduced appetite, stretching and yawning in a trial of 10 men." };
+  }
+  return item;
+});
 const expectation = "Expectation · practice, not trial data";
-export const lastReviewed = "2026-12-08";
+export const lastReviewed = "2026-12-13";
 ---
 
 <Base ogSlug="home" lastReviewed={lastReviewed}
@@ -100,9 +108,9 @@ export const lastReviewed = "2026-12-08";
 
 
     <p class="kicker relative">Research review</p>
-    <h1 class="text-balance relative">Melanotan 2: what did the 1996 pilot find?</h1>
+    <h1 class="text-balance relative">Melanotan 2, 10 mg vial: what to expect</h1>
     <p class="mt-5 text-sand-muted text-base md:text-lg prose text-balance">
-      <ClaimText id="pilotPigment" />{" "}That follow-up tells us little about when the change first appeared.{" "}
+      <ClaimText id="pilotPigment" />{" "}The 1996 pilot leaves the timing of the first visible change open.{" "}
       <a class="underline" href={claims.pilotPigment.sourceHref}>Read the pilot on PubMed</a>.
     </p>
     <p class="mt-3 text-sm text-sand-muted">For research use only. {REGULATORY.mt2.status}.</p>
@@ -113,10 +121,10 @@ export const lastReviewed = "2026-12-08";
     </p>
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
-      <AffiliateCta source="hero" label={`Get the vial — ${estimatedPrice(NET_PRICE)}`} size="lg" />
+      <AffiliateCta priority="secondary" source="hero" label={`Get the vial — ${estimatedPrice(NET_PRICE)}`} size="lg" />
       <CodeCopy code={DISCOUNT_CODE} />
     </div>
-    <p class="mt-4 text-sm"><a class="underline" href="#side-effects">See what the trials reported</a></p>
+    <p class="mt-4 text-sm">Start here · <a class="underline" href="/testing-and-coa/">Read a batch report</a> · <a class="underline" href="/mt-1-vs-mt-2/">Compare MT-1 and MT-2</a></p>
     <div class="mx-auto w-full max-w-[210px] mt-5 md:mt-0 md:max-w-[320px] md:absolute md:right-0 md:top-6 md:w-1/3">
       <PhotoSlot />
       <LotBadge />
@@ -140,7 +148,7 @@ export const lastReviewed = "2026-12-08";
   <SectionHeading title="How does MT-2 affect pigmentation?" id="mechanism" />
 
   <p class="mt-3 text-sand-muted"><ClaimText id="mechanism" cite /></p>
-  <p class="mb-5 text-sand-muted"><ClaimText id="pilotPigment" /> <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>Dorr et al., 1996</a>.</p>
+  <p class="mb-5 text-sand-muted">Pigmentation rose in 2 of 3. <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>Dorr et al., 1996</a>.</p>
   <ReceptorSchematic />
 
   <div class="grid md:grid-cols-2 gap-5">
@@ -150,7 +158,7 @@ export const lastReviewed = "2026-12-08";
         MC1R &mdash; Tanning
       </h3>
       <p>
-        <ClaimText id="mechanism" /> <ClaimText id="pilotPigment" />
+        <ClaimText id="mechanism" />
       </p>
     </div>
     <div class="card prose text-sand-muted text-sm leading-relaxed space-y-3">
@@ -170,15 +178,14 @@ export const lastReviewed = "2026-12-08";
 
   <section aria-labelledby="changes" class="mt-8 card">
     <SectionHeading title="What changes, and when?" id="changes" />
-    <p class="my-3"><ClaimText id="pilotPigment" /> <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>Dorr et al., 1996</a>.</p>
     <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
     <dl class="grid gap-3 mt-3 sm:grid-cols-2">
-      <div><dt class="font-semibold">Days 1–3</dt><dd><ClaimText id="pilotNausea" /></dd></div>
-      <div><dt class="font-semibold">Days 4–10</dt><dd><ClaimText id="onset" /></dd></div>
-      <div><dt class="font-semibold">Weeks 2–3</dt><dd><ClaimText id="pilotPigment" /></dd></div>
-      <div><dt class="font-semibold">Week 4 onward</dt><dd><ClaimText id="duration" /></dd></div>
+      <div><dt class="font-semibold">Days 1–3</dt><dd>Volunteers reported nausea during the 2-week pilot. The first day of symptoms is unknown.</dd></div>
+      <div><dt class="font-semibold">Days 4–10</dt><dd>The study gives you no day-by-day record of freckles or skin colour to compare with day 4.</dd></div>
+      <div><dt class="font-semibold">Weeks 2–3</dt><dd>At the week 3 follow-up, 2 volunteers had increased pigmentation.</dd></div>
+      <div><dt class="font-semibold">Week 4 onward</dt><dd>How long colour lasted beyond week 3 remains uncertain.</dd></div>
     </dl>
-    <p class="mt-3 text-sm"><ClaimText id="scheduleLimit" /></p>
+    <p class="mt-3 text-sm">The <a class="underline" href={claims.pilotPigment.sourceHref}>pilot abstract</a> reports pigmentation at follow-up, one week after dosing ended.</p>
   </section>
 
   <div class="mt-8">
@@ -212,16 +219,18 @@ export const lastReviewed = "2026-12-08";
     <SectionHeading title="Four questions you might have" id="questions" />
     <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
     <dl class="grid gap-4 mt-3 sm:grid-cols-2">
-      <div class="card"><dt class="font-semibold">“Will I feel sick?”</dt><dd><ClaimText id="nausea" /> The study gives no reliable timeline for when it settles.</dd></div>
-      <div class="card"><dt class="font-semibold">“What if I see no change?”</dt><dd><ClaimText id="pilotPigment" /> There’s no established day by which you should see a change. The <a class="underline" href="#changes">pilot timeline</a> shows when researchers checked.</dd></div>
-      <div class="card"><dt class="font-semibold">“What does a batch report prove?”</dt><dd><ClaimText id="lotMatch" /> Match its lot number to the vial, then <a class="underline" href="/testing-and-coa/">check which tests the lab ran</a>. Those results cannot establish safety for human use.</dd></div>
+      <div class="card"><dt class="font-semibold">“Will I feel sick?”</dt><dd>Nausea was more frequent with MT-2 than placebo. How long it lasts is uncertain.</dd></div>
+      <div class="card"><dt class="font-semibold">“What if I see no change?”</dt><dd>The week 3 result was a group finding, not a deadline for visible change. The <a class="underline" href="#changes">pilot timeline</a> shows when researchers checked.</dd></div>
+      <div class="card"><dt class="font-semibold">“What does a batch report prove?”</dt><dd><ClaimText id="lotMatch" /> Match its lot number to the vial, then <a class="underline" href="/testing-and-coa/">check which tests the lab ran</a>. Human safety is a separate question.</dd></div>
       <div class="card"><dt class="font-semibold">“What if a mole changes?”</dt><dd><ClaimText id="moleReferral" cite /> A <a class="underline" href="/side-effects/">published case report</a> describes skin changes after MT-2 exposure.</dd></div>
     </dl>
   </section>
 
   <!-- Side Effects -->
   <SectionHeading title="What the trials reported" id="side-effects" subtitle="Findings from small clinical trials and a dermatology case report." />
-  <SideEffectTable rows={sideEffectRows} />
+  <SideEffectTable rows={sideEffectRows.map(row =>
+    row[1] === "nausea" ? [row[0], "pilotNausea"] as const : row
+  )} />
   <p class="mt-4 text-sand-muted text-sm prose">
     Sources: <a href="/side-effects/" class="text-hot underline underline-offset-2">MT-2 side effects and study sources</a>
   </p>
@@ -283,7 +292,7 @@ export const lastReviewed = "2026-12-08";
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">Nausea in human trials.</strong>
-      <span class="block mt-0.5"><ClaimText id="nausea" cite /></span>
+      <span class="block mt-0.5">Nausea was more frequent with MT-2 in the <a class="underline" href={claims.nausea.sourceHref}>placebo-controlled trial</a>.</span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">Moles change.</strong>
@@ -294,13 +303,13 @@ export const lastReviewed = "2026-12-08";
       <span class="block mt-0.5"><ClaimText id="followUpLimit" /></span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
-      <strong class="text-sand">{REGULATORY.mt2.status}.</strong>
+      <strong class="text-sand">MT-2 lacks US marketing authorization.</strong>
       <span class="block mt-0.5">Sold for research purposes only. Nothing on this site is medical advice.</span>
     </div>
   </div>
 
   <!-- FAQ -->
-  <AeoFaqSection title="Frequently Asked Questions" id="faq" items={overviewFaq} schema={false} />
+  <AeoFaqSection title="Frequently Asked Questions" id="faq" items={homeFaq} schema={false} />
   <p class="mt-4 text-center">
     <a href="/faq/" class="text-hot underline underline-offset-2 text-sm">See all {faqItems.length} questions &rarr;</a>
   </p>

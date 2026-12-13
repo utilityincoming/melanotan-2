@@ -14,6 +14,7 @@ const source = Astro.props.source ?? "sticky-bar";
     href={affiliateUrl(source)}
     rel="sponsored noopener"
     target="_blank"
+    data-cta={Astro.url.pathname === "/protocol/" ? "primary" : undefined}
     data-priority={homepage ? "secondary" : "primary"}
     class:list={[homepage ? "border border-bronze text-bronze" : "bg-bronze text-ink glow-cta", "flex flex-col items-center justify-center gap-2 font-semibold rounded-md px-6 py-3 text-base hover:bg-hot hover:text-ink transition-colors w-full max-w-md mx-auto active:scale-[0.98] transition-transform"]}
   >

@@ -13,7 +13,7 @@ const labels = slots.map(slot => {
 });
 const hero = html.match(/<section\b[^>]*\bdata-hero\b[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
 const checks = {
-  headline: text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "") === "Melanotan 2: what did the 1996 pilot find?",
+  headline: text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "") === "Melanotan 2, 10 mg vial: what to expect",
   intro: !home.includes("Explore the research behind"),
   comparison: ["router-mt1", "router-mt2"].every(slot => links.filter(([_, attrs]) => attrs.includes(`utm_content=${slot}"`)).length === 1),
   provenance: html.includes("Practice evidence") && html.includes("PMID 8637402"),
