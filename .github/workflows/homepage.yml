@@ -37,3 +37,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run check:invariants
       - run: npm run check:claims2
+      - name: Test default Vercel referral tracking
+        env:
+          PUBLIC_PLAUSIBLE_ENABLED: "false"
+        run: |
+          npm run build
+          npx playwright test tests/vercel-referrals.spec.ts
