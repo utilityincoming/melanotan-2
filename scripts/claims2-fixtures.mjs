@@ -62,3 +62,51 @@ for (const [url, status, count] of [[article, 404, 1], [article, 203, 2], ["http
     assert.equal(calls, count);
   });
 }
+
+test("honor Retry-After on PubMed without invoking ESummary for a 429", async () => {
+  const waits = [];
+  const statuses = [429, 200];
+  const result = await checkSource(article, async url => {
+    assert.equal(url, article);
+    return new Response(null, { status: statuses.shift(), headers: { "Retry-After": "9" } });
+  }, async ms => waits.push(ms));
+  assert.equal(result, undefined);
+  assert.deepEqual(waits, [9000]);
+});
+
+test("persistent rate limits fail after three attempts with exponential delays", async () => {
+  const waits = [];
+  let calls = 0;
+  const result = await checkSource(article, async () => {
+    calls++;
+    return new Response(null, { status: 429 });
+  }, async ms => waits.push(ms));
+  assert.equal(result, "HTTP 429");
+  assert.equal(calls, 3);
+  assert.deepEqual(waits, [2000, 4000]);
+});
+
+test("ESummary waits for a dated Retry-After and still checks the record", async () => {
+  const waits = [];
+  let calls = 0;
+  const result = await checkSource(article, async (url, { method }) => {
+    if (url === article) return new Response(method === "GET" ? browserCheck : null, { status: 203 });
+    if (++calls === 1) return new Response(null, {
+      status: 429, headers: { "Retry-After": new Date(Date.now() + 12000).toUTCString() },
+    });
+    return Response.json({ result: {} });
+  }, async ms => waits.push(ms));
+  assert.match(result, /did not confirm PMID/);
+  assert.equal(waits.length, 1);
+  assert.ok(waits[0] >= 10000 && waits[0] <= 12000);
+});
+
+test("a long cooldown fails the gate without an early retry", async () => {
+  let calls = 0;
+  const result = await checkSource(article, async () => {
+    calls++;
+    return new Response(null, { status: 429, headers: { "Retry-After": "3600" } });
+  });
+  assert.match(result, /429.*Retry-After/);
+  assert.equal(calls, 1);
+});
