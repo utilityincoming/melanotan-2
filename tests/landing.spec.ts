@@ -55,3 +55,16 @@ for (const route of ["/", "/protocol/"]) {
     await expect(page.locator('[data-price-card] a[data-cta="primary"]')).toBeVisible();
   });
 }
+
+test("hero shows the vial and a touch-sized copy control", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const hero = page.locator("[data-hero]");
+  await expect(hero.locator("img")).toBeInViewport({ ratio: 1 });
+  const copy = hero.getByRole("button", { name: "Copy discount code" });
+  const box = await copy.boundingBox();
+  expect(box?.width).toBeGreaterThanOrEqual(44);
+  expect(box?.height).toBeGreaterThanOrEqual(44);
+  await copy.press("Enter");
+  await expect(hero.getByRole("status")).toHaveText(/Code copied|Copy the code manually/);
+});
