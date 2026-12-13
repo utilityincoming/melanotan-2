@@ -79,5 +79,19 @@ const mechanisms = ["mun2023", "wessells2000"] as const;
       </section>
     ))}
   </div>
-  <p class="max-w-prose">A change in skin colour alone does not establish protection from UV damage. Read about <a class="underline text-hot" href="/side-effects/">reported side effects</a> or see the <a class="underline text-hot" href="/faq/">MT-2 research FAQ</a>.</p>
+  <p class="max-w-prose">A change in skin colour alone does not establish protection from UV damage.</p>
+  <nav class="card mt-6" aria-labelledby="continue-reading">
+    <h2 id="continue-reading">Continue reading</h2>
+    <ul class="mt-2 divide-y divide-bronze/25">
+      {[
+        ["/side-effects/", "Reported side effects"],
+        ["/mt-1-vs-mt-2/", "MT-1 vs MT-2 in human studies"],
+        ["/faq/", "MT-2 research FAQ"],
+      ].map(([href, label]) => (
+        <li><a class="flex min-h-11 items-center justify-between gap-3 py-2 text-hot hover:underline" href={href}>
+          {label}<span aria-hidden="true">→</span>
+        </a></li>
+      ))}
+    </ul>
+  </nav>
 </Base>
