@@ -4,6 +4,10 @@ export interface Reference {
 }
 
 export const references = {
+  mun2023: {
+    key: "mun2023",
+    citation: 'Mun Y, Kim W, Shin D. "Melanocortin 1 Receptor (MC1R): Pharmacological and Therapeutic Aspects." Int J Mol Sci. 2023;24(15):12152.',
+  },
   sawyer1980: {
     key: "sawyer1980",
     citation: 'Sawyer TK, Sanfilippo PJ, Hruby VJ, et al. "4-Norleucine, 7-D-phenylalanine-alpha-melanocyte-stimulating hormone: a highly potent alpha-melanotropin with ultralong biological activity." Proc Natl Acad Sci USA. 1980.',

@@ -35,6 +35,10 @@ const pages: Record<string, { title: string; subtitle: string }> = {
     title: SITE_NAME,
     subtitle: "Research-grade peptide data. No hype.",
   },
+  "how-melanotan-2-works": {
+    title: "How Melanotan 2 works",
+    subtitle: "From receptor signals to skin pigment",
+  },
   protocol: {
     title: "Melanotan 2 Research Protocols",
     subtitle: "What the early studies tested and how to read concentration units",

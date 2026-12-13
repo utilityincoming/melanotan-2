@@ -1,0 +1,31 @@
+<svg viewBox="0 0 280 302" role="img" aria-labelledby="signal-title" aria-describedby="signal-description" class="mx-auto block w-full max-w-sm">
+  <title id="signal-title">From MC1R activation to pigment</title>
+  <desc id="signal-description">MT-2 activates MC1R on the melanocyte surface. Inside the cell, cAMP carries the signal that promotes eumelanin production.</desc>
+  <g fill="none" stroke="var(--color-bronze)" stroke-width="1.5">
+    <circle cx="61" cy="33" r="21" stroke-dasharray="2 4"/>
+    {Array.from({ length: 7 }, (_, i) => (
+      <circle cx="61" cy="20" r="4" transform={`rotate(${i * 360 / 7} 61 33)`} fill="var(--color-hot)" />
+    ))}
+    <path d="M61 56v13m-4-4 4 4 4-4M61 126v30m-4-4 4 4 4-4M61 208v29m-4-4 4 4 4-4"/>
+    {[14,24,34,88,98,108].map(x => (
+      <g opacity=".8">
+        <circle cx={x} cy="89" r="3"/><circle cx={x} cy="111" r="3"/>
+        <path d={`M${x} 92v6m0 4v6`}/>
+      </g>
+    ))}
+    {Array.from({length: 7}, (_, i) => (
+      <rect x={41+i*6} y={76+i%2*6} width="5" height="40" rx="2.5" fill="var(--color-bronze)" />
+    ))}
+    <circle cx="61" cy="182" r="21" stroke-dasharray="4 3"/>
+    {[[-9,0],[0,-9],[9,0],[0,9],[0,0]].map(([x,y]) => <circle cx={61+x} cy={182+y} r="3" fill="var(--color-hot)" />)}
+    <g transform="rotate(-25 61 265)">
+      <ellipse cx="61" cy="265" rx="30" ry="18"/>
+      {[-1,0,1].map(row => Array.from({ length: row ? 5 : 7 }, (_, i) => (
+        <circle cx={61+(i-(row ? 2 : 3))*7} cy={265+row*8} r="2.5" fill="var(--color-bronze)" />
+      )))}
+    </g>
+  </g>
+  {[[33,"MT-2","Peptide signal"],[100,"MC1R","Cell surface"],[182,"cAMP","Inside the cell"],[265,"Eumelanin","Brown-black pigment"]].map(([y,label,detail]) => (
+    <text x="128" y={y} fill="var(--color-sand)" font-size="16" font-weight="600">{label}<tspan x="128" dy="18" fill="var(--color-sand-muted)" font-size="13" font-weight="400">{detail}</tspan></text>
+  ))}
+</svg>

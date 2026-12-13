@@ -29,6 +29,7 @@ export const SUBJECT_COUNT: { value: number | null; verified: boolean } = {
 };
 
 export const PMIDS = {
+  mun2023: "37569558",
   sawyer1980: "6777774",
   dorr1996: "8637402",
   schulze2014: "24334249",
