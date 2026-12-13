@@ -11,13 +11,18 @@ import { SITE_URL } from "../config";
   </div>
 )}
 <script>
+  import { track } from "@vercel/analytics";
+  import { affiliateUrl } from "../config";
+
+  const supplierOrigin = new URL(affiliateUrl("hero")).origin;
   const control = document.querySelector<HTMLElement>("[data-analytics-site]");
+  const privacySignal = () => navigator.doNotTrack === "1" ||
+      (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+  let sendReferral: (slot: string) => void;
   if (control) {
     const site = new URL(control.dataset.analyticsSite!);
     const input = control.querySelector("input")!;
     const key = "analytics-opt-in";
-    const privacySignal = () => navigator.doNotTrack === "1" ||
-      (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
     function allowed() {
       try { return !privacySignal() && localStorage.getItem(key) === "yes"; }
       catch { return false; }
@@ -57,16 +62,24 @@ import { SITE_URL } from "../config";
         onINP(report);
       }).catch(() => {});
     }
-    function referral(event: MouseEvent) {
-      if (!allowed() || !(event.target instanceof Element)) return;
-      const anchor = event.target.closest<HTMLAnchorElement>("a[rel~=sponsored]");
-      if (!anchor) return;
-      const slot = new URL(anchor.href).searchParams.get("utm_content");
-      if (slot) send("affiliate_click", {
-        supplier: "Amino Club", page: location.pathname, section_id: slot, cta_variant: "control",
-      });
-    }
-    document.addEventListener("click", event => { if (event.button === 0) referral(event); });
-    document.addEventListener("auxclick", event => { if (event.button === 1) referral(event); });
+    sendReferral = slot => send("affiliate_click", {
+      supplier: "Amino Club", page: location.pathname, section_id: slot, cta_variant: "control",
+    });
+  } else {
+    // Vercel Pro supports two custom properties. Keep the existing placement IDs.
+    sendReferral = slot => track("affiliate_click", {
+      page: location.pathname, section_id: slot,
+    });
   }
+
+  function referral(event: MouseEvent) {
+    if (event.defaultPrevented || privacySignal() || !(event.target instanceof Element)) return;
+    const anchor = event.target.closest<HTMLAnchorElement>("a[rel~=sponsored][href]");
+    if (!anchor) return;
+    const url = new URL(anchor.href);
+    const slot = url.searchParams.get("utm_content");
+    if (url.origin === supplierOrigin && slot) sendReferral(slot);
+  }
+  document.addEventListener("click", event => { if (event.button === 0) referral(event); });
+  document.addEventListener("auxclick", event => { if (event.button === 1) referral(event); });
 </script>
