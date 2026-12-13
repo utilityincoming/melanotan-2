@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import ReviewDate from "../components/ReviewDate.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PigmentSignal from "../components/viz/PigmentSignal.astro";
+import { claims } from "../content/claim-registry";
+import { PMIDS } from "../content/claims";
+import { references } from "../content/references";
+
+const headline = "How Melanotan 2 works";
+const title = "How Melanotan 2 Works: MC1R, Melanin and Pigmentation";
+const description = "Learn how Melanotan 2 mimics alpha-MSH, how MC1R signals pigment cells to make eumelanin, and what human studies of MT-2 and MT-1 measured about skin colour.";
+export const lastReviewed = "2026-12-13";
+
+const studies = [
+  { key: "dorr1996", name: "MT-2 · Pigmentation in the 1996 pilot", finding: claims.pilotPigment.text,
+    limit: "Researchers measured colour at follow-up. The result leaves open when each volunteer first noticed a change." },
+  { key: "levine1991", name: "MT-1 · Skin colour in a 1991 trial", finding: claims.mt1Trial.text,
+    limit: "The comparison was with saline. There was no MT-2 group." },
+  { key: "dorr2004", name: "MT-1 · Sunlight exposure in 2004", finding: claims.mt1Uv.text,
+    limit: "The sunlight comparison involved eight people. It tells us little about the duration of pigmentation with MT-2." },
+] as const;
+const mechanisms = ["mun2023", "wessells2000"] as const;
+---
+<Base {title} {description} {lastReviewed} article={headline} ogSlug="how-melanotan-2-works"
+  cites={[...mechanisms, ...studies.map(study => study.key)]}>
+  <h1>{headline}</h1>
+  <ReviewDate date={lastReviewed} />
+  <p class="mt-4 max-w-prose text-lg">
+    Melanotan 2 (MT-2) mimics a hormone that helps regulate skin colour. It activates a receptor called MC1R on pigment-producing cells. The signal can increase production of eumelanin, the brown-black form of melanin.
+  </p>
+
+  <SectionHeading title="How does a signal become pigment?" id="pathway" />
+  <div class="grid items-center gap-6 md:grid-cols-2">
+    <figure class="rounded-md border hairline bg-ink-soft p-3">
+      <PigmentSignal />
+      <figcaption class="text-center text-sm text-sand-muted">One signalling pathway, simplified</figcaption>
+    </figure>
+    <div class="space-y-5">
+      <div>
+        <h3>What is alpha-MSH?</h3>
+        <p>Alpha-melanocyte-stimulating hormone (α-MSH) is a natural peptide messenger. MT-2 is a synthetic analogue made of seven amino acids. A bond between two of them forms a ring.</p>
+      </div>
+      <div>
+        <h3>Where does MC1R fit?</h3>
+        <p>The melanocortin 1 receptor (MC1R) sits on the surface of a melanocyte, a cell that makes pigment. When activated, MC1R signals the cell to produce cyclic AMP (cAMP).</p>
+      </div>
+      <div>
+        <h3>What does cAMP do?</h3>
+        <p>It carries the message inside the cell. A series of reactions increases the production of enzymes that help the cell make eumelanin.</p>
+      </div>
+    </div>
+  </div>
+
+  <SectionHeading title="Do MT-1 and MT-2 activate the same receptors?" id="comparison" />
+  <div class="max-w-prose space-y-3">
+    <p>Both can activate MC1R. MT-1 (afamelanotide) is a linear peptide. MT-2 is a shorter, cyclic derivative. {claims.receptorProfile.text}</p>
+    <p>Receptor activity alone cannot predict which peptide would produce a faster or longer-lasting change in skin colour. That question requires a direct comparison in people.</p>
+    <p><a class="underline text-hot" href="/mt-1-vs-mt-2/#study-peptides">Compare the studies by peptide</a></p>
+    <details>
+      <summary class="cursor-pointer py-3 text-sand-muted">Sources for the receptor pathway and peptide structures</summary>
+      <ul class="space-y-3 text-sm">
+        {mechanisms.map(key => <li>{references[key].citation} <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS[key]}/`}>PubMed · PMID {PMIDS[key]}</a></li>)}
+      </ul>
+    </details>
+  </div>
+
+  <SectionHeading title="What did researchers measure in people?" id="studies" />
+  <div class="divide-y divide-bronze/25">
+    {studies.map(({key, name, finding, limit}) => (
+      <section class="py-5 first:pt-0">
+        <h3>{name}</h3>
+        <p class="mt-2 max-w-prose">{finding}</p>
+        <p class="mt-1 max-w-prose text-sand-muted">{limit}</p>
+        <details>
+          <summary class="cursor-pointer py-3 text-sm text-sand-muted">Study details<span class="sr-only"> for {name}</span></summary>
+          <p class="max-w-prose text-sm">{references[key].citation} <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS[key]}/`}>PubMed · PMID {PMIDS[key]}</a></p>
+        </details>
+      </section>
+    ))}
+  </div>
+  <p class="max-w-prose">A change in skin colour alone does not establish protection from UV damage. Read about <a class="underline text-hot" href="/side-effects/">reported side effects</a> or see the <a class="underline text-hot" href="/faq/">MT-2 research FAQ</a>.</p>
+</Base>

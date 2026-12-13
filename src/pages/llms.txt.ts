@@ -6,6 +6,7 @@ export const prerender = true;
 // Summaries follow each page's meta description. Update both together.
 const pages: [path: string, title: string, summary: string][] = [
   ["/", "Melanotan 2 review", "Separates small human trials, case reports, studies of a different peptide, and batch-report limits."],
+  ["/how-melanotan-2-works/", "How Melanotan 2 works", "Alpha-MSH, MC1R and melanin production, with evidence from human studies."],
   ["/side-effects/", "Side effects", "What human trials and case reports describe about MT-2, with links to the original sources."],
   ["/mt-1-vs-mt-2/", "MT-1 vs MT-2", "Afamelanotide and Melanotan 2 compared by receptor activity, clinical research and regulatory status."],
   ["/protocol/", "Research protocols", "Concentration units, dilution arithmetic and the schedule used in the human pilot, and where that evidence ends."],
