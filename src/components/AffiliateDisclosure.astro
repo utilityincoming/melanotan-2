@@ -1,1 +1,3 @@
-<p data-affiliate-disclosure class="mb-1 text-xs leading-normal text-sand-muted">We may earn a commission if you buy through this link.</p>
+<p data-affiliate-disclosure class="mb-1 text-xs leading-normal text-sand-muted">{["/", "/protocol/"].includes(Astro.url.pathname)
+  ? "We can earn a commission."
+  : "We may earn a commission if you buy through this link."}</p>
