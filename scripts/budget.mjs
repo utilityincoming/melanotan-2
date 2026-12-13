@@ -15,6 +15,10 @@ for (const filename of readdirSync(directory).filter(name => /^lhr-.*\.json$/.te
   if (![bytes, lcp].every(value => Number.isFinite(value) && value > 0)) {
     throw new Error(`Missing transfer or paint measurement in ${filename}`);
   }
+  const element = report.audits["largest-contentful-paint-element"]?.details?.items?.[0]?.items?.[0]?.node;
+  const requests = report.audits["network-requests"]?.details?.items ?? [];
+  const fonts = requests.filter(request => request.resourceType === "Font");
+  console.log(`${filename}: ${lcp.toFixed(1)} ms LCP (${element?.selector ?? "element unavailable"}), ${bytes} bytes, ${fonts.length} fonts`);
   samples.push({ bytes, lcp });
 }
 if (samples.length !== 3) throw new Error("Expected three homepage Lighthouse reports.");

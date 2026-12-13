@@ -39,7 +39,7 @@ import { claimChecks, evidenceTiers } from "../content/review";
   <ol class="mt-3 grid gap-3 sm:grid-cols-2 list-none">
     {claimChecks.map((item, index) => (
       <li class="card text-sm flex gap-3">
-        <span class="font-[Fraunces] text-hot text-lg leading-none" aria-hidden="true">{index + 1}</span>
+        <span class="font-[Fraunces] font-semibold text-hot text-lg leading-none" aria-hidden="true">{index + 1}</span>
         <div>
           <p class="text-sand font-semibold">{item.check}</p>
           <p class="mt-1 text-sand-muted">{item.ask}</p>
