@@ -61,10 +61,17 @@ async function violations(page: Page, route: string) {
   }, { route, price: money(NET_PRICE), expected: expectedFigures(route), ids: indexFigures });
 }
 
+const referenceRoutes = new Set(["/", "/faq/", "/side-effects/", "/mt-1-vs-mt-2/"]);
+
 for (const route of routes) {
   test(route, async ({ page }) => {
     expect((await page.goto(route))?.ok()).toBeTruthy();
     expect(await violations(page, route), route).toEqual([]);
+    const headings = await page.locator("h1,h2,h3,h4,h5,h6").allTextContents();
+    expect(headings.join("\n")).not.toMatch(/&(?:amp|lt|gt|quot|apos|nbsp|#\d+|#x[\da-f]+);/i);
+    if (referenceRoutes.has(route)) {
+      await expect(page.locator('main a[href="/about/#references"]')).toBeVisible();
+    }
   });
 }
 
