@@ -10,6 +10,7 @@ const pages: [path: string, title: string, summary: string][] = [
   ["/side-effects/", "Side effects", "What human trials and case reports describe about MT-2, with links to the original sources."],
   ["/mt-1-vs-mt-2/", "MT-1 vs MT-2", "Afamelanotide and Melanotan 2 compared by receptor activity, clinical research and regulatory status."],
   ["/protocol/", "Research protocols", "Concentration units, dilution arithmetic and the schedule used in the human pilot, and where that evidence ends."],
+  ["/figures/", "Protocol figure sources", "Source status of the figures on the protocol page, including open questions about storage after mixing."],
   ["/testing-and-coa/", "Batch testing and COAs", "Matching a lot number to its report and distinguishing HPLC purity, mass spectrometry and peptide content."],
   ["/cost-per-dose/", "Cost per dose", "Lab pricing arithmetic for a 10 mg research vial. Not dosing advice."],
   ["/faq/", "FAQ", "Short answers on terminology, pigmentation research, testing and the limits of human safety data."],

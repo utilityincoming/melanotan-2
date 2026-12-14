@@ -1,6 +1,6 @@
 module.exports = {
   ci: {
-    collect: { staticDistDir: 'dist', url: ['http://localhost/', 'http://localhost/side-effects/', 'http://localhost/faq/', 'http://localhost/mt-1-vs-mt-2/'], numberOfRuns: 3 },
+    collect: { staticDistDir: 'dist', url: ['http://localhost/', 'http://localhost/side-effects/', 'http://localhost/faq/', 'http://localhost/mt-1-vs-mt-2/', 'http://localhost/how-melanotan-2-works/'], numberOfRuns: 3 },
     assert: {
       assertions: {
         'categories:performance': ['error', { minScore: 0.95 }],
