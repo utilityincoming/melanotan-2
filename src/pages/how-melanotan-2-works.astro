@@ -8,9 +8,9 @@ import { PMIDS } from "../content/claims";
 import { references } from "../content/references";
 
 const headline = "How Melanotan 2 works";
-const title = "How Melanotan 2 Works: MC1R, Melanin and Pigmentation";
-const description = "Learn how Melanotan 2 mimics alpha-MSH, how MC1R signals pigment cells to make eumelanin, and what human studies of MT-2 and MT-1 measured about skin colour.";
-export const lastReviewed = "2026-12-13";
+const title = "How Melanotan 2 Works: MC1R Pathway and Pigmentation Research";
+const description = "How Melanotan 2 works in research terms: MC1R signalling, melanin production, and what small human studies measured. Research use only.";
+export const lastReviewed = "2026-12-14";
 
 const studies = [
   { key: "dorr1996", name: "MT-2 · Pigmentation in the 1996 pilot", finding: claims.pilotPigment.text,
@@ -60,7 +60,7 @@ const mechanisms = ["mun2023", "wessells2000"] as const;
     <details>
       <summary class="cursor-pointer py-3 text-sand-muted">Sources for the receptor pathway and peptide structures</summary>
       <ul class="space-y-3 text-sm">
-        {mechanisms.map(key => <li>{references[key].citation} <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS[key]}/`}>PubMed · PMID {PMIDS[key]}</a></li>)}
+        {mechanisms.map(key => <li>{references[key].citation} <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS[key]}/`} target="_blank" rel="noopener">PubMed · PMID {PMIDS[key]}</a></li>)}
       </ul>
     </details>
   </div>
@@ -74,7 +74,7 @@ const mechanisms = ["mun2023", "wessells2000"] as const;
         <p class="mt-1 max-w-prose text-sand-muted">{limit}</p>
         <details>
           <summary class="cursor-pointer py-3 text-sm text-sand-muted">Study details<span class="sr-only"> for {name}</span></summary>
-          <p class="max-w-prose text-sm">{references[key].citation} <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS[key]}/`}>PubMed · PMID {PMIDS[key]}</a></p>
+          <p class="max-w-prose text-sm">{references[key].citation} <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS[key]}/`} target="_blank" rel="noopener">PubMed · PMID {PMIDS[key]}</a></p>
         </details>
       </section>
     ))}

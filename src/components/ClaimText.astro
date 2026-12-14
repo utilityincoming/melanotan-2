@@ -1,8 +1,10 @@
 ---
 import { claims, type ClaimId } from "../content/claim-registry";
+import { externalRel, isExternalHref } from "../lib/schema";
 import ClaimStatus from "./ClaimStatus.astro";
 interface Props { id: ClaimId; cite?: boolean }
 const { id, cite = false } = Astro.props;
 const claim = claims[id];
+const sourceRel = claim.sourceHref ? externalRel(claim.sourceHref) : undefined;
 ---
-<span data-claim={id}>{claim.text}{(claim.figureLabel || claim.status === "unverified") && <ClaimStatus claim={claim} />}</span>{cite && claim.sourceHref && <>{" "}<a class="underline" href={claim.sourceHref}>{claim.source}</a></>}
+<span data-claim={id}>{claim.text}{(claim.figureLabel || claim.status === "unverified") && <ClaimStatus claim={claim} />}</span>{cite && claim.sourceHref && <>{" "}<a class="underline" href={claim.sourceHref} {...(isExternalHref(claim.sourceHref) ? { target: "_blank", rel: sourceRel } : {})}>{claim.source}</a></>}

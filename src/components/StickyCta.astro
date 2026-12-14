@@ -3,7 +3,8 @@ import AffiliateDisclosure from "./AffiliateDisclosure.astro";
 import { affiliateUrl, DISCOUNT_CODE, NET_PRICE } from "../config";
 import { estimatedPrice } from "../lib/format";
 const homepage = Astro.url.pathname === "/";
-const visible = Astro.props.visible ?? false;
+// Homepage starts hidden until the hero leaves the viewport; other pages show immediately.
+const visible = Astro.props.visible ?? !homepage;
 const label = Astro.props.label ?? (homepage ? "Buy" : "Get Melanotan 2");
 const source = Astro.props.source ?? "sticky-bar";
 ---

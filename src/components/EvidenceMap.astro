@@ -1,5 +1,6 @@
 ---
 import { claimChecks, evidenceTiers } from "../content/review";
+import { isExternalHref } from "../lib/schema";
 ---
 
 <section aria-labelledby="evidence-map" class="mt-12">
@@ -27,7 +28,7 @@ import { claimChecks, evidenceTiers } from "../content/review";
             <td class="py-3 px-4 text-sand-muted">{tier.shows}</td>
             <td class="py-3 px-4 text-sand-muted">{tier.limits}</td>
             <td class="py-3 pl-4">
-              <a class="underline" href={tier.href}>{tier.example}</a>
+              <a class="underline" href={tier.href} {...(isExternalHref(tier.href) ? { target: "_blank", rel: "noopener" } : {})}>{tier.example}</a>
             </td>
           </tr>
         ))}

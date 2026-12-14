@@ -6,10 +6,11 @@ test("mechanism guide links each article citation to an expandable source", asyn
   const article = page.locator("main article");
   await expect(article.getByRole("img", { name: "From MC1R activation to pigment" })).toBeVisible();
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').first().innerText());
-  expect(schema.mainEntity.headline).toBe(await article.locator("h1").innerText());
+  const webpage = schema["@graph"].find((node: { "@type": string }) => node["@type"] === "WebPage");
+  expect(webpage.mainEntity.headline).toBe(await article.locator("h1").innerText());
   const links = article.locator("details a");
   expect(await links.evaluateAll(nodes => nodes.map(node => node.getAttribute("href"))))
-    .toEqual(schema.mainEntity.citation.map((source: {url:string}) => source.url));
+    .toEqual(webpage.mainEntity.citation.map((source: {url:string}) => source.url));
   expect(await links.count()).toBe(5);
   for (const toggle of await article.locator("summary").all()) await toggle.press("Enter");
   for (const link of await links.all()) await expect(link).toBeVisible();
