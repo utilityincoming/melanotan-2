@@ -1,0 +1,45 @@
+---
+const rows = [
+  {
+    can: "HPLC peak-area purity for the tested sample",
+    cannot: "That the vial mass equals labeled peptide content",
+  },
+  {
+    can: "Mass spectrometry identity for reported ions",
+    cannot: "Human safety, efficacy, or marketing authorization",
+  },
+  {
+    can: "Peptide content when a separate assay reports it",
+    cannot: "Results for a different lot or untested vial",
+  },
+  {
+    can: "Residual solvent values when the lab lists them",
+    cannot: "Storage stability after you open or reconstitute the vial",
+  },
+] as const;
+---
+<section aria-labelledby="coa-limits" class="card">
+  <h3 id="coa-limits" class="text-base !text-hot">What a COA can and cannot show</h3>
+  <p class="mt-2 text-sm text-sand-muted">
+    A certificate of analysis describes measurements for one sample. It does not replace regulatory review or clinical evidence.
+  </p>
+  <div class="table-frame mt-4">
+    <table class="w-full text-sm text-left">
+      <caption class="sr-only">Certificate of analysis limits: what laboratory reports can and cannot establish</caption>
+      <thead class="border-b hairline">
+        <tr>
+          <th scope="col" class="py-3 pr-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Can show</th>
+          <th scope="col" class="py-3 pl-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Cannot show</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr class="border-b hairline align-top">
+            <td class="py-3 pr-4 text-sand-muted">{row.can}</td>
+            <td class="py-3 pl-4 text-sand-muted">{row.cannot}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

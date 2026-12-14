@@ -33,7 +33,7 @@ const featured = events.filter(event => event.featured).map(event => event.date)
         <p class="text-xs text-bronze">{event.date}</p>
         <h3 class="text-base mt-1">{event.title}</h3>
         <p class="mt-1 text-sm text-sand-muted">{event.description}{" "}
-          {event.citation && <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${event.citation.pmid}/`}>{event.citation.label}</a>}
+          {event.citation && <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${event.citation.pmid}/`} target="_blank" rel="noopener">{event.citation.label}</a>}
         </p>
       </section>
     ))}

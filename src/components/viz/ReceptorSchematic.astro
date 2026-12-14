@@ -6,8 +6,11 @@ const { ligand = "Melanotan II" } = Astro.props;
 const id = crypto.randomUUID();
 ---
 <figure class="mb-5 border-y hairline py-4">
-  <svg class="block mx-auto w-full max-w-md" viewBox="0 0 280 204" role="img" aria-labelledby={id} aria-describedby={id+"-desc"}>
-    <title id={id}>{ligand} and two melanocortin receptors</title>
+  <figcaption class="mb-3 text-sm text-sand-muted">
+    Schematic: {ligand} at melanocortin receptors, with MC1R highlighted for the pigmentation pathway. Not a measured dose–response figure.
+  </figcaption>
+  <svg class="block mx-auto w-full max-w-md" viewBox="0 0 280 204" width="280" height="204" role="img" aria-labelledby={id} aria-describedby={id+"-desc"}>
+    <title id={id}>{ligand} and two melanocortin receptors, MC1R focus</title>
     <desc id={id+"-desc"}>Seven helices cross a lipid bilayer in each receptor. MC1R signalling contributes to pigmentation. MC3R and MC5R are omitted.</desc>
     <defs>
       <pattern id={id+"-lipids"} width="11" height="36" patternUnits="userSpaceOnUse" y="76">

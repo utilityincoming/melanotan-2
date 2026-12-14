@@ -11,14 +11,15 @@ import AffiliateCta from "../components/AffiliateCta.astro";
 import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
 const headline = "Melanotan 2 Side Effects";
-const title = "Melanotan 2 Side Effects and Findings From Human Studies";
-const description = "Read what human trials and case reports describe about MT-2, including nausea, changes in moles and prolonged erections, with links to the original sources.";
+const title = "MT-2 Side Effects Research from Human Trials and Case Reports";
+const description = "MT-2 side effects research from small human trials and case reports: nausea, mole changes and prolonged erections, with PubMed sources. Research use only.";
 
-export const lastReviewed = "2026-12-07";
+export const lastReviewed = "2026-12-14";
 ---
 
-<Base article={headline} cites={["dorr1996", "wessells1998", "schulze2014"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="side-effects">
+<Base article={headline} articleType="TechArticle" cites={["dorr1996", "wessells1998", "schulze2014"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="side-effects">
   <h1>{headline}</h1>
+  <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted max-w-2xl">
     <ClaimText id="trialSummary" cite />
   </p>
@@ -27,12 +28,11 @@ export const lastReviewed = "2026-12-07";
     <h2 id="emergency" class="text-base font-semibold">When to seek emergency care</h2>
     <p class="text-base"><ClaimText id="emergency" cite /></p>
   </aside>
-  <ReviewDate date={lastReviewed} />
 
   <SectionHeading title="Which effects have researchers reported with MT-2?" id="table" />
   <p class="mb-3 text-sand-muted">
     The trial was too small to estimate your individual risk.{" "}
-    <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.wessells1998}/`}>Wessells et al., 1998</a>.
+    <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.wessells1998}/`} target="_blank" rel="noopener">Wessells et al., 1998</a>.
   </p>
   <section aria-labelledby="evidence-key" class="card mb-4">
     <h3 id="evidence-key">How to read these findings</h3>
@@ -54,14 +54,14 @@ export const lastReviewed = "2026-12-07";
   <p class="text-sand-muted leading-relaxed">
     <ClaimText id="darkening" /> <ClaimText id="newMoles" />{" "}
     <ClaimText id="moleReferral" cite />{" "}
-    <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.schulze2014}/`}>Schulze et al., 2014</a>.
+    <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.schulze2014}/`} target="_blank" rel="noopener">Schulze et al., 2014</a>.
   </p>
   <p class="mt-2"><a class="underline" href="/faq/#does-mt-2-cause-moles-or-freckles-to-appear">What did the case report say about mole changes?</a></p>
 
   <SectionHeading title="Limits of the evidence" id="data" />
   <div class="text-sand-muted leading-relaxed space-y-4">
     <p><strong>Facial flushing.</strong> <ClaimText id="flushing" />{" "}
-      <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`}>Dorr et al., 1996</a>.</p>
+      <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`} target="_blank" rel="noopener">Dorr et al., 1996</a>.</p>
     <p><ClaimText id="pilotDesign" /> <ClaimText id="monitoring" />{" "}
       <ClaimText id="followUpLimit" /></p>
   </div>

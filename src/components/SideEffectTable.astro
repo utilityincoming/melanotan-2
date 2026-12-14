@@ -27,7 +27,7 @@ const { rows, showStudyTypes } = Astro.props;
           <td class="sm:py-3 sm:px-4"><ClaimText id={id} /></td>
           <td class="sm:py-3 sm:pl-4 text-sand-muted">
             {showStudyTypes && <span class="block text-xs text-hot">{claim.class === "case report" ? "Case report" : "Controlled trial"}</span>}
-            <a class="underline" href={claim.sourceHref ?? undefined}>{claim.source} (PMID {pmid})</a>
+            <a class="underline" href={claim.sourceHref ?? undefined} target="_blank" rel="noopener">{claim.source} (PMID {pmid})</a>
           </td>
         </tr>
       );

@@ -14,8 +14,8 @@ import AffiliateCta from "../components/AffiliateCta.astro";
 import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
 const headline = "Melanotan 2 Research Protocols";
-const title = "Melanotan 2 Research Protocols and Concentration Examples";
-const description = "Understand MT-2 concentration units, dilution arithmetic and the schedule used in the human pilot. See where the evidence for a routine schedule ends.";
+const title = "Melanotan 2 Protocol: Concentration Arithmetic and Pilot Methods";
+const description = "Melanotan 2 protocol notes: concentration arithmetic for a 10 mg vial, pilot study methods, and where routine-schedule evidence ends. Research use only.";
 
 const scheduleRows = [
   ["Starting dose", "startDose"],
@@ -28,18 +28,21 @@ const volumeMl = 2;
 const concentrationMgPerMl = 10 / volumeMl;
 const mcgPerU100Unit = concentrationMgPerMl * 1000 / 100;
 
-export const lastReviewed = "2026-12-13";
+export const lastReviewed = "2026-12-14";
 ---
 
-<Base article={headline} cites={["levine1991", "dorr1996"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="protocol">
+<Base article={headline} articleType="TechArticle" cites={["levine1991", "dorr1996"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="protocol">
   <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
-  <p class="mt-3 text-sand-muted text-lg">
-    The concentration example below explains the units used on this page. The <a class="underline" href={mt2AgencyNotice.href}>{mt2AgencyNotice.label}</a> describes MT-2 as an unapproved new drug. Early studies do not establish a dosing schedule for personal use.
+  <p class="mt-3 text-sand-muted text-lg max-w-2xl">
+    Units and dilution arithmetic first. The <a class="underline" href={mt2AgencyNotice.href} target="_blank" rel="noopener">{mt2AgencyNotice.label}</a> describes MT-2 as an unapproved new drug. Early studies do not establish a dosing schedule for personal use.
   </p>
 
-  <div class="mb-8 mt-section"><h2 id="reconstitution">Reconstitution <ClaimStatus claim={claims.procedure} /></h2></div>
+  <div class="mb-8 mt-section"><h2 id="reconstitution">Reconstitution example <ClaimStatus claim={claims.procedure} /></h2></div>
   <div class="text-sand-muted leading-relaxed space-y-4">
+    <p class="rounded-md border border-bronze/25 bg-ink-soft px-4 py-3 text-sm">
+      <strong class="text-sand">Arithmetic example only.</strong> Not a preparation instruction or dosing recommendation.
+    </p>
     <p>
       In this arithmetic example, a 10 mg vial at a final volume of {volumeMl} mL has a concentration of {concentrationMgPerMl} mg/mL, i.e. {mcgPerU100Unit} mcg per unit mark on a U-100 syringe — 5 units delivers {5 * mcgPerU100Unit} mcg.
     </p>
@@ -77,7 +80,7 @@ export const lastReviewed = "2026-12-13";
   <SectionHeading title="Injection technique" id="technique" />
   <p>Reported equipment: <ClaimText id="needle" />. The MT-2 pilot does not specify this equipment.</p>
   <p>For prescribed subcutaneous medicines, the general technique guide describes <ClaimText id="angle" /> at the injection site.</p>
-  <p class="mt-2 text-sm">General technique source · <a class="underline" href={claims.angle.sourceHref ?? undefined}>MedlinePlus, Giving a subcutaneous injection</a>.</p>
+  <p class="mt-2 text-sm">General technique source · <a class="underline" href={claims.angle.sourceHref ?? undefined} target="_blank" rel="noopener">MedlinePlus, Giving a subcutaneous injection</a>.</p>
   <KitBlock />
 
   <SectionHeading title="Storage and stability" id="storage" />

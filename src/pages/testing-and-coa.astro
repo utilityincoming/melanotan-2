@@ -1,5 +1,7 @@
 ---
 import CoaExample from "../components/CoaExample.astro";
+import CoaLimits from "../components/CoaLimits.astro";
+import MatchLotCallout from "../components/MatchLotCallout.astro";
 import ReviewDate from "../components/ReviewDate.astro";
 import LotBadge from "../components/viz/LotBadge.astro";
 import Base from "../layouts/Base.astro";
@@ -8,17 +10,20 @@ import AffiliateCta from "../components/AffiliateCta.astro";
 import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
 const headline = "Testing & Certificate of Analysis";
-const title = "Melanotan 2 Batch Testing and Certificate of Analysis";
-const description = "Read a Melanotan 2 certificate of analysis, match the lot number to the vial and distinguish HPLC purity, mass spectrometry results and peptide content.";
-export const lastReviewed = "2026-12-07";
+const title = "MT-2 COA and Melanotan II Testing Guide";
+const description = "MT-2 COA guide: match lot to vial, read Melanotan II testing fields (HPLC, MS, content), and see what a certificate cannot show. Research use only.";
+export const lastReviewed = "2026-12-14";
 ---
 
-<Base article={headline} lastReviewed={lastReviewed} title={title} description={description} ogSlug="testing-and-coa">
+<Base article={headline} articleType="TechArticle" lastReviewed={lastReviewed} title={title} description={description} ogSlug="testing-and-coa">
   <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg max-w-2xl">
     A certificate of analysis reports measurements for a particular sample. Start by matching the lot number on the report to the vial.
   </p>
+  <div class="mt-4 max-w-xl">
+    <MatchLotCallout />
+  </div>
 
   <SectionHeading title="Why Testing Matters" id="why" />
   <div class="text-sand-muted leading-relaxed space-y-4">
@@ -36,6 +41,10 @@ export const lastReviewed = "2026-12-07";
     <p>
       Read the methods and results together. A report for a different lot cannot establish the contents of this vial.
     </p>
+  </div>
+
+  <div class="mt-8">
+    <CoaLimits />
   </div>
 
   <SectionHeading title="How do you match a certificate of analysis to a vial?" id="coa-contents" />
