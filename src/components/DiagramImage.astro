@@ -1,0 +1,31 @@
+---
+interface Props {
+  name: "mc1r-pathway" | "lot-match";
+  alt: string;
+  width?: number;
+  height?: number;
+  eager?: boolean;
+  class?: string;
+}
+const {
+  name,
+  alt,
+  width = 640,
+  height = 360,
+  eager = false,
+  class: className = "",
+} = Astro.props;
+const stem = `/diagrams/${name}`;
+---
+<picture class:list={["block", className]}>
+  <source type="image/webp" srcset={`${stem}.webp`} />
+  <img
+    src={`${stem}.svg`}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    class="block w-full h-auto rounded-md border hairline bg-ink-soft"
+  />
+</picture>

@@ -58,13 +58,15 @@ export function articleNode(opts: {
   dateModified: string;
   citation?: Record<string, unknown>[];
 }) {
+  const org = { "@id": `${home}#organization` };
   return {
     "@type": opts.type ?? "Article",
     headline: opts.headline,
     mainEntityOfPage: opts.pageUrl,
     image: opts.image,
     dateModified: opts.dateModified,
-    publisher: { "@id": `${home}#organization` },
+    author: org,
+    publisher: org,
     ...(opts.citation?.length ? { citation: opts.citation } : {}),
   };
 }
