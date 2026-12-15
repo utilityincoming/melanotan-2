@@ -5,7 +5,7 @@ import { estimatedPrice } from "../lib/format";
 const homepage = Astro.url.pathname === "/";
 // Homepage starts hidden until the hero leaves the viewport; other pages show immediately.
 const visible = Astro.props.visible ?? !homepage;
-const label = Astro.props.label ?? (homepage ? "Buy" : "Get Melanotan 2");
+const label = Astro.props.label ?? (homepage ? "Open listing" : "Get Melanotan 2");
 const source = Astro.props.source ?? "sticky-bar";
 ---
 
@@ -19,7 +19,7 @@ const source = Astro.props.source ?? "sticky-bar";
     <div class="min-w-0 flex-1 space-y-1">
       <div class="text-center"><AffiliateDisclosure /></div>
       <p class="text-center text-[11px] leading-snug text-sand-muted">
-        Research use only · affiliate link · code <span class="font-mono text-sand">{DISCOUNT_CODE}</span>
+        Research use only · affiliate · paste <span class="font-mono text-sand">{DISCOUNT_CODE}</span> at checkout
       </p>
       <a
         href={affiliateUrl(source)}
@@ -30,7 +30,7 @@ const source = Astro.props.source ?? "sticky-bar";
         class:list={[homepage ? "border border-bronze text-bronze" : "bg-bronze text-ink glow-cta", "flex flex-col items-center justify-center gap-1 font-semibold rounded-md px-4 py-2.5 text-sm sm:text-base hover:bg-hot hover:text-ink transition-colors w-full active:scale-[0.98] transition-transform"]}
       >
         {label} — {estimatedPrice(NET_PRICE)}{" "}
-        <span class="text-xs font-normal">Confirm code {DISCOUNT_CODE} at checkout</span>
+        <span class="text-xs font-normal">Confirm code {DISCOUNT_CODE} before paying</span>
       </a>
     </div>
     <button
