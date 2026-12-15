@@ -65,10 +65,10 @@ const href = affiliateUrl(source);
         Astro.props.class ?? "",
       ].join(" ")}
     >
-      <span>{label}{Astro.url.pathname === "/" && ["price-card", "final-cta"].includes(source) && <sup title="Affiliate link">†</sup>}</span>{showSuffix && " "}
+      <span>{label}{Astro.url.pathname === "/" && ["price-card", "final-cta"].includes(source) && <>{" "}<sup title="Affiliate link">†</sup></>}</span>
       {showSuffix && (
         <span class="text-xs">
-          {DISCOUNT_PCT}% off with code {DISCOUNT_CODE}
+          {" "}{DISCOUNT_PCT}% off with code {DISCOUNT_CODE}
         </span>
       )}
     </a>
