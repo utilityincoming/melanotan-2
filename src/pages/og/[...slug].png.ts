@@ -39,6 +39,10 @@ const pages: Record<string, { title: string; subtitle: string }> = {
     title: "How Melanotan 2 works",
     subtitle: "From receptor signals to skin pigment",
   },
+  figures: {
+    title: "Sources for Protocol Figures",
+    subtitle: "Where each protocol figure comes from and what remains unverified",
+  },
   protocol: {
     title: "Melanotan 2 Research Protocols",
     subtitle: "What the early studies tested and how to read concentration units",

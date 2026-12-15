@@ -54,7 +54,7 @@ export const overviewFaq: FaqItem[] = [
     question: "What are the documented side effects and risks of Melanotan-2?",
     answer: claims.trialSummary.text,
     bullets: [claims.darkening.text, claims.newMoles.text, claims.moleReferral.text, claims.emergency.text],
-    sources: [paper("MT-2 crossover trial", PMIDS.wessells1998), paper("Dermatology case report", PMIDS.schulze2014), { label: "Priapism case report", href: "https://pubmed.ncbi.nlm.nih.gov/33460908/" }],
+    sources: [paper("MT-2 crossover trial", PMIDS.wessells1998), paper("Dermatology case report", PMIDS.schulze2014), paper("Priapism case report", PMIDS.mallory2021)],
   },
 ];
 

@@ -41,6 +41,10 @@ export const references = {
     citation:
       'Wessells H, Levine N, Hadley ME, et al. "Melanocortin receptor agonists, penile erection, and sexual motivation: human studies with Melanotan II." Int J Impot Res. 2000;12 Suppl 4:S74-S79.',
   },
+  mallory2021: {
+    key: "mallory2021",
+    citation: 'Mallory CW, Lopategui DM, Cordon BH. "Melanotan Tanning Injection: A Rare Cause of Priapism." Sex Med. 2021;9(1):100298.',
+  },
 } satisfies Record<string, Reference>;
 
 export function cite(...keys: (keyof typeof references)[]): Reference[] {

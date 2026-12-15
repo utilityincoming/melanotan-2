@@ -20,6 +20,7 @@
     "check:expectation": "node scripts/check-expectation.mjs",
     "check:practice": "node scripts/check-practice.mjs",
     "check:spacing": "node scripts/check-spacing.mjs",
+    "check:llms": "node scripts/check-llms.mjs",
     "check:fragments": "python3 scripts/check-fragments.py",
     "check:claims2": "node --use-env-proxy scripts/check-claims2.mjs",
     "check:invariants": "playwright test",
