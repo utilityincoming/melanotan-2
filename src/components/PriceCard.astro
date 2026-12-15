@@ -1,32 +1,37 @@
 ---
 import { money } from "../lib/format";
-import { PRICE_LIST, DISCOUNT_PCT, NET_PRICE, DISCOUNT_CODE, DOSES_PER_VIAL, COST_PER_DOSE } from "../config";
+import { PRICE_LIST, DISCOUNT_PCT, NET_PRICE, DISCOUNT_CODE, DOSES_PER_VIAL, DOSE_MCG, COST_PER_DOSE } from "../config";
 import AffiliateCta from "./AffiliateCta.astro";
+import OfferSteps from "./OfferSteps.astro";
 ---
 
-<div data-price-card class="card relative overflow-hidden border-bronze/20">
+<div data-price-card class="card relative overflow-hidden border-bronze/35 shadow-[0_0_0_1px_rgba(208,138,62,0.12)]">
   <div class="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-hot/10 px-2.5 py-0.5 text-xs font-semibold text-hot">
     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
     {DISCOUNT_PCT}% OFF
   </div>
 
-  <p class="text-sand-muted text-xs uppercase tracking-wider">Melanotan 2 &middot; 10 mg</p>
+  <p class="text-sand-muted text-xs uppercase tracking-wider">Melanotan 2 &middot; 10 mg research vial</p>
 
-  <p class="mt-2 text-sm text-sand-muted">Estimated price with code</p>
+  <p class="mt-2 text-sm text-sand-muted">Estimated price if code applies</p>
   <div class="flex items-baseline gap-2">
     <span class="text-4xl font-semibold font-[Fraunces] text-sand">{money(NET_PRICE)}</span>
     <span class="text-lg text-sand-muted line-through">{money(PRICE_LIST)}</span>
   </div>
 
   <p class="text-sand-muted text-sm mt-1">
-    {money(COST_PER_DOSE)} per 250 mcg dose &middot; ~{DOSES_PER_VIAL} doses per vial
+    {money(COST_PER_DOSE)} per {DOSE_MCG} mcg portion &middot; ~{DOSES_PER_VIAL} portions per vial · arithmetic example
   </p>
 
+  <div class="mt-4">
+    <OfferSteps compact />
+  </div>
+
   <div class="mt-5">
-    <AffiliateCta priority="primary" source="price-card" label="Buy at Amino Club" size="md" />
+    <AffiliateCta priority="primary" source="price-card" label="Open Amino Club listing" size="md" class="w-full" />
   </div>
 
   <p class="text-sand-muted text-xs mt-3">
-    Code <span class="text-hot font-mono">{DISCOUNT_CODE}</span> · confirm the discount at checkout.
+    Paste <span class="text-hot font-mono">{DISCOUNT_CODE}</span> at checkout and confirm the discount before paying.
   </p>
 </div>

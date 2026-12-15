@@ -1,0 +1,28 @@
+---
+import { DISCOUNT_CODE } from "../config";
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const steps = [
+  { n: "1", title: "Copy the code", detail: DISCOUNT_CODE },
+  { n: "2", title: "Open the listing", detail: "Amino Club · new tab" },
+  { n: "3", title: "Confirm at checkout", detail: "Discount must still apply" },
+] as const;
+---
+<ol
+  class:list={[
+    "grid gap-2 sm:grid-cols-3",
+    compact ? "text-xs" : "text-sm",
+  ]}
+  aria-label="How to use the research vial offer"
+>
+  {steps.map((step) => (
+    <li class:list={["rounded-md border hairline bg-ink-soft", compact ? "px-2.5 py-2" : "px-3 py-3"]}>
+      <p class="font-mono text-hot">{step.n}</p>
+      <p class="mt-1 font-semibold text-sand">{step.title}</p>
+      <p class="mt-0.5 text-sand-muted"><span class="font-mono">{step.detail}</span></p>
+    </li>
+  ))}
+</ol>
+<p class:list={["text-sand-muted", compact ? "mt-2 text-[11px]" : "mt-3 text-xs"]}>
+  Research use only. The listing opens on Amino Club; this site does not process payment.
+</p>

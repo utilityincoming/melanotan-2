@@ -7,18 +7,18 @@ export interface Props {
 const { code, price } = Astro.props;
 ---
 
-<div data-copy-card class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-bronze/40 bg-ink-soft px-3 py-2 text-left">
+<div data-copy-card class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-bronze/50 bg-ink-soft px-3 py-2.5 text-left">
   <div>
     <span class="block text-xs text-sand-muted">Est. per vial</span>
     <span class="text-lg font-semibold text-sand">{price}</span>
   </div>
   <div class="border-l border-bronze/40 pl-3">
-    <span class="block text-xs text-sand-muted">Discount code</span>
-    <span class="text-hot font-mono font-semibold" data-copy-value>{code}</span>
+    <span class="block text-xs text-sand-muted">Paste at checkout</span>
+    <span class="text-hot font-mono font-semibold tracking-wide" data-copy-value>{code}</span>
   </div>
   <button type="button" aria-label="Copy discount code"
-    class="copy-btn min-h-11 min-w-11 rounded-md border border-bronze/40 px-3 text-sm text-bronze hover:bg-bronze hover:text-ink transition-colors">
-    Copy
+    class="copy-btn min-h-11 min-w-11 rounded-md border border-bronze/50 bg-bronze/10 px-3 text-sm font-semibold text-bronze hover:bg-bronze hover:text-ink transition-colors">
+    Copy code
   </button>
   <p role="status" class="basis-full text-center text-sm text-sand-muted empty:hidden" data-copy-status></p>
 </div>
