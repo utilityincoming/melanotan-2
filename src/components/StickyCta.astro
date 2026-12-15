@@ -9,17 +9,37 @@ const label = Astro.props.label ?? (homepage ? "Buy" : "Get Melanotan 2");
 const source = Astro.props.source ?? "sticky-bar";
 ---
 
-<div data-referral-group data-price-card={homepage ? undefined : "compact"} class:list={["sticky-bar", { visible }]}>
-  <div class="text-center"><AffiliateDisclosure /></div>
-  <a
-    href={affiliateUrl(source)}
-    rel="sponsored noopener"
-    target="_blank"
-    data-cta={Astro.url.pathname === "/protocol/" ? "primary" : undefined}
-    data-priority={homepage ? "secondary" : "primary"}
-    class:list={[homepage ? "border border-bronze text-bronze" : "bg-bronze text-ink glow-cta", "flex flex-col items-center justify-center gap-2 font-semibold rounded-md px-6 py-3 text-base hover:bg-hot hover:text-ink transition-colors w-full max-w-md mx-auto active:scale-[0.98] transition-transform"]}
-  >
-    {label} — {estimatedPrice(NET_PRICE)}{" "}
-    <span class="text-xs">Confirm code {DISCOUNT_CODE} at checkout</span>
-  </a>
+<div
+  data-referral-group
+  data-price-card={homepage ? undefined : "compact"}
+  data-sticky-cta
+  class:list={["sticky-bar", { visible }]}
+>
+  <div class="mx-auto flex w-full max-w-lg items-start gap-2">
+    <div class="min-w-0 flex-1 space-y-1">
+      <div class="text-center"><AffiliateDisclosure /></div>
+      <p class="text-center text-[11px] leading-snug text-sand-muted">
+        Research use only · affiliate link · code <span class="font-mono text-sand">{DISCOUNT_CODE}</span>
+      </p>
+      <a
+        href={affiliateUrl(source)}
+        rel="sponsored noopener"
+        target="_blank"
+        data-cta={Astro.url.pathname === "/protocol/" ? "primary" : undefined}
+        data-priority={homepage ? "secondary" : "primary"}
+        class:list={[homepage ? "border border-bronze text-bronze" : "bg-bronze text-ink glow-cta", "flex flex-col items-center justify-center gap-1 font-semibold rounded-md px-4 py-2.5 text-sm sm:text-base hover:bg-hot hover:text-ink transition-colors w-full active:scale-[0.98] transition-transform"]}
+      >
+        {label} — {estimatedPrice(NET_PRICE)}{" "}
+        <span class="text-xs font-normal">Confirm code {DISCOUNT_CODE} at checkout</span>
+      </a>
+    </div>
+    <button
+      type="button"
+      data-sticky-dismiss
+      class="shrink-0 rounded p-2 text-sand-muted hover:text-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-hot"
+      aria-label="Dismiss sticky offer"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
 </div>

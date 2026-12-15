@@ -1,6 +1,7 @@
 ---
 import CoaExample from "../components/CoaExample.astro";
 import CoaLimits from "../components/CoaLimits.astro";
+import DiagramImage from "../components/DiagramImage.astro";
 import MatchLotCallout from "../components/MatchLotCallout.astro";
 import ReviewDate from "../components/ReviewDate.astro";
 import LotBadge from "../components/viz/LotBadge.astro";
@@ -12,7 +13,7 @@ import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 const headline = "Testing & Certificate of Analysis";
 const title = "MT-2 COA and Melanotan II Testing Guide";
 const description = "MT-2 COA guide: match lot to vial, read Melanotan II testing fields (HPLC, MS, content), and see what a certificate cannot show. Research use only.";
-export const lastReviewed = "2026-12-14";
+export const lastReviewed = "2026-12-15";
 ---
 
 <Base article={headline} articleType="TechArticle" lastReviewed={lastReviewed} title={title} description={description} ogSlug="testing-and-coa">
@@ -24,6 +25,13 @@ export const lastReviewed = "2026-12-14";
   <div class="mt-4 max-w-xl">
     <MatchLotCallout />
   </div>
+  <figure class="mt-6 max-w-xl">
+    <DiagramImage
+      name="lot-match"
+      alt="Illustration of a vial label and certificate of analysis sharing the same example lot identifier EX-042."
+    />
+    <figcaption class="mt-2 text-sm text-sand-muted">Match the lot on the vial to the report before reading any result.</figcaption>
+  </figure>
 
   <SectionHeading title="Why Testing Matters" id="why" />
   <div class="text-sand-muted leading-relaxed space-y-4">

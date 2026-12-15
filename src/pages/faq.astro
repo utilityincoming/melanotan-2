@@ -4,19 +4,20 @@ import RelatedLinks from "../components/RelatedLinks.astro";
 import Base from "../layouts/Base.astro";
 import AeoFaqSection from "../components/AeoFaqSection.astro";
 import AffiliateCta from "../components/AffiliateCta.astro";
+import { faqPageNode } from "../lib/schema";
 import { faqItems } from "../content/faq";
 import { DISCOUNT_CODE, DISCOUNT_PCT, NET_PRICE } from "../config";
 
 const title = "Melanotan 2 FAQ: MT-2 Research, Testing and Safety Limits";
 const description = "Melanotan 2 FAQ covering MT-2 terminology, pigmentation research, vial pricing, Melanotan II testing and the limits of human safety data. Research use only.";
-export const lastReviewed = "2026-12-14";
+export const lastReviewed = "2026-12-15";
 ---
 
 <Base lastReviewed={lastReviewed}
   title={title}
   description={description}
   ogSlug="faq"
-
+  schema={[faqPageNode(faqItems)]}
 >
   <h1>Melanotan 2 FAQ</h1>
   <ReviewDate date={lastReviewed} />
@@ -37,7 +38,7 @@ export const lastReviewed = "2026-12-14";
     </nav>
   </details>
 
-  <AeoFaqSection title="All Questions" id="questions" items={faqItems} permalinks />
+  <AeoFaqSection title="All Questions" id="questions" items={faqItems} permalinks schema={false} />
   <p class="mt-4 text-sm"><a class="text-hot underline underline-offset-2" href="/about/#references">Find citations for the human studies</a></p>
 
   <div class="mt-12 flex justify-center">

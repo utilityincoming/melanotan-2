@@ -10,6 +10,7 @@ import Base from "../layouts/Base.astro";
 import PriceCard from "../components/PriceCard.astro";
 import LotBadge from "../components/viz/LotBadge.astro";
 import MatchLotCallout from "../components/MatchLotCallout.astro";
+import DiagramImage from "../components/DiagramImage.astro";
 import PhotoSlot from "../components/viz/PhotoSlot.astro";
 import StatBlock from "../components/viz/StatBlock.astro";
 import TrustBar from "../components/TrustBar.astro";
@@ -93,7 +94,7 @@ const homeFaq = overviewFaq.map(item => {
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT?.trim();
 const signupUrl = endpoint && URL.canParse(endpoint) && new URL(endpoint).protocol === "https:" ? endpoint : null;
 const expectation = "Expectation · practice, not trial data";
-export const lastReviewed = "2026-12-14";
+export const lastReviewed = "2026-12-15";
 ---
 
 <Base ogSlug="home" lastReviewed={lastReviewed}
@@ -120,6 +121,9 @@ export const lastReviewed = "2026-12-14";
       <CodeCopy code={DISCOUNT_CODE} price={money(NET_PRICE)} />
       <div class="mt-3">
         <AffiliateCta priority="secondary" source="hero" label={`Get the vial — ${estimatedPrice(NET_PRICE)}`} size="lg" class="w-full max-sm:px-2 max-md:py-2 shadow-[0_0_0_1px_rgba(208,138,62,0.35)]" />
+      </div>
+      <div class="mt-3 text-left">
+        <MatchLotCallout compact />
       </div>
       <p class="mt-4 text-sm text-sand-muted">Start here</p>
       <div class="flex flex-wrap items-center justify-center gap-x-5 text-sm md:justify-start">
@@ -148,6 +152,13 @@ export const lastReviewed = "2026-12-14";
 
   <p class="mt-3 text-sand-muted"><ClaimText id="mechanism" cite /> <a class="underline" href="/how-melanotan-2-works/">Follow the signal from MC1R to melanin</a>.</p>
   <p class="mb-5 text-sand-muted">Pigmentation rose in 2 of 3. <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`} target="_blank" rel="noopener">Dorr et al., 1996</a>.</p>
+  <figure class="mb-5">
+    <DiagramImage
+      name="mc1r-pathway"
+      alt="Simplified MC1R pathway: MT-2 signal at the cell surface, intracellular cAMP, then eumelanin pigment. Research schematic only."
+    />
+    <figcaption class="mt-2 text-sm text-sand-muted">MC1R focus · schematic overview. Details in the interactive diagram below.</figcaption>
+  </figure>
   <ReceptorSchematic />
 
   <div class="grid md:grid-cols-2 gap-5">
