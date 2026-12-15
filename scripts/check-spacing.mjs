@@ -17,7 +17,10 @@ const files = globSync("dist/**/*.html");
 if (!files.includes("dist/index.html")) throw new Error("Build the site before checking spacing.");
 for (const file of files) {
   const text = renderedText(parse(readFileSync(file, "utf8")));
-  for (const match of [...text.matchAll(/[a-z0-9]with\s|\dper\s|\d20%|[a-z]20%/gi), ...text.matchAll(sentenceJoin)]) {
+  for (const match of [
+    ...text.matchAll(/[a-z0-9]with\s|\dper\s|\d20%|[a-z]20%|\d\$|†\d/gi),
+    ...text.matchAll(sentenceJoin),
+  ]) {
     console.error(file, text.slice(match.index - 20, match.index + 24).trim());
     process.exitCode = 1;
   }

@@ -1,0 +1,29 @@
+---
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT?.trim();
+const signupUrl = endpoint && URL.canParse(endpoint) && new URL(endpoint).protocol === "https:" ? endpoint : null;
+---
+<form
+  action={signupUrl ?? undefined}
+  method="post"
+  class="card mt-5"
+  aria-labelledby="email-updates"
+>
+  <h3 id="email-updates">Email updates</h3>
+  <p>New batch reports and protocol updates. Monthly at most.</p>
+  <div class="mt-3 flex flex-wrap items-end gap-3">
+    <label class="min-w-0">Email address
+      <input
+        class="block w-full rounded border bg-ink p-3 text-sand disabled:opacity-50"
+        type="email"
+        name="email"
+        autocomplete="email"
+        required
+        disabled={!signupUrl}
+      />
+    </label>
+    <button class="rounded border border-bronze px-4 py-3 text-bronze disabled:opacity-50" type="submit" disabled={!signupUrl}>
+      Subscribe
+    </button>
+  </div>
+  {!signupUrl && <p class="mt-2 text-xs text-sand-muted">Subscription is unavailable until the form endpoint is configured.</p>}
+</form>
