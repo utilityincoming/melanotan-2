@@ -26,7 +26,6 @@ import CodeCopy from "../components/CodeCopy.astro";
 import OfferSteps from "../components/OfferSteps.astro";
 import EvidenceMap from "../components/EvidenceMap.astro";
 import ReviewDate from "../components/ReviewDate.astro";
-import { faqPageNode } from "../lib/schema";
 import { faqItems, overviewFaq, sexualDesireAnchor } from "../content/faq";
 import {
   DISCOUNT_PCT,
@@ -102,7 +101,6 @@ export const lastReviewed = "2026-12-15";
   title={title}
   description={description}
   about="Melanotan 2"
-  schema={[faqPageNode(homeFaq)]}
 >
   <!-- Hero -->
   <section id="vial" data-hero class="relative md:pr-[35%] pt-3 pb-6 max-md:text-center md:pt-10 md:pb-16 overflow-hidden">
