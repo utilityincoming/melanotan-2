@@ -14,3 +14,14 @@ const expected = cloudflare.trim().split(/\r?\n\s*\r?\n/).map((block) => {
   return { source: pattern.replaceAll("*", "(.*)"), headers };
 });
 assert.deepEqual(vercel.headers, expected, "Vercel and Cloudflare header rules differ");
+
+// Keep the duplicate-URL redirects in step between Cloudflare (_redirects) and Vercel.
+const cfRedirects = (await read("../public/_redirects")).trim().split(/\r?\n/).map((line) => {
+  const [source, destination, status] = line.trim().split(/\s+/);
+  return {
+    source: source.replace("/*/", "/:path+/"),
+    destination: destination.replace(":splat", ":path+"),
+    permanent: status === "301" || status === "308",
+  };
+});
+assert.deepEqual(vercel.redirects, cfRedirects, "Vercel and Cloudflare redirect rules differ");
