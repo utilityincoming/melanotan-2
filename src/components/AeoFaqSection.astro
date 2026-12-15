@@ -31,7 +31,7 @@ const schema = {
         <div data-answer class="mt-3 text-sand-muted text-sm leading-relaxed border-t hairline pt-3">
           <p>{item.answer}</p>
           {item.bullets && <ul class="ml-5 mt-2 list-disc">{item.bullets.map(line => <li>{line}</li>)}</ul>}
-          {item.table && <div class="mt-3 overflow-x-auto"><table aria-label={item.question} class="max-sm:block w-full text-left">
+          {item.table && <div class="mt-3 overflow-x-auto" tabindex="0" role="region" aria-label={item.question}><table aria-label={item.question} class="max-sm:block w-full text-left">
             <thead class="max-sm:sr-only"><tr>{item.table.headers.map(h => <th scope="col" class="p-2">{h}</th>)}</tr></thead>
             <tbody class="max-sm:block">{item.table.rows.map(([property, ...values]) => <tr class="border-t hairline max-sm:grid max-sm:gap-2 max-sm:py-3">
               <th scope="row" class="sm:p-2">{property}</th>
