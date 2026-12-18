@@ -248,6 +248,16 @@ thead th {
     display: flex;
   }
 }
+.nav-more summary::-webkit-details-marker {
+  display: none;
+}
+.nav-more summary:focus-visible {
+  outline: 2px solid var(--color-hot);
+  outline-offset: 3px;
+}
+.nav-more[open] summary svg {
+  transform: rotate(180deg);
+}
 .mobile-menu-btn {
   display: block;
 }

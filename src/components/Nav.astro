@@ -1,29 +1,27 @@
 ---
 import Logo from "./viz/Logo.astro";
-const groups = [
-  { title: "Research", links: [
-    { href: "/how-melanotan-2-works/", label: "How it works" },
-    { href: "/protocol/", label: "Protocol" },
-    { href: "/faq/", label: "FAQ" },
-  ] },
-  { title: "Comparison", links: [
-    { href: "/mt-1-vs-mt-2/", label: "MT-1 vs MT-2" },
-    { href: "/cost-per-dose/", label: "Cost" },
-  ] },
-  { title: "Safety & testing", links: [
-    { href: "/side-effects/", label: "Side effects" },
-    { href: "/testing-and-coa/", label: "Testing & COA" },
-  ] },
+const primary = [
+  { href: "/how-melanotan-2-works/", label: "How it works" },
+  { href: "/protocol/", label: "Protocol" },
+  { href: "/mt-1-vs-mt-2/", label: "MT-1 vs MT-2" },
+];
+const more = [
+  { href: "/side-effects/", label: "Side effects" },
+  { href: "/faq/", label: "FAQ" },
 ];
 const home = { href: "/", label: "Home" };
-const pages = [home, ...groups.flatMap(group => group.links)];
-const mobileGroups = [...groups, { title: "About this site", links: [
-  { href: "/about/", label: "About" },
-  { href: "/disclosure/", label: "Affiliate disclosure" },
-  { href: "/privacy/", label: "Privacy" },
-] }];
+const mobileGroups = [
+  { title: "Research", links: primary },
+  { title: "More", links: more },
+  { title: "About this site", links: [
+    { href: "/about/", label: "About" },
+    { href: "/disclosure/", label: "Affiliate disclosure" },
+    { href: "/privacy/", label: "Privacy" },
+  ] },
+];
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") + "/";
+const moreCurrent = more.some(p => p.href === currentPath);
 ---
 
 <nav class="w-full border-b hairline relative" aria-label="Main navigation">
@@ -33,8 +31,8 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") + "/";
     </a>
 
     <!-- Desktop links -->
-    <div class="nav-links items-center gap-3 lg:gap-5 text-sm">
-      {pages.map((p) => (
+    <div class="nav-links items-center gap-4 lg:gap-6 text-sm">
+      {primary.map((p) => (
         <a
           href={p.href}
           aria-current={currentPath === p.href ? "page" : undefined}
@@ -48,6 +46,31 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") + "/";
           {p.label}
         </a>
       ))}
+      <details class="nav-more relative">
+        <summary
+          class:list={[
+            "flex cursor-pointer list-none items-center gap-1 transition-colors hover:text-hot",
+            moreCurrent ? "text-hot font-medium" : "text-sand-muted",
+          ]}
+        >
+          More
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
+        </summary>
+        <div class="absolute right-0 top-full z-40 mt-3 w-44 rounded-md border hairline bg-ink-soft p-2 shadow-lg">
+          {more.map((p) => (
+            <a
+              href={p.href}
+              aria-current={currentPath === p.href ? "page" : undefined}
+              class:list={[
+                "block rounded-sm px-3 py-2 transition-colors hover:bg-ink hover:text-hot",
+                currentPath === p.href ? "text-hot" : "text-sand-muted",
+              ]}
+            >
+              {p.label}
+            </a>
+          ))}
+        </div>
+      </details>
     </div>
 
     <!-- Mobile hamburger -->

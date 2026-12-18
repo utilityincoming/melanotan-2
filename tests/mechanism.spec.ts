@@ -32,7 +32,7 @@ test("research navigation works by keyboard and offers onward reading", async ({
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     const dialog = page.getByRole("dialog", { name: "Navigation menu" });
     await expect(dialog.getByRole("button", { name: "Close menu" })).toBeFocused();
-    for (const name of ["Research", "Comparison", "Safety & testing", "About this site"]) {
+    for (const name of ["Research", "More", "About this site"]) {
       await expect(dialog.getByRole("group", { name })).toBeVisible();
     }
     await page.keyboard.press("Escape");
@@ -48,4 +48,30 @@ test("research navigation works by keyboard and offers onward reading", async ({
   await expect(links).toHaveCount(3);
   expect(await links.evaluateAll(items => items.map(item => item.getAttribute("href"))))
     .toEqual(["/side-effects/", "/mt-1-vs-mt-2/", "/faq/"]);
+});
+
+test("desktop More menu opens by keyboard and closes on Escape or outside click", async ({ page }) => {
+  test.skip(page.viewportSize()!.width < 768, "The More menu is desktop-only");
+  await page.goto("/protocol/");
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  const more = nav.locator(".nav-more");
+  const summary = more.locator("summary");
+  const sideEffects = more.getByRole("link", { name: "Side effects" });
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  await expect(sideEffects).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(sideEffects).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(sideEffects).toBeHidden();
+  await expect(summary).toBeFocused();
+  await summary.click();
+  await expect(sideEffects).toBeVisible();
+  await page.locator("main h1").click();
+  await expect(sideEffects).toBeHidden();
+  await summary.click();
+  await sideEffects.click();
+  await expect(page).toHaveURL(/\/side-effects\/$/);
+  await expect(more.locator('a[href="/side-effects/"]')).toHaveAttribute("aria-current", "page");
+  await expect(summary).toHaveClass(/text-hot/);
 });
