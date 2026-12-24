@@ -37,7 +37,8 @@ const schema = {
               <th scope="row" class="sm:p-2">{property}</th>
               {values.map((value, i) => <td class="sm:p-2">
                 <span aria-hidden="true" class="block text-xs text-hot sm:hidden">{item.table.headers[i + 1]}</span>
-                {value}
+                {" "}
+                <span>{value}</span>
               </td>)}
             </tr>)}</tbody>
           </table></div>}
