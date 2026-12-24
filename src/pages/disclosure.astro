@@ -1,7 +1,6 @@
 ---
 import { SITE_NAME } from "../config";
 import { REGULATORY } from "../content/claims";
-import ReviewDate from "../components/ReviewDate.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 
@@ -12,7 +11,6 @@ export const lastReviewed = "2026-12-24";
 
 <Base lastReviewed={lastReviewed} title={title} description={description} ogSlug="disclosure">
   <h1>Disclosure</h1>
-  <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg">Full transparency about how this site is funded.</p>
 
   <SectionHeading title="No supplier affiliate links" id="relationship" />

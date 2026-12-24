@@ -6,7 +6,6 @@ import {
   description,
   decisionSlots,
 } from "../content/mt1mt2";
-import ReviewDate from "../components/ReviewDate.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
@@ -41,7 +40,6 @@ export const lastReviewed = "2026-12-24";
 
 <Base article={headline} cites={["levine1991", "dorr2004", "dorr1996", "wessells1998", "sawyer1980", "wessells2000"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="mt-1-vs-mt-2">
   <h1>{headline}</h1>
-  <ReviewDate date={lastReviewed} />
 
   <section aria-labelledby="origin" class="mt-6 prose text-sand-muted max-w-2xl">
     <h2 id="origin" class="text-sand !text-xl">Both start as α-MSH</h2>
