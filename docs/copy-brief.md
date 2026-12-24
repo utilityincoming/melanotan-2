@@ -1,5 +1,9 @@
 # Copy Brief: melanotan-2.com
 
+## Audience
+
+Dedicated researchers who need identity, methods, measured findings, and explicit limits.
+
 ## Voice
 
 Dry, specific, lab-notebook. Short sentences. Admit downsides early. Never use:
@@ -9,6 +13,8 @@ Dry, specific, lab-notebook. Short sentences. Admit downsides early. Never use:
 - emoji
 - exclamation marks
 - marketing superlatives
+- consumer choice language ("what that means for you", "the crowd is not wrong")
+- lifestyle outcome language ("this is the part people photograph")
 
 Prefatory framing on every page: "Research Use Only. Melanotan 2 is not FDA approved,
 not a medicine, and not medical advice."
@@ -16,85 +22,69 @@ not a medicine, and not medical advice."
 ## Guidelines
 
 1. Every factual claim cites a published reference (Dorr 1996, Levine 1991, Dorr 2004,
-   Wessells 1998, Wessells 2000).
-2. All numbers (price, discount, dose, cost-per-dose) come from `src/config.ts` — never
-   hardcoded in copy.
-3. Every page has a sticky CTA and 3+ contextual inline links to the homepage.
-4. Subpages: 700–1,100 words. Home page: comprehensive, section-driven scroll.
-5. Admit limitations before the reader asks. Side effects page lists everything.
-   Limitations section is not buried.
+   Wessells 1998, Wessells 2000) or a named regulator decision.
+2. Keep trial findings, case reports, secondary sources, general technique, and
+   unverified practice in separate classes. A populated practice figure is not a verified result.
+3. Display the qualifier "common practice, not established by the cited trial" with each
+   practice figure.
+4. Concentration and portion figures are arithmetic. They are not a duration of use,
+   a shelf life, or a dosing recommendation.
+5. Price figures, if shown, come from `src/config.ts`, use the shared money helpers, and
+   are labeled as arithmetic examples. Do not invent a current supplier quote or an
+   unnamed discount.
+6. Admit limitations before the reader asks. Record missing evidence explicitly.
+7. No supplier checkout, affiliate destination, catalog price list, or buy CTA.
 
 ## Page Copy
 
 ### / (Home)
 
-Hero: Price-above-fold argument. Melanotan 2 10mg at net price with discount code.
-One-sentence value prop: synthetic α-MSH analogue studied in five peer-reviewed human
-trials. Broad melanocortin receptor agonism. Research use only.
+Hero: identity, regulatory status, and the 1996 pilot finding. Research use only.
+LOT PENDING remains visible when the batch lot is null.
 
-Sections (in order): RUO bar → nav → hero → price card → trust bar → mechanism →
-why 10mg → timeline → protocol → side effects → comparison → supplier quality →
-limitations → FAQ → final CTA → footer.
+Sections (in order): RUO bar → nav → hero → trust bar → evidence classes →
+mechanism → trial-window notes → portion arithmetic → research timeline →
+study methods → reported findings → MT-1 vs MT-2 → batch reports → limitations → FAQ.
 
 ### /protocol
 
-Own the "melanotan 2 dosage" and "melanotan 2 reconstitution" queries.
-
-Cover: reconstitution with bacteriostatic water, insulin syringe technique, loading
-phase (250–500 mcg daily, 2–4 weeks), maintenance phase (250–500 mcg, 2–3x/week),
-storage (lyophilized powder at -20°C, reconstituted at 2–8°C, use within 30 days).
-
-Source: Dorr 1996, Levine 1991.
+Lead with published pilot methods. Then concentration arithmetic labeled as a
+calculation. Practice figures stay in the typed registry, marked unverified, with
+the missing source named on `/figures/`. Storage and shelf life require
+formulation-specific evidence.
 
 ### /mt-1-vs-mt-2
 
-Comparison-intent page. High commercial value.
-
-Compare: receptor affinity (MC1R-selective vs broad MC1R/MC3R/MC4R/MC5R), tanning
-potency, erectile effect (none vs documented), appetite effect (minimal vs suppression),
-regulatory status (Scenesse EU/AU approved vs not approved), half-life, administration
-route, side effect profiles.
-
-Source: Dorr 1996, Wessells 1998, afamelanotide prescribing information.
+Compare structure, receptors, human studies, and authorization. Keep MT-1 and MT-2
+papers separate. Do not use market-share estimates, price comparisons, or a
+recommended peptide.
 
 ### /side-effects
 
-Kill the top objection with honesty. List every documented effect from clinical trials.
-Do not minimize. Frame mole darkening as expected pharmacology requiring monitoring.
-Frame erectile response as a clinical finding, not a feature.
-
-Dose-dependent nausea is the most common reason for discontinuation. The longest
-published human exposure is months, not years. Absence of long-term harm data is
-not evidence of safety.
+List documented effects from clinical trials and case reports. Keep denominators
+nearby. A case report cannot estimate frequency. Emergency guidance stays visible.
 
 ### /cost-per-dose
 
-Price-shopper capture. Calculator-style layout.
-
-Transparent: list price → discount → net price → cost per dose at standard (250 mcg)
-and alternative (500 mcg, 1 mg) dosing. Annualized cost at loading and maintenance
-cadences. Explicit that all numbers are computed from a single config source.
+Portion and concentration arithmetic for a 10 mg vial. Any currency figure is an
+example from config, not a checkout offer. Monthly examples are calculations, not
+a use schedule.
 
 ### /testing-and-coa
 
-Authority page. Explain why research peptides need third-party verification.
-
-HPLC, mass spectrometry, peptide content, residual solvents/TFA. What a legitimate
-COA contains. What to look for. Amino Club provides COAs for all products.
+Match lot to report. Distinguish HPLC purity, mass identity, and peptide content.
+A report for a different lot cannot establish the contents of this vial.
 
 ### /faq
 
-Long-tail capture. 11 questions: what is MT-2, legality, administration, dosing,
-side effects, UV requirement, vial longevity, peptide combinations, MT-1 vs MT-2,
-importance of third-party testing, mole/freckle effects.
-
-FAQPage schema.
+Answer identity, mechanism, regulation, trial limits, UV evidence, co-administration,
+batch testing, and mole observations. Product-format and portion questions stay
+labeled as arithmetic or unverified supply notes.
 
 ### Compliance pages
 
-/about, /disclosure, /privacy: E-E-A-T signals. Disclosure explains affiliate
-relationship. Privacy states no data collection. About states editorial independence
-and cites all five references.
+/about, /disclosure, /privacy: editorial independence, no current affiliate program,
+and the study references.
 
 ## Design Tokens
 

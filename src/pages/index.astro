@@ -3,8 +3,7 @@ import ClaimText from "../components/ClaimText.astro";
 import { claims } from "../content/claim-registry";
 import ProvenanceBlock from "../components/ProvenanceBlock.astro";
 import { sideEffectRows, uvStudy, erectionFinding } from "../content/study-findings";
-import { FORMAT_COST, REGULATORY, regulatoryRow, PMIDS } from "../content/claims";
-import { money } from "../lib/format";
+import { REGULATORY, regulatoryRow, PMIDS } from "../content/claims";
 import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
 import Base from "../layouts/Base.astro";
 import PriceCard from "../components/PriceCard.astro";
@@ -26,13 +25,7 @@ import EvidenceMap from "../components/EvidenceMap.astro";
 import ReviewDate from "../components/ReviewDate.astro";
 import { faqItems, overviewFaq, sexualDesireAnchor } from "../content/faq";
 import { expectationStages, stagesClosing } from "../content/stages";
-import {
-  NET_PRICE,
-  DISCOUNT_PCT,
-  DOSES_PER_VIAL,
-  DOSE_MCG,
-  COST_PER_DOSE,
-} from "../config";
+import { DOSES_PER_VIAL, DOSE_MCG } from "../config";
 
 const title = "Melanotan 2 Review: Studies, Limits, and Vial Checks";
 const description = "Melanotan 2 review of small human trials, case reports, and MT-2 COA limits. Research use only — not medical advice.";
@@ -74,8 +67,6 @@ const timingEvents = [
   },
 ];
 
-
-
 const comparisonRows = [
   { aspect: "Human study findings", mt1: claims.mt1Trial.text, mt2: "Erections occurred in 8 of 10 men in the crossover trial." },
   { ...regulatoryRow, mt2: "US regulator classifies MT-2 as an unapproved new drug." },
@@ -100,22 +91,21 @@ export const lastReviewed = "2026-12-24";
 >
   <!-- Hero -->
   <section id="vial" data-hero class="relative md:pr-[35%] pt-3 pb-6 max-md:text-center md:pt-10 md:pb-16 overflow-hidden">
-    <p class="kicker relative max-md:mb-1">Research review</p>
-    <h1 class="text-balance relative">Melanotan 2, 10 mg vial: what to expect</h1>
+    <p class="kicker relative max-md:mb-1">Research briefing</p>
+    <h1 class="text-balance relative">Melanotan 2, 10 mg vial: studies, limits, and batch checks</h1>
     <div class="mx-auto w-full max-w-[184px] mt-3 md:mt-0 md:max-w-[320px] md:absolute md:right-0 md:top-6 md:w-1/3">
       <PhotoSlot />
       <LotBadge />
     </div>
     <p class="mt-2 text-sand-muted text-base max-md:leading-snug md:mt-5 md:text-lg prose text-pretty max-md:mx-auto">
-      <ClaimText id="pilotPigment" />{" "}The 1996 pilot leaves the timing of the first visible change open.{" "}
+      <ClaimText id="structure" />{" "}
+      <ClaimText id="pilotDesign" />{" "}
+      <ClaimText id="pilotPigment" />{" "}
       <a class="underline" href={claims.pilotPigment.sourceHref} target="_blank" rel="noopener">Read the pilot on PubMed</a>.
     </p>
     <p class="mt-3 text-sm text-sand-muted">For research use only. {REGULATORY.mt2.status}.</p>
     <ReviewDate date={lastReviewed} />
     <div class="mt-3 max-w-md max-md:mx-auto">
-      <p class="text-left text-sm text-sand-muted">
-        Estimated vial price {money(NET_PRICE)} if a {DISCOUNT_PCT}% discount applies. This is a pricing example, not a checkout offer.
-      </p>
       <div class="mt-3 text-left">
         <MatchLotCallout compact />
       </div>
@@ -159,10 +149,10 @@ export const lastReviewed = "2026-12-24";
     <div class="card prose text-sand-muted text-sm leading-relaxed space-y-3">
       <h3 class="text-hot !text-base flex items-center gap-2">
         <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        MC1R &mdash; Tanning
+        MC1R and pigment production
       </h3>
       <p>
-        MC1R sits on the surface of pigment cells. When it fires, cAMP rises inside the cell and the machinery for eumelanin — the brown-black pigment — switches on. That is the whole of the tanning mechanism. It is also why MT-2 works at all, and why it does more than tan: the same molecule binds three other receptors.
+        MC1R sits on the surface of pigment cells. When it is activated, cAMP rises inside the cell and eumelanin production can increase. MT-2 also acts at other melanocortin receptors. A receptor profile describes where a compound acts. It does not predict the size of a colour change.
       </p>
     </div>
     <div class="card prose text-sand-muted text-sm leading-relaxed space-y-3">
@@ -177,11 +167,11 @@ export const lastReviewed = "2026-12-24";
     </div>
   </div>
   <p class="mt-4 text-sand-muted text-sm prose">
-    <ClaimText id="structure" cite /> <ClaimText id="receptorProfile" cite />
+    <ClaimText id="receptorProfile" cite />
   </p>
 
   <section aria-labelledby="changes" class="mt-8 card">
-    <SectionHeading title="What changes, and when?" id="changes" />
+    <SectionHeading title="When did the pilot measure pigmentation?" id="changes" />
     <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
     <dl class="grid gap-3 mt-3 sm:grid-cols-2">
       {expectationStages.map((stage) => (
@@ -195,21 +185,20 @@ export const lastReviewed = "2026-12-24";
   </section>
 
   <section aria-labelledby="offer" class="mt-8">
-    <SectionHeading title="Research vial price example" id="offer" subtitle="The figures below divide a 10 mg vial into nominal portions. Confirm any current supplier price separately." />
+    <SectionHeading title="Portion arithmetic" id="offer" subtitle="The figures below divide a 10 mg vial into nominal portions. They are calculations, not a use schedule." />
     <div class="mt-4">
       <PriceCard />
     </div>
   </section>
 
-  <!-- Why 10 mg -->
-  <SectionHeading title="Why 10 mg?" id="why-10mg" />
+  <SectionHeading title="How many portions does the label mass allow?" id="why-10mg" />
 
   <div class="grid sm:grid-cols-2 gap-layout mb-6">
-    <StatBlock value={DOSES_PER_VIAL} label="Doses per vial" detail={`at ${DOSE_MCG} mcg each`} />
-    <StatBlock value={money(COST_PER_DOSE)} label="Per dose" detail={`at net price ${money(NET_PRICE)}`} />
+    <StatBlock value={DOSES_PER_VIAL} label="Portions per vial" detail={`at ${DOSE_MCG} mcg each`} />
+    <StatBlock value="10 mg" label="Label mass" detail="10,000 mcg divided by the portion size" />
   </div>
   <p class="text-sand-muted text-sm prose">
-    The price example divides a 10 mg vial into {DOSES_PER_VIAL} doses of {DOSE_MCG} mcg.{FORMAT_COST.value === true && " Smaller formats cost more per milligram."}
+    The arithmetic example divides a 10 mg vial into {DOSES_PER_VIAL} portions of {DOSE_MCG} mcg. That calculation gives a portion count. It does not establish a duration of use or a shelf life.
   </p>
 
   <!-- Timeline -->
@@ -223,13 +212,13 @@ export const lastReviewed = "2026-12-24";
   <ProvenanceBlock />
   <p class="mt-4"><a class="underline" href="/protocol/#loading">Read the study methods and sources</a>.</p>
   <section aria-labelledby="questions" class="mt-8">
-    <SectionHeading title="Four questions you might have" id="questions" />
+    <SectionHeading title="Four questions the studies can answer" id="questions" />
     <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
     <dl class="grid gap-4 mt-3 sm:grid-cols-2">
-      <div class="card"><dt class="font-semibold">“Will I feel sick?”</dt><dd>Nausea was more frequent with MT-2 than placebo. How long it lasts is uncertain.</dd></div>
-      <div class="card"><dt class="font-semibold">“What if I see no change?”</dt><dd>The week 3 result was a group finding, not a deadline for visible change. The <a class="underline" href="#changes">pilot timeline</a> shows when researchers checked.</dd></div>
-      <div class="card"><dt class="font-semibold">“What does a batch report prove?”</dt><dd><ClaimText id="lotMatch" /> Match its lot number to the vial, then <a class="underline" href="/testing-and-coa/">check which tests the lab ran</a>. Human safety is a separate question.</dd></div>
-      <div class="card"><dt class="font-semibold">“What if a mole changes?”</dt><dd><ClaimText id="moleReferral" cite /> A <a class="underline" href="/side-effects/">published case report</a> describes skin changes after MT-2 exposure.</dd></div>
+      <div class="card"><dt class="font-semibold">What did the trials report about nausea?</dt><dd>Nausea was more frequent with MT-2 than placebo in a trial of 10 men. The crossover trial monitored participants for 6 hours.</dd></div>
+      <div class="card"><dt class="font-semibold">When was pigmentation assessed?</dt><dd>The week 3 result was a group finding in 2 of 3 volunteers. The <a class="underline" href="#changes">pilot timeline</a> shows the published 2-week dosing window and the week 3 check.</dd></div>
+      <div class="card"><dt class="font-semibold">What does a batch report prove?</dt><dd><ClaimText id="lotMatch" /> Match its lot number to the vial, then <a class="underline" href="/testing-and-coa/">check which tests the lab ran</a>. Human safety is a separate question.</dd></div>
+      <div class="card"><dt class="font-semibold">What if a mole changes?</dt><dd><ClaimText id="moleReferral" cite /> A <a class="underline" href="/side-effects/">published case report</a> describes skin changes after MT-2 exposure.</dd></div>
     </dl>
   </section>
 
@@ -242,16 +231,16 @@ export const lastReviewed = "2026-12-24";
     Sources: <a href="/side-effects/" class="text-hot underline underline-offset-2">MT-2 side effects and study sources</a>
   </p>
 
-  <a class="underline" href="#vial">Back to the vial</a>
+  <a class="underline" href="#vial">Back to the briefing</a>
 
   <!-- Comparison -->
   <SectionHeading title="MT-1 vs MT-2" id="comparison" subtitle="Two melanocortin peptides, different receptor profiles." />
   <ComparisonTable rows={comparisonRows} />
   <section aria-labelledby="readers" class="mt-8">
-    <SectionHeading title="Who this is for" id="readers" />
+    <SectionHeading title="Where to read next" id="readers" />
     <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
-    <p class="mt-3"><strong>If you’re comparing MT-2 vial prices,</strong> start with the <a class="underline" href="/cost-per-dose/">10 mg price breakdown</a>. The <a class="underline" href="#changes">week 3 assessment</a> describes the trial outcome. To check the amount of peptide measured for a particular lot, look for a separate content result on its <a class="underline" href="/testing-and-coa/#purity">batch report</a>.</p>
-    <p class="mt-3"><strong>If you are looking up afamelanotide,</strong> use the <a class="underline" href="/mt-1-vs-mt-2/">MT-1 comparison</a> to check which drug and indication each regulatory decision covers.</p>
+    <p class="mt-3"><strong>For portion arithmetic,</strong> use the <a class="underline" href="/cost-per-dose/">10 mg portion breakdown</a>. The <a class="underline" href="#changes">week 3 assessment</a> describes the trial outcome. To check the amount of peptide measured for a particular lot, look for a separate content result on its <a class="underline" href="/testing-and-coa/#purity">batch report</a>.</p>
+    <p class="mt-3"><strong>For afamelanotide,</strong> use the <a class="underline" href="/mt-1-vs-mt-2/">MT-1 comparison</a> to check which drug and indication each regulatory decision covers.</p>
   </section>
   <KitBlock />
   <DecisionRouter />
@@ -260,7 +249,7 @@ export const lastReviewed = "2026-12-24";
   </p>
 
   <!-- Supplier Quality -->
-  <SectionHeading title="Supplier Quality & Testing" id="quality" />
+  <SectionHeading title="Batch reports and analytical checks" id="quality" />
   <div class="mb-4 max-w-xl">
     <MatchLotCallout />
   </div>
@@ -289,7 +278,7 @@ export const lastReviewed = "2026-12-24";
   </p>
 
   <!-- Limitations -->
-  <SectionHeading title="What it won't do" id="limitations" />
+  <SectionHeading title="What the evidence does not establish" id="limitations" />
 
   <div class="space-y-3">
     <div class="warning-card prose text-sand-muted text-sm">
@@ -314,7 +303,7 @@ export const lastReviewed = "2026-12-24";
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">MT-2 lacks US marketing authorization.</strong>
-      <span class="block mt-0.5">Sold for research purposes only. Nothing on this site is medical advice.</span>
+      <span class="block mt-0.5">Described for research use only. Nothing on this site is medical advice.</span>
     </div>
   </div>
 
@@ -329,10 +318,10 @@ export const lastReviewed = "2026-12-24";
       <div>
         <h2 id="vial-listing" class="text-sand">Melanotan 2, 10 mg research vial</h2>
         <p class="mt-3 text-sand-muted">
-          Estimated <strong class="text-sand">{money(NET_PRICE)}</strong> if a {DISCOUNT_PCT}% discount applies.
+          Match the lot on the vial to its batch report before reading any analytical result.
           Research use only.
         </p>
-        <p class="mt-3 text-sm"><a class="underline" href="/cost-per-dose/">See the cost-per-dose arithmetic</a></p>
+        <p class="mt-3 text-sm"><a class="underline" href="/cost-per-dose/">See the portion arithmetic</a></p>
       </div>
       <div>
         <a href="/testing-and-coa/" class="inline-flex w-full min-h-11 items-center justify-center rounded-md border-2 border-bronze px-5 py-2.5 text-base font-semibold text-bronze hover:bg-bronze hover:text-ink">Read a batch report</a>

@@ -1,6 +1,6 @@
 # Melanotan-2.com
 
-A reference to Melanotan 2 research. Readers can follow published studies, interpret batch reports, and compare pricing assumptions. The disclosure page explains that the site currently has no supplier affiliate links.
+A reference to Melanotan 2 research. Readers can follow published studies, interpret batch reports, and check portion arithmetic. The disclosure page explains that the site currently has no supplier affiliate links.
 
 ## Run locally
 

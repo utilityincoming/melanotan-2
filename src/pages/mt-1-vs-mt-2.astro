@@ -4,18 +4,13 @@ import {
   headline,
   title,
   description,
-  marketSharePct,
-  marketReasons,
   decisionSlots,
-  mt1CatalogPrice,
 } from "../content/mt1mt2";
 import ReviewDate from "../components/ReviewDate.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
 import PeptideStructure from "../components/viz/PeptideStructure.astro";
-import { NET_PRICE } from "../config";
-import { estimatedPrice } from "../lib/format";
 
 const studyGroups = [
   {
@@ -41,10 +36,6 @@ const comparisonRows = [
   regulatoryRow,
 ];
 
-function priceLabel(amount: number | null): string {
-  return amount == null ? "See current price" : estimatedPrice(amount);
-}
-
 export const lastReviewed = "2026-12-24";
 ---
 
@@ -52,62 +43,49 @@ export const lastReviewed = "2026-12-24";
   <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
 
-  <!-- 1. Shared origin -->
   <section aria-labelledby="origin" class="mt-6 prose text-sand-muted max-w-2xl">
     <h2 id="origin" class="text-sand !text-xl">Both start as α-MSH</h2>
     <p>
-      Both peptides are edits of α-MSH, the hormone your pituitary releases when you tan. One receptor, one pigment, one hormone. Everything below is a difference in how far the engineering went.
+      Both peptides are analogues of α-MSH. The comparison below covers structure, receptor activity, published human studies, and regulatory status.
     </p>
   </section>
   <PeptideStructure />
 
-  <!-- 2. MT-1 breakthrough -->
   <section aria-labelledby="mt1-breakthrough" class="mt-8 prose text-sand-muted max-w-2xl">
-    <h2 id="mt1-breakthrough" class="text-sand !text-xl">MT-1 was the breakthrough</h2>
-    <p>
-      Afamelanotide works. It was engineered to, by hand, in a lab, and it beat the native hormone by an order of magnitude in a frog-skin assay before anyone put it in a person.
-    </p>
+    <h2 id="mt1-breakthrough" class="text-sand !text-xl">MT-1 analogue synthesis</h2>
     <p>
       In 1980 Sawyer's group substituted a norleucine at position 4 and a D-phenylalanine at position 7 of α-MSH.
-      The result survived breakdown long enough to matter and was markedly more potent than the native hormone in a frog-skin assay.
+      The resulting analogue was markedly more potent than the native hormone in a frog-skin assay.
       {" "}<a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.sawyer1980}/`} target="_blank" rel="noopener">Sawyer et al., 1980</a>.
-      That molecule became afamelanotide. It is not the mild option — it is the one that proved the concept.
+      That molecule became afamelanotide.
     </p>
   </section>
 
-  <!-- 3. Mechanical limit -->
   <section aria-labelledby="mt1-limit" class="mt-8 prose text-sand-muted max-w-2xl">
-    <h2 id="mt1-limit" class="text-sand !text-xl">The limitation was mechanical</h2>
+    <h2 id="mt1-limit" class="text-sand !text-xl">Marketed MT-1 administration</h2>
     <p>
-      Thirteen residues, a linear chain. Enzymes still get at it.
-      It clears in around half an hour <span class="text-xs uppercase tracking-wide text-sand-muted">(practice)</span>.
-      That is why the marketed form is a subcutaneous implant, not an injection, and why it is dosed by a clinician.
-      The implant used for adults with erythropoietic protoporphyria ({REGULATORY.afamelanotide.indication}) contains afamelanotide
-      ({REGULATORY.afamelanotide.brand}).
+      Afamelanotide is a linear 13-residue peptide.
+      The marketed form used for adults with erythropoietic protoporphyria ({REGULATORY.afamelanotide.indication}) is a subcutaneous implant containing afamelanotide
+      ({REGULATORY.afamelanotide.brand}), dosed by a clinician.
+      A half-life figure for research-market MT-1 is not established on this page.
     </p>
   </section>
 
-  <!-- 4. Truncation → MT-2 -->
   <section aria-labelledby="mt2-truncation" class="mt-8 prose text-sand-muted max-w-2xl">
-    <h2 id="mt2-truncation" class="text-sand !text-xl">Then the truncation</h2>
+    <h2 id="mt2-truncation" class="text-sand !text-xl">MT-2 structure</h2>
     <p>
-      Cut the chain to seven residues and staple a lactam ring between the aspartate and lysine side chains.
-      The ring locks the shape, resists proteolysis, and drives receptor affinity up by orders of magnitude
-      <span class="text-xs uppercase tracking-wide text-sand-muted">(practice)</span>.
-      That is MT-2. The same idea, pushed to its limit — which is where the word superpotent comes from:
-      a short cyclic chain that stays bound long enough to matter.
+      MT-2 is a seven-residue cyclic peptide. A lactam ring joins the aspartate and lysine side chains.
+      Receptor-affinity comparisons with α-MSH require a named assay. This page does not quote an unsourced potency multiple.
     </p>
   </section>
 
-  <!-- 5. Selectivity cost + table -->
   <section aria-labelledby="selectivity" class="mt-8">
     <div class="prose text-sand-muted max-w-2xl">
-      <h2 id="selectivity" class="text-sand !text-xl">The cost of that potency is selectivity</h2>
+      <h2 id="selectivity" class="text-sand !text-xl">Receptor selectivity</h2>
       <p>
         MT-1 binds MC1R. MT-2 binds MC1R, MC3R, MC4R and MC5R.
         {" "}<a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.wessells2000}/`} target="_blank" rel="noopener">Wessells et al., 2000</a>.
-        The extra receptors are not a defect — they are the appetite suppression and the erectile response.
-        They are also the nausea and the flushing. One receptor is a narrow tool. Four receptors is a broad one, and you get all of it.
+        A receptor profile describes where a compound acts. It cannot tell a reader how much pigmentation to expect or how often a person will experience a side effect.
       </p>
       <p>
         <a class="underline" href="/how-melanotan-2-works/#comparison">Compare MT-1 and MT-2 receptor activity</a> in the mechanism guide.
@@ -118,44 +96,27 @@ export const lastReviewed = "2026-12-24";
     </div>
   </section>
 
-  <!-- 6. Market fact -->
-  <section aria-labelledby="market" class="mt-8 prose text-sand-muted max-w-2xl">
-    <h2 id="market" class="text-sand !text-xl">The honest market fact</h2>
-    <p>
-      Of the two, essentially the whole research-peptide market is MT-2 — on the order of {marketSharePct}%
-      <span class="ml-1 text-xs uppercase tracking-wide text-sand-muted">estimate</span>.
-      MT-1 is the drug with marketing authorization and the commercial afterthought.
-    </p>
-    <p>Three reasons the gap exists:</p>
-    <ol class="list-decimal pl-5">
-      {marketReasons.map((reason) => <li>{reason}</li>)}
-    </ol>
-  </section>
-
-  <!-- 7. What that means -->
   <section aria-labelledby="means" class="mt-8 prose text-sand-muted max-w-2xl">
-    <h2 id="means" class="text-sand !text-xl">What that means for you</h2>
+    <h2 id="means" class="text-sand !text-xl">What the comparison can support</h2>
     <p>
-      For a researcher wanting pigment and willing to manage a rough first week, MT-2 is the more common choice and the crowd is not wrong.
-      MT-1 is the choice when the off-target effects are the problem rather than the point, or when marketing authorization matters more than price or convenience.
+      Afamelanotide is marketed as {REGULATORY.afamelanotide.brand} for adults with erythropoietic protoporphyria.
+      MT-2: {REGULATORY.mt2.status}.
+      The published human studies measured different endpoints in different groups. They did not compare the two peptides in one trial.
     </p>
   </section>
 
-  <!-- 8. Decision cards -->
   <section aria-labelledby="decide" class="mt-10">
-    <SectionHeading title="Continue with either peptide" id="decide" subtitle="Both paths stay open. MT-2 leads because that is the more common listing." />
+    <SectionHeading title="Continue with either peptide" id="decide" subtitle="Each path opens the methods or origin notes for that compound." />
     <div class="mt-4 grid gap-4 sm:grid-cols-2">
       {decisionSlots.map((slot) => {
         const isMt2 = slot === "router-mt2";
-        const amount = isMt2 ? NET_PRICE : mt1CatalogPrice;
         return (
           <a
             class="card block border-bronze/30 hover:border-bronze transition-colors"
             href={isMt2 ? "/protocol/" : "#origin"}
           >
-            <p class="text-xs uppercase tracking-wider text-sand-muted">{isMt2 ? "Leads" : "Alternative"}</p>
+            <p class="text-xs uppercase tracking-wider text-sand-muted">{isMt2 ? "MT-2" : "MT-1"}</p>
             <h3 class="mt-1 text-sand">{isMt2 ? "Melanotan 2" : "Melanotan 1"}</h3>
-            <p class="mt-2 text-hot font-semibold">{priceLabel(amount)}</p>
             <p class="mt-1 text-sm text-sand-muted underline underline-offset-2">
               {isMt2 ? "Read the MT-2 study methods" : "Read the shared α-MSH origin"}
             </p>
@@ -186,7 +147,7 @@ export const lastReviewed = "2026-12-24";
       <div>
         <h3 class="text-hot !text-base">Safety data</h3>
         <p class="mt-1">
-          The <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`} target="_blank" rel="noopener">MT-2 pilot</a>
+          The <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`} target="_blank" rel="noopener">MT-2 pilot</a>{" "}
           followed a small group over a short period. It cannot quantify long-term risk.
           See the <a class="underline" href="/side-effects/">findings and limits of the safety evidence</a>.
         </p>
@@ -195,7 +156,7 @@ export const lastReviewed = "2026-12-24";
         <h3 class="text-hot !text-base">What did the human studies measure?</h3>
         <p class="mt-1">
           The <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr2004}/`} target="_blank" rel="noopener">2004 pigmentation study</a> examined MT-1 with UV exposure.
-          For erectile response, the <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.wessells1998}/`} target="_blank" rel="noopener">Wessells crossover trial</a>
+          For erectile response, the <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.wessells1998}/`} target="_blank" rel="noopener">Wessells crossover trial</a>{" "}
           studied MT-2 in men with psychogenic erectile dysfunction. It did not compare the two peptides.
         </p>
       </div>

@@ -9,8 +9,8 @@ const slots = [
   ['href="/testing-and-coa/"', "Read a batch report"],
   ['href="/protocol/"', "Study methods"],
   ['href="/side-effects/"', "Trial findings"],
-  ['href="#vial"', "Back to the vial"],
-  ['href="/cost-per-dose/"', "See the cost breakdown"],
+  ['href="#vial"', "Back to the briefing"],
+  ['href="/cost-per-dose/"', "See the portion arithmetic"],
   ['href="/mt-1-vs-mt-2/"', "Melanotan I (MT-1) comparison"],
 ];
 const labels = slots.map(([href, expected]) => {
@@ -19,7 +19,7 @@ const labels = slots.map(([href, expected]) => {
 });
 const hero = html.match(/<section\b[^>]*\bdata-hero\b[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
 const checks = {
-  headline: text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "") === "Melanotan 2, 10 mg vial: what to expect",
+  headline: text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "") === "Melanotan 2, 10 mg vial: studies, limits, and batch checks",
   intro: !home.includes("Explore the research behind"),
   comparison: html.includes('href="/protocol/"') && html.includes("Melanotan II (MT-2) study methods") &&
     html.includes('href="/mt-1-vs-mt-2/"') && html.includes("Melanotan I (MT-1) comparison"),
