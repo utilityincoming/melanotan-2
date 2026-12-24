@@ -33,7 +33,7 @@ const pages: Record<string, { title: string; subtitle: string }> = {
   },
   default: {
     title: SITE_NAME,
-    subtitle: "Research-grade peptide data. No hype.",
+    subtitle: "Studies, limits, and batch checks",
   },
   "how-melanotan-2-works": {
     title: "How Melanotan 2 works",
@@ -57,7 +57,7 @@ const pages: Record<string, { title: string; subtitle: string }> = {
   },
   "cost-per-dose": {
     title: "Melanotan 2 Portion Arithmetic",
-    subtitle: "Label mass, portion size, and example calculations",
+    subtitle: "Label mass, portion size, and portion counts",
   },
   "testing-and-coa": {
     title: "Testing & Certificate of Analysis",

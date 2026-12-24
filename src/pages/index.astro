@@ -6,7 +6,6 @@ import { sideEffectRows, uvStudy, erectionFinding } from "../content/study-findi
 import { REGULATORY, regulatoryRow, PMIDS } from "../content/claims";
 import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
 import Base from "../layouts/Base.astro";
-import PriceCard from "../components/PriceCard.astro";
 import LotBadge from "../components/viz/LotBadge.astro";
 import MatchLotCallout from "../components/MatchLotCallout.astro";
 import DiagramImage from "../components/DiagramImage.astro";
@@ -184,13 +183,6 @@ export const lastReviewed = "2026-12-24";
     <p class="mt-3 text-sm">{stagesClosing}</p>
   </section>
 
-  <section aria-labelledby="offer" class="mt-8">
-    <SectionHeading title="Portion arithmetic" id="offer" subtitle="The figures below divide a 10 mg vial into nominal portions. They are calculations, not a use schedule." />
-    <div class="mt-4">
-      <PriceCard />
-    </div>
-  </section>
-
   <SectionHeading title="How many portions does the label mass allow?" id="why-10mg" />
 
   <div class="grid sm:grid-cols-2 gap-layout mb-6">
@@ -199,6 +191,7 @@ export const lastReviewed = "2026-12-24";
   </div>
   <p class="text-sand-muted text-sm prose">
     The arithmetic example divides a 10 mg vial into {DOSES_PER_VIAL} portions of {DOSE_MCG} mcg. That calculation gives a portion count. It does not establish a duration of use or a shelf life.
+    {" "}<a class="underline" href="/cost-per-dose/">See the portion arithmetic</a>.
   </p>
 
   <!-- Timeline -->
@@ -316,15 +309,19 @@ export const lastReviewed = "2026-12-24";
   <section aria-labelledby="vial-listing" class="card mt-section border-bronze/30">
     <div class="grid items-start gap-6 md:grid-cols-2 md:gap-10">
       <div>
-        <h2 id="vial-listing" class="text-sand">Melanotan 2, 10 mg research vial</h2>
+        <h2 id="vial-listing" class="text-sand">Match the lot before reading a result</h2>
         <p class="mt-3 text-sand-muted">
-          Match the lot on the vial to its batch report before reading any analytical result.
+          A batch report applies only when its lot identifier matches the vial.
           Research use only.
         </p>
-        <p class="mt-3 text-sm"><a class="underline" href="/cost-per-dose/">See the portion arithmetic</a></p>
       </div>
       <div>
-        <a href="/testing-and-coa/" class="inline-flex w-full min-h-11 items-center justify-center rounded-md border-2 border-bronze px-5 py-2.5 text-base font-semibold text-bronze hover:bg-bronze hover:text-ink">Read a batch report</a>
+        <a
+          href="/testing-and-coa/"
+          data-priority="primary"
+          data-cta="primary"
+          class="inline-flex w-full min-h-11 items-center justify-center rounded-md border-2 border-bronze px-5 py-2.5 text-base font-semibold text-bronze hover:bg-bronze hover:text-ink"
+        >Read a batch report</a>
       </div>
     </div>
   </section>

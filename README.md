@@ -12,7 +12,7 @@ Use Node 22.23.4 or later (CI uses Node 24). Run `npm ci` to install from the lo
 | `npm run build` | Run the prebuild checks and generate the static site in `dist/`. |
 | `npm run preview` | Serve the built site locally. |
 | `npm run astro -- --help` | Show the Astro CLI commands. |
-| `npm run check:claims` | Check regulatory and currency literals and the consistency of reference keys and PMIDs. |
+| `npm run check:claims` | Check regulatory literals and the consistency of reference keys and PMIDs. |
 | `npm run check:claims2` | After building, validate the registry and rendered markers and probe each distinct verified citation. |
 | `npm run check:claim-fixtures` | Exercise schema, marker and citation failure paths locally. |
 | `npm run check:invariants` | After building, run Chromium against the static pages at 320 and 1440 px. Install Chromium once with `npx playwright install chromium`. |

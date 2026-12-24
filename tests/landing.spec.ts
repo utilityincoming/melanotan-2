@@ -54,7 +54,15 @@ test("homepage one primary CTA", async ({ page }) => {
   await page.goto("/");
   const primary = page.locator('[data-cta="primary"]');
   expect(await primary.count()).toBe(1);
-  await expect(page.locator('[data-price-card] a[data-cta="primary"]')).toBeVisible();
+  await expect(page.locator('a[data-cta="primary"][href="/testing-and-coa/"]')).toBeVisible();
+  expect(await page.locator("[data-price-card]").count()).toBe(0);
+});
+
+test("public pages show no currency figures", async ({ page }) => {
+  for (const route of ["/", "/cost-per-dose/", "/protocol/", "/disclosure/"]) {
+    await page.goto(route);
+    expect((await page.locator("body").innerText()).match(/\$\s*\d/)).toBeNull();
+  }
 });
 
 test("hero shows the vial", async ({ page }) => {

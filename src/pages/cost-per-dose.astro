@@ -1,22 +1,14 @@
 ---
-import { money, doseCost } from "../lib/format";
-import DoseScale from "../components/viz/DoseScale.astro";
 import ReviewDate from "../components/ReviewDate.astro";
 import RelatedLinks from "../components/RelatedLinks.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import {
-  PRICE_LIST,
-  DOSES_PER_VIAL,
-  DOSE_MCG,
-} from "../config";
+import { DOSES_PER_VIAL, DOSE_MCG } from "../config";
 
 const headline = "Melanotan 2 Portion Arithmetic";
 const title = "Melanotan 2 Portion Arithmetic for a 10 mg Research Vial";
-const description = "See how vial size and portion size convert a 10 mg Melanotan 2 research vial into nominal portions. Currency figures are arithmetic examples, not a checkout offer.";
+const description = "See how labeled mass and portion size convert a 10 mg Melanotan 2 research vial into nominal portions. These figures are calculations, not a dosing schedule.";
 
-const exampleCostPerPortion = Math.round((PRICE_LIST / DOSES_PER_VIAL) * 100) / 100;
-const monthlyExampleDoses = 12;
 const vialMcg = DOSES_PER_VIAL * DOSE_MCG;
 const comparisons = [250, 500, 1000].map(mcg => ({
   label: mcg === 1000 ? "1000 mcg (1 mg)" : `${mcg} mcg`,
@@ -29,39 +21,39 @@ export const lastReviewed = "2026-12-24";
   <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg max-w-2xl">
-    Research use only. These figures are calculations from labeled mass and an example vial price. They are not a dosing schedule or a current supplier quote.
+    Research use only. These figures divide the labeled mass of a 10 mg vial. They are calculations, not a dosing schedule, a duration of use, or a shelf life.
   </p>
 
   <SectionHeading title="The Numbers" id="numbers" />
   <p class="mb-4 text-sand-muted">
-    The examples below use an example vial figure of {money(PRICE_LIST)}. Confirm any current supplier price separately.
+    The examples below start from the {vialMcg / 1000} mg stated on the vial label. A batch report is required to check the measured peptide content of a particular lot.
   </p>
   <div class="grid gap-4 sm:grid-cols-2">
     <div class="card">
-      <p class="text-sand-muted text-xs uppercase tracking-wider">Example vial figure</p>
-      <p class="text-2xl font-[Fraunces] text-sand mt-1">{money(PRICE_LIST)}</p>
-      <p class="text-sand-muted text-xs mt-0.5">10 mg lyophilized vial · not a current quote</p>
-    </div>
-    <div class="card">
       <p class="text-sand-muted text-xs uppercase tracking-wider">Label mass</p>
       <p class="text-2xl font-[Fraunces] text-sand mt-1">{vialMcg / 1000} mg</p>
-      <p class="text-sand-muted text-xs mt-0.5">10,000 mcg stated on the vial label</p>
+      <p class="text-sand-muted text-xs mt-0.5">{vialMcg.toLocaleString("en-US")} mcg stated on the vial label</p>
+    </div>
+    <div class="card">
+      <p class="text-sand-muted text-xs uppercase tracking-wider">Example portion size</p>
+      <p class="text-2xl font-[Fraunces] text-sand mt-1">{DOSE_MCG} mcg</p>
+      <p class="text-sand-muted text-xs mt-0.5">Nominal portion used in the arithmetic</p>
     </div>
     <div class="card">
       <p class="text-sand-muted text-xs uppercase tracking-wider">Portions per vial ({DOSE_MCG} mcg)</p>
       <p class="text-2xl font-[Fraunces] text-sand mt-1">{DOSES_PER_VIAL}</p>
-      <p class="text-sand-muted text-xs mt-0.5">10,000 mcg / {DOSE_MCG} mcg</p>
+      <p class="text-sand-muted text-xs mt-0.5">{vialMcg.toLocaleString("en-US")} mcg / {DOSE_MCG} mcg</p>
       <a class="inline-block mt-2 text-sm underline" href="/faq/#how-long-does-a-vial-last">How long does a vial last?</a>
     </div>
     <div class="card">
-      <p class="text-sand-muted text-xs uppercase tracking-wider">Example cost per {DOSE_MCG} mcg portion</p>
-      <p class="text-2xl font-[Fraunces] text-hot mt-1">{doseCost(PRICE_LIST, DOSES_PER_VIAL)}</p>
-      <p class="text-sand-muted text-xs mt-0.5">{money(PRICE_LIST)} &divide; {DOSES_PER_VIAL}</p>
+      <p class="text-sand-muted text-xs uppercase tracking-wider">Mass check</p>
+      <p class="text-2xl font-[Fraunces] text-hot mt-1">{DOSES_PER_VIAL} × {DOSE_MCG} mcg</p>
+      <p class="text-sand-muted text-xs mt-0.5">Equals the {vialMcg / 1000} mg label mass</p>
     </div>
   </div>
 
   <p class="mt-4 text-sm text-sand-muted">
-    This estimate uses the {vialMcg / 1000} mg stated on the vial label.{" "}
+    This calculation uses the {vialMcg / 1000} mg stated on the vial label.{" "}
     <a class="underline" href="/testing-and-coa/#purity">How to check peptide content on a batch report</a>.
   </p>
 
@@ -71,7 +63,6 @@ export const lastReviewed = "2026-12-24";
       <thead class="border-b hairline">
         <tr>
           <th class="py-3 pr-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Portion size</th>
-          <th class="py-3 px-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Example cost per portion</th>
           <th class="py-3 pl-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Portions per vial</th>
         </tr>
       </thead>
@@ -79,23 +70,15 @@ export const lastReviewed = "2026-12-24";
         {comparisons.map((c) => (
           <tr class="border-b hairline">
             <td class="py-3 pr-4 text-sand font-medium">{c.label}</td>
-            <td class="py-3 px-4 text-hot font-semibold">{doseCost(PRICE_LIST, c.doses)}</td>
-            <td class="py-3 pl-4">{c.doses}</td>
+            <td class="py-3 pl-4 text-hot font-semibold">{c.doses}</td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
-
-  <SectionHeading title="Worked monthly examples" id="compare" />
-  <DoseScale total={DOSES_PER_VIAL} consumed={Math.min(monthlyExampleDoses, DOSES_PER_VIAL)} />
-  <div class="text-sand-muted leading-relaxed space-y-3">
-    <p>
-      At {money(exampleCostPerPortion)} per {DOSE_MCG} mcg portion, a month with {monthlyExampleDoses} portions costs{" "}
-      {money(exampleCostPerPortion * monthlyExampleDoses)}. A month with 30 portions costs {money(exampleCostPerPortion * 30)}.
-      These are budgeting examples. They do not establish a use schedule.
-    </p>
-  </div>
+  <p class="mt-3 text-sm text-sand-muted">
+    Each row divides {vialMcg.toLocaleString("en-US")} mcg by the portion size. The quotient is a portion count. It does not establish a use schedule.
+  </p>
 
   <RelatedLinks links={[
     { href: "/protocol/", label: "Research protocols" },

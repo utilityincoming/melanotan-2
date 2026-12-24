@@ -29,11 +29,8 @@ not a medicine, and not medical advice."
    practice figure.
 4. Concentration and portion figures are arithmetic. They are not a duration of use,
    a shelf life, or a dosing recommendation.
-5. Price figures, if shown, come from `src/config.ts`, use the shared money helpers, and
-   are labeled as arithmetic examples. Do not invent a current supplier quote or an
-   unnamed discount.
-6. Admit limitations before the reader asks. Record missing evidence explicitly.
-7. No supplier checkout, affiliate destination, catalog price list, or buy CTA.
+5. Admit limitations before the reader asks. Record missing evidence explicitly.
+6. No supplier checkout, affiliate destination, catalog price list, currency figure, or buy CTA.
 
 ## Page Copy
 
@@ -66,9 +63,8 @@ nearby. A case report cannot estimate frequency. Emergency guidance stays visibl
 
 ### /cost-per-dose
 
-Portion and concentration arithmetic for a 10 mg vial. Any currency figure is an
-example from config, not a checkout offer. Monthly examples are calculations, not
-a use schedule.
+Portion and concentration arithmetic for a 10 mg vial. Figures come from labeled
+mass and example portion sizes. They are calculations, not a use schedule.
 
 ### /testing-and-coa
 
