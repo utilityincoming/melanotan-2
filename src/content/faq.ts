@@ -77,7 +77,7 @@ export const faqItems: FaqItem[] = [
     id: "how-is-melanotan-2-administered",
     question: "How is Melanotan 2 administered?",
     answer:
-      "MT-2 is typically supplied as a lyophilized powder requiring reconstitution with bacteriostatic water. It is administered via subcutaneous injection. Vials commonly contain 10 mg of peptide, reconstituted to a concentration allowing for measured microgram dosing.",
+      "The 1996 MT-2 pilot used subcutaneous administration. Research-market vials are often described as lyophilized powder that requires reconstitution. Product-specific diluent, volume, and appearance criteria come from the vial label. A 10 mg label mass is a starting figure for concentration arithmetic. It is not a verified content result.",
   },
   {
     id: "do-the-published-studies-establish-a-dosing-schedule-for-mt-2",
@@ -95,7 +95,7 @@ export const faqItems: FaqItem[] = [
     id: "how-long-does-a-vial-last",
     question: "How long does a vial last?",
     answer:
-      `No duration of use is established for a vial. The price example divides a 10 mg vial into ${DOSES_PER_VIAL} portions of ${DOSE_MCG} mcg. That calculation gives a portion count. It does not establish a duration of use or a shelf life.`,
+      `No duration of use is established for a vial. The arithmetic example divides a 10 mg vial into ${DOSES_PER_VIAL} portions of ${DOSE_MCG} mcg. That calculation gives a portion count. It does not establish a duration of use or a shelf life.`,
   },
   {
     id: "can-melanotan-2-be-used-with-other-peptides",

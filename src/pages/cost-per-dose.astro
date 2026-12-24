@@ -1,6 +1,5 @@
 ---
-import { FORMAT_COST } from "../content/claims";
-import { money, doseCost, perMonth } from "../lib/format";
+import { money, doseCost } from "../lib/format";
 import DoseScale from "../components/viz/DoseScale.astro";
 import ReviewDate from "../components/ReviewDate.astro";
 import RelatedLinks from "../components/RelatedLinks.astro";
@@ -8,17 +7,15 @@ import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import {
   PRICE_LIST,
-  DISCOUNT_PCT,
-  NET_PRICE,
   DOSES_PER_VIAL,
   DOSE_MCG,
-  COST_PER_DOSE,
 } from "../config";
 
-const headline = "Melanotan 2 Cost Per Dose";
-const title = "Melanotan 2 Cost per Dose and Research Vial Price Guide";
-const description = "See how vial size, portion size and a discount assumption affect the cost per dose for a 10 mg Melanotan 2 research vial. Follow the arithmetic and monthly examples.";
+const headline = "Melanotan 2 Portion Arithmetic";
+const title = "Melanotan 2 Portion Arithmetic for a 10 mg Research Vial";
+const description = "See how vial size and portion size convert a 10 mg Melanotan 2 research vial into nominal portions. Currency figures are arithmetic examples, not a checkout offer.";
 
+const exampleCostPerPortion = Math.round((PRICE_LIST / DOSES_PER_VIAL) * 100) / 100;
 const monthlyExampleDoses = 12;
 const vialMcg = DOSES_PER_VIAL * DOSE_MCG;
 const comparisons = [250, 500, 1000].map(mcg => ({
@@ -32,34 +29,34 @@ export const lastReviewed = "2026-12-24";
   <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg max-w-2xl">
-    Research use only.
+    Research use only. These figures are calculations from labeled mass and an example vial price. They are not a dosing schedule or a current supplier quote.
   </p>
 
   <SectionHeading title="The Numbers" id="numbers" />
   <p class="mb-4 text-sand-muted">
-    The examples below use an estimated vial price of {money(NET_PRICE)} if a {DISCOUNT_PCT}% discount takes that amount off {money(PRICE_LIST)}. These are arithmetic examples.
+    The examples below use an example vial figure of {money(PRICE_LIST)}. Confirm any current supplier price separately.
   </p>
   <div class="grid gap-4 sm:grid-cols-2">
     <div class="card">
-      <p class="text-sand-muted text-xs uppercase tracking-wider">List Price</p>
+      <p class="text-sand-muted text-xs uppercase tracking-wider">Example vial figure</p>
       <p class="text-2xl font-[Fraunces] text-sand mt-1">{money(PRICE_LIST)}</p>
-      <p class="text-sand-muted text-xs mt-0.5">10 mg lyophilized vial</p>
+      <p class="text-sand-muted text-xs mt-0.5">10 mg lyophilized vial · not a current quote</p>
     </div>
     <div class="card">
-      <p class="text-sand-muted text-xs uppercase tracking-wider">Estimated with a {DISCOUNT_PCT}% discount</p>
-      <p class="text-2xl font-[Fraunces] text-hot mt-1">{money(NET_PRICE)}</p>
-      <p class="text-sand-muted text-xs mt-0.5">Assumes a {DISCOUNT_PCT}% discount</p>
+      <p class="text-sand-muted text-xs uppercase tracking-wider">Label mass</p>
+      <p class="text-2xl font-[Fraunces] text-sand mt-1">{vialMcg / 1000} mg</p>
+      <p class="text-sand-muted text-xs mt-0.5">10,000 mcg stated on the vial label</p>
     </div>
     <div class="card">
-      <p class="text-sand-muted text-xs uppercase tracking-wider">Doses per Vial ({DOSE_MCG} mcg)</p>
+      <p class="text-sand-muted text-xs uppercase tracking-wider">Portions per vial ({DOSE_MCG} mcg)</p>
       <p class="text-2xl font-[Fraunces] text-sand mt-1">{DOSES_PER_VIAL}</p>
       <p class="text-sand-muted text-xs mt-0.5">10,000 mcg / {DOSE_MCG} mcg</p>
       <a class="inline-block mt-2 text-sm underline" href="/faq/#how-long-does-a-vial-last">How long does a vial last?</a>
     </div>
     <div class="card">
-      <p class="text-sand-muted text-xs uppercase tracking-wider">Cost per {DOSE_MCG} mcg Dose</p>
-      <p class="text-2xl font-[Fraunces] text-hot mt-1">{money(COST_PER_DOSE)}</p>
-      <p class="text-sand-muted text-xs mt-0.5">{money(NET_PRICE)} &divide; {DOSES_PER_VIAL}</p>
+      <p class="text-sand-muted text-xs uppercase tracking-wider">Example cost per {DOSE_MCG} mcg portion</p>
+      <p class="text-2xl font-[Fraunces] text-hot mt-1">{doseCost(PRICE_LIST, DOSES_PER_VIAL)}</p>
+      <p class="text-sand-muted text-xs mt-0.5">{money(PRICE_LIST)} &divide; {DOSES_PER_VIAL}</p>
     </div>
   </div>
 
@@ -68,21 +65,21 @@ export const lastReviewed = "2026-12-24";
     <a class="underline" href="/testing-and-coa/#purity">How to check peptide content on a batch report</a>.
   </p>
 
-  <SectionHeading title="Cost by Dose Size" id="by-dose" />
-  <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Cost by dose size">
+  <SectionHeading title="Portions by size" id="by-dose" />
+  <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Portions by size">
     <table class="w-full text-sm text-left">
       <thead class="border-b hairline">
         <tr>
-          <th class="py-3 pr-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Dose Size</th>
-          <th class="py-3 px-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Cost per Dose</th>
-          <th class="py-3 pl-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Doses per Vial</th>
+          <th class="py-3 pr-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Portion size</th>
+          <th class="py-3 px-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Example cost per portion</th>
+          <th class="py-3 pl-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Portions per vial</th>
         </tr>
       </thead>
       <tbody>
         {comparisons.map((c) => (
           <tr class="border-b hairline">
             <td class="py-3 pr-4 text-sand font-medium">{c.label}</td>
-            <td class="py-3 px-4 text-hot font-semibold">{doseCost(NET_PRICE, c.doses)}</td>
+            <td class="py-3 px-4 text-hot font-semibold">{doseCost(PRICE_LIST, c.doses)}</td>
             <td class="py-3 pl-4">{c.doses}</td>
           </tr>
         ))}
@@ -90,20 +87,19 @@ export const lastReviewed = "2026-12-24";
     </table>
   </div>
 
-  <SectionHeading title="How Costs Compare" id="compare" />
+  <SectionHeading title="Worked monthly examples" id="compare" />
   <DoseScale total={DOSES_PER_VIAL} consumed={Math.min(monthlyExampleDoses, DOSES_PER_VIAL)} />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      At {money(COST_PER_DOSE)} per {DOSE_MCG} mcg portion, a month with {monthlyExampleDoses} portions costs{" "}
-      {perMonth(COST_PER_DOSE, monthlyExampleDoses)}. A month with 30 portions costs {perMonth(COST_PER_DOSE, 30)}.
-      These are budgeting examples.
+      At {money(exampleCostPerPortion)} per {DOSE_MCG} mcg portion, a month with {monthlyExampleDoses} portions costs{" "}
+      {money(exampleCostPerPortion * monthlyExampleDoses)}. A month with 30 portions costs {money(exampleCostPerPortion * 30)}.
+      These are budgeting examples. They do not establish a use schedule.
     </p>
-    {FORMAT_COST.value === true && <p>Smaller formats cost more per milligram.</p>}
   </div>
 
   <RelatedLinks links={[
     { href: "/protocol/", label: "Research protocols" },
-    { href: "/", label: "Vial pricing overview" },
+    { href: "/", label: "Research briefing" },
     { href: "/testing-and-coa/", label: "Read a batch certificate" },
   ]} />
 </Base>

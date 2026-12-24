@@ -6,5 +6,6 @@ interface Props { id: ClaimId; cite?: boolean }
 const { id, cite = false } = Astro.props;
 const claim = claims[id];
 const sourceRel = claim.sourceHref ? externalRel(claim.sourceHref) : undefined;
+const practiceFigure = Boolean(claim.figureLabel) && claim.status === "unverified";
 ---
-<span data-claim={id}>{claim.text}{(claim.figureLabel || claim.status === "unverified") && <ClaimStatus claim={claim} />}</span>{cite && claim.sourceHref && <>{" "}<a class="underline" href={claim.sourceHref} {...(isExternalHref(claim.sourceHref) ? { target: "_blank", rel: sourceRel } : {})}>{claim.source}</a></>}
+<span data-claim={id}>{claim.text}{(claim.figureLabel || claim.status === "unverified") && <ClaimStatus claim={claim} />}</span>{practiceFigure && <>{" "}<span class="text-xs text-sand-muted">common practice, not established by the cited trial</span></>}{cite && claim.sourceHref && <>{" "}<a class="underline" href={claim.sourceHref} {...(isExternalHref(claim.sourceHref) ? { target: "_blank", rel: sourceRel } : {})}>{claim.source}</a></>}

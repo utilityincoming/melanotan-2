@@ -33,8 +33,25 @@ export const lastReviewed = "2026-12-24";
   <h1>{headline}</h1>
   <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg max-w-2xl">
-    Units and dilution arithmetic first. The <a class="underline" href={mt2AgencyNotice.href} target="_blank" rel="noopener">{mt2AgencyNotice.label}</a> describes MT-2 as an unapproved new drug. Early studies do not establish a dosing schedule for personal use.
+    Published pilot methods first, then concentration arithmetic. The <a class="underline" href={mt2AgencyNotice.href} target="_blank" rel="noopener">{mt2AgencyNotice.label}</a> describes MT-2 as an unapproved new drug. Early studies do not establish a dosing schedule for personal use.
   </p>
+
+  <SectionHeading title="Trial and practice schedules" id="loading" />
+  <ProvenanceBlock>
+    <table class="mt-3 w-full text-left">
+      <caption class="text-left">Reported practice figures. The cited pilot did not establish this schedule or measure how often it is used.</caption>
+      <thead><tr><th scope="col">Phase</th><th scope="col">Quoted figure</th></tr></thead>
+      <tbody>
+        {scheduleRows.map(([phase, key]) => (
+          <tr id={key === "maintenance" ? key : undefined}>
+            <th scope="row">{phase}</th>
+            <td><ClaimText id={key} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="mt-2 text-sm text-sand-muted">○ unverified · ✓ verified · ▹ general technique · <a class="underline" href="/figures/">sources</a></p>
+  </ProvenanceBlock>
 
   <div class="mb-8 mt-section"><h2 id="reconstitution">Reconstitution example <ClaimStatus claim={claims.procedure} /></h2></div>
   <div class="text-sand-muted leading-relaxed space-y-4">
@@ -55,22 +72,6 @@ export const lastReviewed = "2026-12-24";
     <p class="text-sm">{claims.procedure.text}</p>
   </div>
 
-  <SectionHeading title="Trial and practice schedules" id="loading" />
-  <ProvenanceBlock>
-    <table class="mt-3 w-full text-left">
-      <caption class="text-left">Reported practice figures. The cited pilot did not establish this schedule or measure how often it is used.</caption>
-      <thead><tr><th scope="col">Phase</th><th scope="col">Quoted figure</th></tr></thead>
-      <tbody>
-        {scheduleRows.map(([phase, key]) => (
-          <tr id={key === "maintenance" ? key : undefined}>
-            <th scope="row">{phase}</th>
-            <td><ClaimText id={key} /></td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-    <p class="mt-2 text-sm text-sand-muted">○ unverified · ✓ verified · ▹ general technique · <a class="underline" href="/figures/">sources</a></p>
-  </ProvenanceBlock>
   <SectionHeading title="Injection technique" id="technique" />
   <p>Reported equipment: <ClaimText id="needle" />. The MT-2 pilot does not specify this equipment.</p>
   <p>For prescribed subcutaneous medicines, the general technique guide describes <ClaimText id="angle" /> at the injection site.</p>
@@ -87,10 +88,10 @@ export const lastReviewed = "2026-12-24";
       <tr><th scope="row">Shelf life</th><td><ClaimText id="storageLife" /></td></tr>
     </tbody>
   </table>
-  <p>Confirm against the label on your vial.</p>
+  <p>Confirm against the label on your vial. Storage temperature and in-use expiry require formulation-specific evidence.</p>
   <RelatedLinks links={[
     { href: "/testing-and-coa/", label: "Read a batch certificate" },
     { href: "/side-effects/", label: "Reported side effects" },
-    { href: "/cost-per-dose/", label: "Cost per dose" },
+    { href: "/cost-per-dose/", label: "Portion arithmetic" },
   ]} />
 </Base>

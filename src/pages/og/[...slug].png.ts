@@ -56,8 +56,8 @@ const pages: Record<string, { title: string; subtitle: string }> = {
     subtitle: "Reported adverse effects and limits of the research",
   },
   "cost-per-dose": {
-    title: "Melanotan 2 Cost Per Dose",
-    subtitle: "Transparent pricing breakdown and calculator",
+    title: "Melanotan 2 Portion Arithmetic",
+    subtitle: "Label mass, portion size, and example calculations",
   },
   "testing-and-coa": {
     title: "Testing & Certificate of Analysis",

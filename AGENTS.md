@@ -14,7 +14,7 @@ Preserve the static Astro architecture, existing design tokens, responsive layou
 
 ## Commercial information
 
-Use `src/config.ts` for pricing. Do not add supplier checkout or affiliate destinations. Use the shared money helpers for display. Keep the disclosure page linked from the footer. Scientific reference links are editorial. Describe estimates and discount conditions accurately.
+Use `src/config.ts` for any remaining arithmetic figures. Do not add supplier checkout or affiliate destinations. Use the shared money helpers for display. Keep the disclosure page linked from the footer. Scientific reference links are editorial. Label currency figures as examples, not current supplier quotes.
 
 ## Verification
 

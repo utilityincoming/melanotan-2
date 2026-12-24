@@ -1,22 +1,22 @@
-/** Practice timeline on the homepage. Not pilot endpoints. */
+/** Trial-window notes on the homepage. Not a day-by-day outcome sequence. */
 export const expectationStages = [
   {
     label: "Days 1–3",
-    body: "A flush inside 20 minutes, mild nausea, no appetite. Nothing to look at. Dose after food, in the evening, and treat the first week as the price of entry.",
+    body: "The 1996 pilot dosed MT-2 and saline on alternating weekdays over 2 weeks. Days 1–3 sit inside that 2-week window. Pigmentation was assessed 1 week after dosing ended.",
   },
   {
     label: "Days 4–10",
-    body: "Freckles go first, then existing moles. Colour starts holding after sun. Photograph your back on day 4 so you have a baseline.",
+    body: "Days 4–10 remain inside the same 2-week dosing window. The published assessment is the week 3 check, 1 week after dosing ended.",
   },
   {
     label: "Weeks 2–3",
-    body: "Torso and arms deepen by week 2, the face follows. This is the part people photograph.",
+    body: "Week 2 completes the 2-week dosing window. At the week 3 check, 2 of 3 volunteers showed increased pigmentation.",
   },
   {
     label: "Week 4 onward",
-    body: "2 or 3 doses a week holds it. The tan outlasts a UV tan because the base pigment is higher.",
+    body: "The abstract reports the assessment at week 3. Observations after week 4 sit outside that published 3-week window.",
   },
 ] as const;
 
 export const stagesClosing =
-  "Practice consensus. The pilot measured once, at week three, and nothing after.";
+  "These notes follow the published 2-week dosing window and the week 3 assessment. They are not a day-by-day outcome sequence.";
