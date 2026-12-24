@@ -1,5 +1,4 @@
 import { claims } from "./claim-registry";
-import { DOSES_PER_VIAL, DOSE_MCG } from "../config";
 import { protocolEvidence, uvStudy } from "./study-findings";
 import { REGULATORY, regulatoryRow, PMIDS, mt2ApprovalAnchor, mt2ApprovalQuestion, mt2AgencyNotice } from "./claims";
 
@@ -27,7 +26,7 @@ export const overviewFaq: FaqItem[] = [
   {
     id: "how-does-melanotan-2-work-in-the-body",
     question: "How does Melanotan-2 work in the body?",
-    answer: [claims.receptorProfile.text, claims.mechanism.text, claims.uvLimit.text].join(" "),
+    answer: [claims.receptorProfile.text, claims.mechanism.text].join(" "),
     sources: [paper("Human pigmentation pilot", PMIDS.dorr1996), paper("MT-1 and UV study", PMIDS.dorr2004)],
   },
   {
@@ -83,7 +82,7 @@ export const faqItems: FaqItem[] = [
     id: "do-the-published-studies-establish-a-dosing-schedule-for-mt-2",
     question: "Do the published studies establish a dosing schedule for MT-2?",
     answer:
-      `${protocolEvidence.pilot} ${protocolEvidence.comparison} ${protocolEvidence.limit}`,
+      `Published methods for the 1996 pilot are on the protocol page. ${protocolEvidence.comparison} ${protocolEvidence.limit}`,
   },
   {
     id: "does-melanotan-2-work-without-uv-exposure",
@@ -95,13 +94,13 @@ export const faqItems: FaqItem[] = [
     id: "how-long-does-a-vial-last",
     question: "How long does a vial last?",
     answer:
-      `No duration of use is established for a vial. The arithmetic example divides a 10 mg vial into ${DOSES_PER_VIAL} portions of ${DOSE_MCG} mcg. That calculation gives a portion count. It does not establish a duration of use or a shelf life.`,
+      `A vial has no established duration of use. Portion counts come from labeled-mass arithmetic on the portion page. Those figures do not establish a shelf life.`,
   },
   {
     id: "can-melanotan-2-be-used-with-other-peptides",
     question: "Can Melanotan 2 be used with other peptides?",
     answer:
-      "No published human data exists on MT-2 co-administration with other research peptides. The safety profile of combination protocols is unknown. Researchers are advised to test compounds in isolation.",
+      "No published human data exists on MT-2 co-administration with other research peptides. The safety profile of combination protocols is unknown.",
   },
   {
     id: "why-is-third-party-testing-important",

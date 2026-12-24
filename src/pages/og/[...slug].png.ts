@@ -28,8 +28,8 @@ export const prerender = true;
 
 const pages: Record<string, { title: string; subtitle: string }> = {
   home: {
-    title: "Melanotan 2 review",
-    subtitle: "Studies, limits, and vial checks",
+    title: "Melanotan 2 briefing",
+    subtitle: "Studies, limits, and batch checks",
   },
   default: {
     title: SITE_NAME,

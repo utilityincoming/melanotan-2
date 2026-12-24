@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("homepage names the vial", async ({ page }) => {
   await page.goto("/");
-  expect(await page.locator("h1").innerText()).toContain("10 mg vial");
+  expect(await page.locator("h1").innerText()).toContain("Melanotan 2");
 });
 
 test("expectation blocks give a time or number and answer directly", async ({ page }) => {

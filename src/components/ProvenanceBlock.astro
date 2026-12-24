@@ -1,12 +1,18 @@
 ---
 import ClaimText from "./ClaimText.astro";
 import { PMIDS } from "../content/claims";
+interface Props { brief?: boolean }
+const { brief = false } = Astro.props;
 ---
 
 <div class="grid gap-6 md:grid-cols-2">
   <section>
     <h3 class="font-semibold">What the trials did</h3>
-    <p><ClaimText id="pilotDesign" /></p>
+    {brief ? (
+      <p>See the <a class="underline" href="/protocol/#loading">protocol page</a> for the published methods.</p>
+    ) : (
+      <p><ClaimText id="pilotDesign" /></p>
+    )}
     <p class="mt-2 text-sm">
       Dorr et al., 1996 · <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`} target="_blank" rel="noopener">PMID {PMIDS.dorr1996}</a>
     </p>

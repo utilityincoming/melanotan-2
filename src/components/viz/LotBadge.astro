@@ -2,21 +2,13 @@
 import { BATCH } from "../../content/batch";
 const href = BATCH.coaHref ?? "/testing-and-coa/#coa-contents";
 ---
-<div class="mt-2 flex justify-center">
-  {BATCH.lot ? (
+{BATCH.lot && (
+  <div class="mt-2 flex justify-center">
     <a
       class="inline-flex items-center rounded border hairline px-2 py-0.5 text-[11px] font-mono text-sand-muted hover:text-hot"
       href={href}
     >
       LOT {BATCH.lot}
     </a>
-  ) : (
-    <a
-      class="inline-flex items-center rounded border hairline px-2 py-0.5 text-[11px] font-mono text-sand-muted hover:text-hot"
-      href="/testing-and-coa/"
-      title="Batch report not yet attached"
-    >
-      LOT PENDING
-    </a>
-  )}
-</div>
+  </div>
+)}
