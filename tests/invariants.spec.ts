@@ -16,6 +16,7 @@ async function violations(page: Page, route: string) {
         issues.push(`supplier link: ${link.href}`);
       }
     }
+    if (document.querySelector('input[type="email"], #email-updates')) issues.push("email signup");
     const found: string[] = [];
     for (const node of document.querySelectorAll<HTMLElement>("[data-claim]")) {
       const id = node.dataset.claim!;
@@ -76,6 +77,7 @@ const broken = [
   ["/", "extra primary", '[data-priority="primary"]', "primary CTA"],
   ["/", "supplier link restored", "h1", "supplier link: https://aminoclub.com/"],
   ["/", "joined text", "h1", "spacing: 020%"],
+  ["/", "email signup restored", "h1", "email signup"],
 ] as const;
 for (const [route, fault, selector, expected] of broken) {
   test(`rejects fixture: ${fault}`, async ({ page }) => {
@@ -94,6 +96,11 @@ for (const [route, fault, selector, expected] of broken) {
       el.after(link);
     });
     else if (fault === "joined text") await page.locator(selector).evaluate(el => { el.innerHTML = "<span>10</span><strong>20%</strong>"; });
+    else if (fault === "email signup restored") await page.locator(selector).evaluate(el => {
+      const input = document.createElement("input");
+      input.type = "email";
+      el.after(input);
+    });
     else await page.locator(selector).first().evaluate(el => el.remove());
     expect(await violations(page, route)).toContain(expected);
   });
