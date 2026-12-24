@@ -1,5 +1,4 @@
 ---
-import ReviewDate from "../components/ReviewDate.astro";
 import RelatedLinks from "../components/RelatedLinks.astro";
 import Base from "../layouts/Base.astro";
 import AeoFaqSection from "../components/AeoFaqSection.astro";
@@ -18,7 +17,6 @@ export const lastReviewed = "2026-12-24";
   schema={[faqPageNode(faqItems)]}
 >
   <h1>Melanotan 2 FAQ</h1>
-  <ReviewDate date={lastReviewed} />
   <p class="mt-3 text-sand-muted text-lg max-w-2xl">
     Answers to {faqItems.length} questions about MT-2 research, regulatory status and batch testing.
   </p>

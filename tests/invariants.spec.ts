@@ -17,6 +17,7 @@ async function violations(page: Page, route: string) {
       }
     }
     if (document.querySelector('input[type="email"], #email-updates')) issues.push("email signup");
+    if (/Last reviewed/i.test(document.body.innerText)) issues.push("review date stamp");
     const found: string[] = [];
     for (const node of document.querySelectorAll<HTMLElement>("[data-claim]")) {
       const id = node.dataset.claim!;
@@ -78,6 +79,7 @@ const broken = [
   ["/", "supplier link restored", "h1", "supplier link: https://aminoclub.com/"],
   ["/", "joined text", "h1", "spacing: 020%"],
   ["/", "email signup restored", "h1", "email signup"],
+  ["/", "review date stamp restored", "h1", "review date stamp"],
 ] as const;
 for (const [route, fault, selector, expected] of broken) {
   test(`rejects fixture: ${fault}`, async ({ page }) => {
@@ -100,6 +102,11 @@ for (const [route, fault, selector, expected] of broken) {
       const input = document.createElement("input");
       input.type = "email";
       el.after(input);
+    });
+    else if (fault === "review date stamp restored") await page.locator(selector).evaluate(el => {
+      const stamp = document.createElement("p");
+      stamp.textContent = "Last reviewed 2026-12-24";
+      el.after(stamp);
     });
     else await page.locator(selector).first().evaluate(el => el.remove());
     expect(await violations(page, route)).toContain(expected);

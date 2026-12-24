@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import ReviewDate from "../components/ReviewDate.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import PigmentSignal from "../components/viz/PigmentSignal.astro";
 import { claims } from "../content/claim-registry";
@@ -25,7 +24,6 @@ const mechanisms = ["mun2023", "wessells2000"] as const;
 <Base {title} {description} {lastReviewed} article={headline} ogSlug="how-melanotan-2-works"
   cites={[...mechanisms, ...studies.map(study => study.key)]}>
   <h1>{headline}</h1>
-  <ReviewDate date={lastReviewed} />
   <p class="mt-4 max-w-prose text-lg">
     Melanotan 2 (MT-2) mimics a hormone that helps regulate skin colour. It activates a receptor called MC1R on pigment-producing cells. The signal can increase production of eumelanin, the brown-black form of melanin.
   </p>

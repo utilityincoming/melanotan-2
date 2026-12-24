@@ -81,3 +81,12 @@ test("hero shows the vial", async ({ page }) => {
   await expect(hero.locator("img")).toBeInViewport({ ratio: 1 });
   await expect(hero.getByRole("button", { name: "Copy discount code" })).toHaveCount(0);
 });
+
+test("pages do not show a last-reviewed stamp", async ({ page }) => {
+  for (const route of ["/", "/protocol/", "/faq/", "/about/"]) {
+    await page.goto(route);
+    expect((await page.locator("body").innerText()).match(/Last reviewed/i)).toBeNull();
+  }
+  await page.goto("/");
+  await expect(page.locator("[data-hero]").getByText(/Last reviewed/i)).toHaveCount(0);
+});
