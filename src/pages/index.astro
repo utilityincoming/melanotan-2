@@ -19,7 +19,6 @@ import DecisionRouter from "../components/DecisionRouter.astro";
 import KitBlock from "../components/KitBlock.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
 import AeoFaqSection from "../components/AeoFaqSection.astro";
-import EmailCapture from "../components/EmailCapture.astro";
 import EvidenceMap from "../components/EvidenceMap.astro";
 import ReviewDate from "../components/ReviewDate.astro";
 import { faqItems, overviewFaq, sexualDesireAnchor } from "../content/faq";
@@ -198,7 +197,6 @@ export const lastReviewed = "2026-12-24";
   <SectionHeading title="Research Timeline" id="timeline" subtitle="Key publications in MT-2 research history." />
   <TimelineRail events={timingEvents} />
   <p class="mt-4 text-sm"><a class="text-hot underline underline-offset-2" href="/about/#references">Browse the human study references</a></p>
-  <EmailCapture />
 
   <!-- Protocol -->
   <SectionHeading title="What a research cycle tested" id="protocol" />

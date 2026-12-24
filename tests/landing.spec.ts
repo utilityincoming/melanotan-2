@@ -65,6 +65,15 @@ test("public pages show no currency figures", async ({ page }) => {
   }
 });
 
+test("public pages have no email signup", async ({ page }) => {
+  for (const route of ["/", "/about/", "/privacy/", "/disclosure/"]) {
+    await page.goto(route);
+    await expect(page.getByRole("heading", { name: "Email updates" })).toHaveCount(0);
+    await expect(page.locator('input[type="email"]')).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Subscribe" })).toHaveCount(0);
+  }
+});
+
 test("hero shows the vial", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
