@@ -5,45 +5,41 @@ import ReviewDate from "../components/ReviewDate.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 
-const title = "Affiliate Disclosure for the Melanotan 2 Research Guide";
-const description = "Understand the relationship between melanotan-2.com and Amino Club, how referral links and discount codes work, and when the site may earn a commission.";
-export const lastReviewed = "2026-12-02";
+const title = "Disclosure for the Melanotan 2 Research Guide";
+const description = "Understand how melanotan-2.com is funded, that the site currently has no supplier affiliate links, and that editorial content is independent of product sales.";
+export const lastReviewed = "2026-12-24";
 ---
 
 <Base lastReviewed={lastReviewed} title={title} description={description} ogSlug="disclosure">
-  <h1>Affiliate Disclosure</h1>
+  <h1>Disclosure</h1>
   <ReviewDate date={lastReviewed} />
-  <p class="mt-3 text-sand-muted text-lg">Full transparency about how this site earns revenue.</p>
+  <p class="mt-3 text-sand-muted text-lg">Full transparency about how this site is funded.</p>
 
-  <SectionHeading title="Affiliate Relationship" id="relationship" />
+  <SectionHeading title="No supplier affiliate links" id="relationship" />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      {SITE_NAME} participates in the Amino Club affiliate program. When you click
-      an affiliate link on this site and make a purchase, this site receives a commission at
-      no additional cost to you.
+      {SITE_NAME} does not currently participate in a supplier affiliate program.
+      Pages on this site do not send readers to a supplier checkout, and this site
+      does not earn a commission from purchases.
     </p>
     <p>
-      Every outbound link to Amino Club is marked with <code>rel="sponsored"</code> per FTC
-      guidelines. No link to Amino Club is disguised or unlabeled.
+      Price figures on the cost pages are arithmetic examples. They are not checkout offers.
     </p>
   </div>
 
-  <SectionHeading title="No Other Affiliations" id="none" />
+  <SectionHeading title="No other affiliations" id="none" />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      Amino Club is the only supplier linked from this site. No other peptide vendors,
-      supplement companies, or product manufacturers compensate this site in any way.
+      No peptide vendors, supplement companies, or product manufacturers compensate this site.
     </p>
     <p>This site does not accept paid guest posts, sponsored content, or product placements.</p>
   </div>
 
-  <SectionHeading title="Editorial Independence" id="independence" />
+  <SectionHeading title="Editorial independence" id="independence" />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      Affiliate revenue does not influence content. The side effects page lists every
-      documented adverse event. The limitations section on the homepage foregrounds risks.
-      Every page discloses the regulatory status of MT-2: {REGULATORY.mt2.status}. Nothing is softened to drive
-      conversions.
+      The side effects page lists every documented adverse event. The limitations section on the homepage foregrounds risks.
+      Every page discloses the regulatory status of MT-2: {REGULATORY.mt2.status}. Nothing is softened to favor a product.
     </p>
     <p>Content is written by the site operator. No AI-generated content, no outsourced copy.</p>
   </div>

@@ -14,7 +14,7 @@ import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
 import PeptideStructure from "../components/viz/PeptideStructure.astro";
-import { catalogUrl, NET_PRICE } from "../config";
+import { NET_PRICE } from "../config";
 import { estimatedPrice } from "../lib/format";
 
 const studyGroups = [
@@ -45,7 +45,7 @@ function priceLabel(amount: number | null): string {
   return amount == null ? "See current price" : estimatedPrice(amount);
 }
 
-export const lastReviewed = "2026-12-15";
+export const lastReviewed = "2026-12-24";
 ---
 
 <Base article={headline} cites={["levine1991", "dorr2004", "dorr1996", "wessells1998", "sawyer1980", "wessells2000"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="mt-1-vs-mt-2">
@@ -136,15 +136,14 @@ export const lastReviewed = "2026-12-15";
   <section aria-labelledby="means" class="mt-8 prose text-sand-muted max-w-2xl">
     <h2 id="means" class="text-sand !text-xl">What that means for you</h2>
     <p>
-      For a researcher wanting pigment and willing to manage a rough first week, MT-2 is the obvious buy and the crowd is not wrong.
+      For a researcher wanting pigment and willing to manage a rough first week, MT-2 is the more common choice and the crowd is not wrong.
       MT-1 is the choice when the off-target effects are the problem rather than the point, or when marketing authorization matters more than price or convenience.
     </p>
   </section>
 
   <!-- 8. Decision cards -->
-  <section aria-labelledby="decide" class="mt-10" data-referral-group>
-    <SectionHeading title="Open either listing" id="decide" subtitle="Both doors stay open. MT-2 leads because that is what the market buys." />
-    <p data-affiliate-disclosure class="mt-2 text-xs text-sand-muted">Affiliate link. We can earn a commission, at no cost to you.</p>
+  <section aria-labelledby="decide" class="mt-10">
+    <SectionHeading title="Continue with either peptide" id="decide" subtitle="Both paths stay open. MT-2 leads because that is the more common listing." />
     <div class="mt-4 grid gap-4 sm:grid-cols-2">
       {decisionSlots.map((slot) => {
         const isMt2 = slot === "router-mt2";
@@ -152,15 +151,13 @@ export const lastReviewed = "2026-12-15";
         return (
           <a
             class="card block border-bronze/30 hover:border-bronze transition-colors"
-            href={catalogUrl(slot)}
-            rel="sponsored noopener"
-            target="_blank"
+            href={isMt2 ? "/protocol/" : "#origin"}
           >
             <p class="text-xs uppercase tracking-wider text-sand-muted">{isMt2 ? "Leads" : "Alternative"}</p>
             <h3 class="mt-1 text-sand">{isMt2 ? "Melanotan 2" : "Melanotan 1"}</h3>
             <p class="mt-2 text-hot font-semibold">{priceLabel(amount)}</p>
             <p class="mt-1 text-sm text-sand-muted underline underline-offset-2">
-              {isMt2 ? "Open the MT-2 vial at Amino Club" : "Open the MT-1 listing at Amino Club"}
+              {isMt2 ? "Read the MT-2 study methods" : "Read the shared α-MSH origin"}
             </p>
           </a>
         );

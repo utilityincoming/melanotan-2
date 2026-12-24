@@ -1,17 +1,15 @@
 ---
 import { FORMAT_COST } from "../content/claims";
-import { estimatedPrice, money, doseCost, perMonth } from "../lib/format";
+import { money, doseCost, perMonth } from "../lib/format";
 import DoseScale from "../components/viz/DoseScale.astro";
 import ReviewDate from "../components/ReviewDate.astro";
 import RelatedLinks from "../components/RelatedLinks.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import AffiliateCta from "../components/AffiliateCta.astro";
 import {
   PRICE_LIST,
   DISCOUNT_PCT,
   NET_PRICE,
-  DISCOUNT_CODE,
   DOSES_PER_VIAL,
   DOSE_MCG,
   COST_PER_DOSE,
@@ -19,7 +17,7 @@ import {
 
 const headline = "Melanotan 2 Cost Per Dose";
 const title = "Melanotan 2 Cost per Dose and Research Vial Price Guide";
-const description = "See how vial size, portion size and a discount affect the cost per dose for a 10 mg Melanotan 2 research vial. Follow the arithmetic and monthly examples.";
+const description = "See how vial size, portion size and a discount assumption affect the cost per dose for a 10 mg Melanotan 2 research vial. Follow the arithmetic and monthly examples.";
 
 const monthlyExampleDoses = 12;
 const vialMcg = DOSES_PER_VIAL * DOSE_MCG;
@@ -27,7 +25,7 @@ const comparisons = [250, 500, 1000].map(mcg => ({
   label: mcg === 1000 ? "1000 mcg (1 mg)" : `${mcg} mcg`,
   doses: vialMcg / mcg,
 }));
-export const lastReviewed = "2026-12-07";
+export const lastReviewed = "2026-12-24";
 ---
 
 <Base article={headline} lastReviewed={lastReviewed} title={title} description={description} ogSlug="cost-per-dose">
@@ -39,7 +37,7 @@ export const lastReviewed = "2026-12-07";
 
   <SectionHeading title="The Numbers" id="numbers" />
   <p class="mb-4 text-sand-muted">
-    The examples below use an estimated vial price of {money(NET_PRICE)} if code {DISCOUNT_CODE} takes {DISCOUNT_PCT}% off {money(PRICE_LIST)}. Confirm the final price at checkout.
+    The examples below use an estimated vial price of {money(NET_PRICE)} if a {DISCOUNT_PCT}% discount takes that amount off {money(PRICE_LIST)}. These are arithmetic examples.
   </p>
   <div class="grid gap-4 sm:grid-cols-2">
     <div class="card">
@@ -48,7 +46,7 @@ export const lastReviewed = "2026-12-07";
       <p class="text-sand-muted text-xs mt-0.5">10 mg lyophilized vial</p>
     </div>
     <div class="card">
-      <p class="text-sand-muted text-xs uppercase tracking-wider">Estimated with {DISCOUNT_CODE}</p>
+      <p class="text-sand-muted text-xs uppercase tracking-wider">Estimated with a {DISCOUNT_PCT}% discount</p>
       <p class="text-2xl font-[Fraunces] text-hot mt-1">{money(NET_PRICE)}</p>
       <p class="text-sand-muted text-xs mt-0.5">Assumes a {DISCOUNT_PCT}% discount</p>
     </div>
@@ -96,16 +94,13 @@ export const lastReviewed = "2026-12-07";
   <DoseScale total={DOSES_PER_VIAL} consumed={Math.min(monthlyExampleDoses, DOSES_PER_VIAL)} />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      At {money(COST_PER_DOSE)} per {DOSE_MCG} mcg portion, a month with {monthlyExampleDoses} portions costs
+      At {money(COST_PER_DOSE)} per {DOSE_MCG} mcg portion, a month with {monthlyExampleDoses} portions costs{" "}
       {perMonth(COST_PER_DOSE, monthlyExampleDoses)}. A month with 30 portions costs {perMonth(COST_PER_DOSE, 30)}.
       These are budgeting examples.
     </p>
     {FORMAT_COST.value === true && <p>Smaller formats cost more per milligram.</p>}
   </div>
 
-  <div class="mt-12 flex justify-center">
-    <AffiliateCta source="cost-per-dose" label={`View MT-2 — ${estimatedPrice(NET_PRICE)}`} size="lg" />
-  </div>
   <RelatedLinks links={[
     { href: "/protocol/", label: "Research protocols" },
     { href: "/", label: "Vial pricing overview" },

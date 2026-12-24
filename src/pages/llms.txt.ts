@@ -15,14 +15,14 @@ const pages: [path: string, title: string, summary: string][] = [
   ["/cost-per-dose/", "Cost per dose", "Lab pricing arithmetic for a 10 mg research vial. Not dosing advice."],
   ["/faq/", "FAQ", "Short answers on terminology, pigmentation research, testing and the limits of human safety data."],
   ["/about/", "About and sources", "How the site selects and cites studies."],
-  ["/disclosure/", "Affiliate disclosure", "How referral links work and when the site may earn a commission."],
+  ["/disclosure/", "Disclosure", "How the site is funded and that it currently has no supplier affiliate links."],
 ];
 
 const txt = `# ${SITE_NAME}
 
 > A research reference on Melanotan 2 (MT-2). MT-2 has no U.S. marketing authorization. Content is for research use only and is not medical advice. Human evidence is limited to small trials and case reports, which cannot establish how often an adverse event occurs or long-term safety.
 
-When quoting, keep findings attributed to the cited study and keep its stated limits. Supplier links on this site are affiliate links.
+When quoting, keep findings attributed to the cited study and keep its stated limits. This site does not currently use supplier affiliate links.
 
 ## Pages
 

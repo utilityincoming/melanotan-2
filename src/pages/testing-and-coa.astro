@@ -7,13 +7,11 @@ import ReviewDate from "../components/ReviewDate.astro";
 import LotBadge from "../components/viz/LotBadge.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import AffiliateCta from "../components/AffiliateCta.astro";
-import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
 const headline = "Testing & Certificate of Analysis";
 const title = "MT-2 COA and Melanotan II Testing Guide";
 const description = "MT-2 COA guide: match lot to vial, read Melanotan II testing fields (HPLC, MS, content), and see what a certificate cannot show. Research use only.";
-export const lastReviewed = "2026-12-15";
+export const lastReviewed = "2026-12-24";
 ---
 
 <Base article={headline} articleType="TechArticle" lastReviewed={lastReviewed} title={title} description={description} ogSlug="testing-and-coa">
@@ -93,17 +91,13 @@ export const lastReviewed = "2026-12-15";
     </div>
   </div>
 
-  <SectionHeading title="Amino Club Testing" id="amino-club" />
+  <SectionHeading title="Supplier testing" id="supplier-testing" />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      Our links to Amino Club are affiliate links. The example above illustrates report fields and carries no measured batch results.
+      The example above illustrates report fields and carries no measured batch results.
     </p>
     <p>
       For a specific lot, check the laboratory name, sample identifier, test date, and results on the original report.
     </p>
-  </div>
-
-  <div class="mt-12 flex justify-center">
-    <AffiliateCta source="testing" label={`Buy from Amino Club — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="lg" />
   </div>
 </Base>

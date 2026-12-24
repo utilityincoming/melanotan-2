@@ -42,7 +42,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run check:invariants
       - run: npm run check:claims2
-      - name: Test default Vercel referral tracking
+      - name: Test that supplier affiliate links stay removed
         env:
           PUBLIC_PLAUSIBLE_ENABLED: "false"
         run: |

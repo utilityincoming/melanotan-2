@@ -10,8 +10,6 @@ import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import SyringeRuler from "../components/viz/SyringeRuler.astro";
 import KitBlock from "../components/KitBlock.astro";
-import AffiliateCta from "../components/AffiliateCta.astro";
-import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
 
 const headline = "Melanotan 2 Research Protocols";
 const title = "Melanotan 2 Protocol: Concentration Arithmetic and Pilot Methods";
@@ -28,7 +26,7 @@ const volumeMl = 2;
 const concentrationMgPerMl = 10 / volumeMl;
 const mcgPerU100Unit = concentrationMgPerMl * 1000 / 100;
 
-export const lastReviewed = "2026-12-15";
+export const lastReviewed = "2026-12-24";
 ---
 
 <Base article={headline} articleType="TechArticle" cites={["levine1991", "dorr1996"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="protocol">
@@ -73,10 +71,6 @@ export const lastReviewed = "2026-12-15";
     </table>
     <p class="mt-2 text-sm text-sand-muted">○ unverified · ✓ verified · ▹ general technique · <a class="underline" href="/figures/">sources</a></p>
   </ProvenanceBlock>
-  <div class="mt-8 flex justify-center">
-    <AffiliateCta source="protocol-loading" label={`Get MT-2 — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
-  </div>
-
   <SectionHeading title="Injection technique" id="technique" />
   <p>Reported equipment: <ClaimText id="needle" />. The MT-2 pilot does not specify this equipment.</p>
   <p>For prescribed subcutaneous medicines, the general technique guide describes <ClaimText id="angle" /> at the injection site.</p>
@@ -94,9 +88,6 @@ export const lastReviewed = "2026-12-15";
     </tbody>
   </table>
   <p>Confirm against the label on your vial.</p>
-  <div class="mt-12 flex justify-center">
-    <AffiliateCta source="protocol-bottom" label="Buy Melanotan 2 10 mg" size="lg" />
-  </div>
   <RelatedLinks links={[
     { href: "/testing-and-coa/", label: "Read a batch certificate" },
     { href: "/side-effects/", label: "Reported side effects" },

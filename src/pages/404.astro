@@ -1,9 +1,7 @@
 ---
 import ReviewDate from "../components/ReviewDate.astro";
 import Base from "../layouts/Base.astro";
-import AffiliateCta from "../components/AffiliateCta.astro";
-import { DISCOUNT_CODE, DISCOUNT_PCT } from "../config";
-export const lastReviewed = "2026-12-02";
+export const lastReviewed = "2026-12-24";
 ---
 
 <Base lastReviewed={lastReviewed} noindex title="Page Not Found on the Melanotan 2 Research Reference Site" description="The requested page could not be found on melanotan-2.com. Return to the research guide for information on MT-2, human studies, batch testing and vial pricing.">
@@ -13,7 +11,6 @@ export const lastReviewed = "2026-12-02";
     <p class="mt-4 text-sand-muted text-lg">This page doesn't exist.</p>
     <div class="mt-8 flex flex-col items-center gap-4">
       <a href="/" class="text-hot underline underline-offset-2">Back to home</a>
-      <AffiliateCta source="404" label={`Buy from Amino Club — ${DISCOUNT_CODE} for ${DISCOUNT_PCT}% off`} size="md" />
     </div>
   </div>
 </Base>

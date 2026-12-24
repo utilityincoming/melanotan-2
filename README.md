@@ -1,6 +1,6 @@
 # Melanotan-2.com
 
-An affiliate-supported reference to Melanotan 2 research. Readers can follow published studies, interpret batch reports, and compare pricing assumptions. Purchases take place on the supplier's site. The disclosure page explains the commission relationship.
+A reference to Melanotan 2 research. Readers can follow published studies, interpret batch reports, and compare pricing assumptions. The disclosure page explains that the site currently has no supplier affiliate links.
 
 ## Run locally
 
@@ -16,7 +16,7 @@ Use Node 22.23.4 or later (CI uses Node 24). Run `npm ci` to install from the lo
 | `npm run check:claims2` | After building, validate the registry and rendered markers and probe each distinct verified citation. |
 | `npm run check:claim-fixtures` | Exercise schema, marker and citation failure paths locally. |
 | `npm run check:invariants` | After building, run Chromium against the static pages at 320 and 1440 px. Install Chromium once with `npx playwright install chromium`. |
-| `npm run check:links` | Check source files for supplier-domain literals outside the affiliate config. |
+| `npm run check:links` | Check source files for supplier-domain literals. |
 | `npm run check:headers` | Compare Vercel and Cloudflare header rules. |
 | `npm run check:stale` | Check page review dates for validity and the 180-day freshness limit. |
 | `npm run check:prereq` | Build and verify the rendered homepage headline, introduction, comparison, provenance, CTA labels and batch state. |

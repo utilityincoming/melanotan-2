@@ -1,9 +1,9 @@
 /** Discovery-arc copy for /mt-1-vs-mt-2/. Citations stay on the page beside each claim. */
 
 export const headline = "Melanotan 1 vs Melanotan 2";
-export const title = "Melanotan 1 vs Melanotan 2: potency, receptors and which to buy";
+export const title = "Melanotan 1 vs Melanotan 2: potency, receptors and research differences";
 export const description =
-  "Melanotan 1 vs Melanotan 2: potency, receptors, and which research vial to buy. MT-1 proved the concept; MT-2 is the market pick.";
+  "Melanotan 1 vs Melanotan 2: potency, receptors, and how the two research peptides differ. MT-1 proved the concept; MT-2 is the more commonly discussed peptide.";
 
 export const marketSharePct = 99;
 

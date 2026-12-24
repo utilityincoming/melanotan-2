@@ -26,9 +26,10 @@ test("five imperative preparation steps", async ({ page }) => {
   }
 });
 
-test("homepage commission disclosure appears once", async ({ page }) => {
+test("homepage has no supplier checkout links", async ({ page }) => {
   await page.goto("/");
-  expect((await page.locator("body").innerText()).match(/we may earn a commission/gi)).toHaveLength(1);
+  expect(await page.locator('a[href*="aminoclub.com"]').count()).toBe(0);
+  expect((await page.locator("body").innerText()).match(/we may earn a commission/gi)).toBeNull();
 });
 
 for (const route of ["/", "/protocol/"]) {
@@ -47,24 +48,19 @@ for (const route of ["/", "/protocol/"]) {
     }
     expect([...counts].filter(([, count]) => count > 2)).toEqual([]);
   });
-
-  test(route + " one primary CTA", async ({ page }) => {
-    await page.goto(route);
-    const primary = page.locator('[data-cta="primary"]');
-    expect(await primary.count()).toBe(1);
-    await expect(page.locator('[data-price-card] a[data-cta="primary"]')).toBeVisible();
-  });
 }
 
-test("hero shows the vial and a touch-sized copy control", async ({ page }) => {
+test("homepage one primary CTA", async ({ page }) => {
+  await page.goto("/");
+  const primary = page.locator('[data-cta="primary"]');
+  expect(await primary.count()).toBe(1);
+  await expect(page.locator('[data-price-card] a[data-cta="primary"]')).toBeVisible();
+});
+
+test("hero shows the vial", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   const hero = page.locator("[data-hero]");
   await expect(hero.locator("img")).toBeInViewport({ ratio: 1 });
-  const copy = hero.getByRole("button", { name: "Copy discount code" });
-  const box = await copy.boundingBox();
-  expect(box?.width).toBeGreaterThanOrEqual(44);
-  expect(box?.height).toBeGreaterThanOrEqual(44);
-  await copy.press("Enter");
-  await expect(hero.getByRole("status")).toHaveText(/Code copied|Copy the code manually/);
+  await expect(hero.getByRole("button", { name: "Copy discount code" })).toHaveCount(0);
 });
