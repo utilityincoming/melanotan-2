@@ -5,19 +5,27 @@ const home = read("src/pages/index.astro");
 const html = read("dist/index.html");
 const text = markup => markup.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const links = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
-const slots = ["hero", "price-card", "protocol-home", "#vial", "final-cta", "sticky-bottom"];
-const labels = slots.map(slot => {
-  const match = links.filter(([_, attrs]) => slot === "#vial" ? attrs.includes('href="#vial"') :
-    new RegExp("utm_content=" + slot + '(?:&|")').test(attrs));
-  return match.length === 1 ? text(match[0][2]).split(/20% off|with code/)[0].trim() : "";
+const slots = [
+  ['href="/testing-and-coa/"', "Read a batch report"],
+  ['href="/protocol/"', "Study methods"],
+  ['href="/side-effects/"', "Trial findings"],
+  ['href="#vial"', "Back to the vial"],
+  ['href="/cost-per-dose/"', "See the cost breakdown"],
+  ['href="/mt-1-vs-mt-2/"', "Melanotan I (MT-1) comparison"],
+];
+const labels = slots.map(([href, expected]) => {
+  const match = links.filter(([_, attrs]) => attrs.includes(href));
+  return match.some(item => text(item[2]).includes(expected)) ? expected : "";
 });
 const hero = html.match(/<section\b[^>]*\bdata-hero\b[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
 const checks = {
   headline: text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "") === "Melanotan 2, 10 mg vial: what to expect",
   intro: !home.includes("Explore the research behind"),
-  comparison: ["router-mt1", "router-mt2"].every(slot => links.filter(([_, attrs]) => attrs.includes(`utm_content=${slot}"`)).length === 1),
+  comparison: html.includes('href="/protocol/"') && html.includes("Melanotan II (MT-2) study methods") &&
+    html.includes('href="/mt-1-vs-mt-2/"') && html.includes("Melanotan I (MT-1) comparison"),
   provenance: html.includes("Practice evidence") && html.includes("PMID 8637402"),
-  actions: labels.every(Boolean) && new Set(labels).size === 6,
+  actions: labels.every(Boolean) && new Set(labels).size === slots.length,
+  supplier: !/aminoclub\.com|utm_content=|rel="sponsored/.test(html),
   batch: /(?:>LOT PENDING<|>LOT [^<]+<\/a>)/.test(hero) && (html.match(/LOT PENDING/g) ?? []).length <= 1,
 };
 for (const [name, passed] of Object.entries(checks)) {

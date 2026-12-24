@@ -2,6 +2,8 @@
 
 Checked merged main at e739927 and the deployed homepage on December 7, 2026. This is a measurement prerequisite for the layout experiment.
 
+Supplier affiliate links recorded below were later removed. The current site has no aminoclub.com checkout destinations.
+
 | Check | Result |
 |---|---|
 | Supplier URL generation | Shared config builds direct links with utm_source=affiliate_marketing, code=MELANOTAN and a placement-specific utm_content. |

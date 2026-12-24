@@ -14,7 +14,7 @@ Preserve the static Astro architecture, existing design tokens, responsive layou
 
 ## Commercial information
 
-Use `src/config.ts` for supplier destinations, tracking and pricing. Preserve existing `utm_content` values. Use the shared money helpers for display. Keep affiliate disclosure visible, including the link to `/disclosure/`. Supplier CTAs open in a new tab with `rel="sponsored noopener"`. Scientific reference links are editorial. Describe estimates and discount conditions accurately.
+Use `src/config.ts` for pricing. Do not add supplier checkout or affiliate destinations. Use the shared money helpers for display. Keep the disclosure page linked from the footer. Scientific reference links are editorial. Describe estimates and discount conditions accurately.
 
 ## Verification
 

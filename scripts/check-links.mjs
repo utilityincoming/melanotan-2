@@ -1,11 +1,10 @@
-// Cross-platform check: "aminoclub.com" must only appear in src/config.ts
-// Fails with exit 1 if the literal is found in any other file.
+// Cross-platform check: "aminoclub.com" must not appear in src.
+// Fails with exit 1 if the literal is found in any scanned file.
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 
 const FORBIDDEN = "aminoclub.com";
-const ALLOWED = "src/config.ts";
 const EXTENSIONS = new Set([".astro", ".ts", ".tsx", ".mdx"]);
 const ROOT = "src";
 
@@ -23,7 +22,6 @@ function* walk(dir) {
 const violations = [];
 
 for (const file of walk(ROOT)) {
-  if (file === ALLOWED) continue;
   const content = readFileSync(file, "utf-8");
   if (content.includes(FORBIDDEN)) {
     violations.push(file);
@@ -31,12 +29,12 @@ for (const file of walk(ROOT)) {
 }
 
 if (violations.length > 0) {
-  console.error(`\nERROR: "${FORBIDDEN}" found outside ${ALLOWED}:\n`);
+  console.error(`\nERROR: "${FORBIDDEN}" found in:\n`);
   for (const v of violations) {
     console.error(`  ${v}`);
   }
-  console.error(`\nAll affiliate URLs must use config.ts -> affiliateUrl().\n`);
+  console.error(`\nSupplier affiliate destinations are not used on this site.\n`);
   process.exit(1);
 }
 
-console.log(`PASS: "${FORBIDDEN}" only in ${ALLOWED}`);
+console.log(`PASS: "${FORBIDDEN}" is absent from ${ROOT}`);

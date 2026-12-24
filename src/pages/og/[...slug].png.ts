@@ -72,12 +72,12 @@ const pages: Record<string, { title: string; subtitle: string }> = {
     subtitle: "An independent, evidence-based research resource",
   },
   disclosure: {
-    title: "Affiliate Disclosure",
-    subtitle: "Full transparency about how this site earns revenue",
+    title: "Disclosure",
+    subtitle: "How this site is funded",
   },
   privacy: {
     title: "Privacy Policy",
-    subtitle: "Hosting logs, cookies, and supplier referral links",
+    subtitle: "Hosting logs, cookies, and external links",
   },
 };
 

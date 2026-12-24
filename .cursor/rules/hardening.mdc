@@ -3,7 +3,7 @@ description: Constraints and release gates for the site hardening pass
 alwaysApply: true
 ---
 
-Preserve the exact source bytes of `affiliateUrl()` and all existing `utm_content` values. Compare them with the Phase 0 baseline. Keep the evidence-class table and its five checks intact.
+Do not restore `affiliateUrl()`, supplier checkout destinations, or `utm_content` tracking values. Keep the evidence-class table and its five checks intact.
 
 Render practice figures from a validated, typed source. Display the qualifier “common practice, not established by the cited trial” with each practice figure. Follow AGENTS.md for scientific sourcing. A populated field and a qualifier do not verify a claim. Use formulation-specific evidence for storage conditions and shelf life.
 

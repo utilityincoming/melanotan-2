@@ -5,14 +5,14 @@ import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 
 const title = "Privacy Policy for Visitors to the MT-2 Research Guide";
-const description = "Read how melanotan-2.com handles hosting logs, cookies and links to external sites, and what happens when you follow a referral from this MT-2 research guide.";
-export const lastReviewed = "2026-12-13";
+const description = "Read how melanotan-2.com handles hosting logs, cookies and links to external sites.";
+export const lastReviewed = "2026-12-24";
 ---
 
 <Base lastReviewed={lastReviewed} title={title} description={description} ogSlug="privacy">
   <h1>Privacy Policy</h1>
   <ReviewDate date={lastReviewed} />
-  <p class="mt-3 text-sand-muted text-lg">Read how this site handles hosting logs, cookies and affiliate referrals.</p>
+  <p class="mt-3 text-sand-muted text-lg">Read how this site handles hosting logs, cookies and external links.</p>
 
   <SectionHeading title="Visitor information" id="no-collection" />
   <div class="text-sand-muted leading-relaxed space-y-3">
@@ -24,26 +24,20 @@ export const lastReviewed = "2026-12-13";
     <p>
       Vercel serves this site and may process request data such as IP addresses and browser information.
       We use Vercel Web Analytics to count visits and page views without cookies and Speed Insights to measure page performance.{" "}
-      {import.meta.env.PUBLIC_PLAUSIBLE_ENABLED !== "true" && (
-        <span>We also count supplier link clicks in Vercel by page and link placement. Global Privacy Control and Do Not Track disable these click events.</span>
-      )}{" "}
       See <a class="underline" href="https://vercel.com/legal/privacy-policy">Vercel’s privacy policy</a> for details.
     </p>
   </div>
 
-  <SectionHeading title="Affiliate Links" id="affiliate" />
+  <SectionHeading title="External links" id="affiliate" />
   <div class="text-sand-muted leading-relaxed space-y-3">
     <p>
-      Outbound links to Amino Club are affiliate links. When you click one and make a
-      purchase, Amino Club may track the referral for commission attribution. This site
-      does not receive or store any data about your purchase. Refer to Amino Club's privacy
-      policy for their data practices.
+      Scientific reference links open the cited papers or regulator pages. This site does not send readers to a supplier checkout.
     </p>
   </div>
 
   <SectionHeading title="Cookies" id="cookies" />
   <div class="text-sand-muted leading-relaxed space-y-3">
-    {import.meta.env.PUBLIC_PLAUSIBLE_ENABLED === "true" && <p>You can opt in to Plausible statistics in the footer and turn them off there at any time. Your browser stores your choice locally. Plausible receives the page path, supplier click placement and performance measurements. Global Privacy Control and Do Not Track disable collection.</p>}
+    {import.meta.env.PUBLIC_PLAUSIBLE_ENABLED === "true" && <p>You can opt in to Plausible statistics in the footer and turn them off there at any time. Your browser stores your choice locally. Plausible receives the page path and performance measurements. Global Privacy Control and Do Not Track disable collection.</p>}
     <p>This site does not set cookies. No first-party cookies. No third-party cookies.</p>
   </div>
 

@@ -16,9 +16,6 @@ const { homepage = false } = Astro.props;
     <p class="mt-4 max-w-prose text-base leading-relaxed text-sand">
       {homepage ? <>For research use only. MT-2: {REGULATORY.mt2.status}.</> : <>MT-2: {REGULATORY.mt2.status}. For research use only. This site does not provide medical advice.</>}
     </p>
-    {(homepage || Astro.url.pathname === "/protocol/") && (
-      <p class="mt-3 text-sm text-sand-muted">Affiliate link · we may earn a commission at no cost to you.</p>
-    )}
     <div class="mt-6 flex flex-col border-t border-bronze/40 pt-4 text-sm text-sand-muted sm:flex-row sm:items-center sm:justify-between">
       <p>&copy; 2027 Melanotan-2.com</p>
       <nav aria-label="Footer" class="flex flex-wrap gap-x-5">

@@ -4,7 +4,7 @@ import { claims } from "../content/claim-registry";
 import ProvenanceBlock from "../components/ProvenanceBlock.astro";
 import { sideEffectRows, uvStudy, erectionFinding } from "../content/study-findings";
 import { FORMAT_COST, REGULATORY, regulatoryRow, PMIDS } from "../content/claims";
-import { estimatedPrice, money } from "../lib/format";
+import { money } from "../lib/format";
 import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
 import Base from "../layouts/Base.astro";
 import PriceCard from "../components/PriceCard.astro";
@@ -21,8 +21,6 @@ import DecisionRouter from "../components/DecisionRouter.astro";
 import KitBlock from "../components/KitBlock.astro";
 import ComparisonTable from "../components/ComparisonTable.astro";
 import AeoFaqSection from "../components/AeoFaqSection.astro";
-import AffiliateCta from "../components/AffiliateCta.astro";
-import CodeCopy from "../components/CodeCopy.astro";
 import EmailCapture from "../components/EmailCapture.astro";
 import EvidenceMap from "../components/EvidenceMap.astro";
 import ReviewDate from "../components/ReviewDate.astro";
@@ -30,7 +28,7 @@ import { faqItems, overviewFaq, sexualDesireAnchor } from "../content/faq";
 import { expectationStages, stagesClosing } from "../content/stages";
 import {
   NET_PRICE,
-  DISCOUNT_CODE,
+  DISCOUNT_PCT,
   DOSES_PER_VIAL,
   DOSE_MCG,
   COST_PER_DOSE,
@@ -92,7 +90,7 @@ const homeFaq = overviewFaq.map(item => {
   return item;
 });
 const expectation = "Expectation · practice, not trial data";
-export const lastReviewed = "2026-12-15";
+export const lastReviewed = "2026-12-24";
 ---
 
 <Base ogSlug="home" lastReviewed={lastReviewed}
@@ -115,12 +113,8 @@ export const lastReviewed = "2026-12-15";
     <p class="mt-3 text-sm text-sand-muted">For research use only. {REGULATORY.mt2.status}.</p>
     <ReviewDate date={lastReviewed} />
     <div class="mt-3 max-w-md max-md:mx-auto">
-      <CodeCopy code={DISCOUNT_CODE} price={money(NET_PRICE)} />
-      <div class="mt-3">
-        <AffiliateCta priority="secondary" source="hero" label={`Open the vial listing — ${estimatedPrice(NET_PRICE)}`} size="lg" class="w-full max-sm:px-2 max-md:py-2 shadow-[0_0_0_1px_rgba(208,138,62,0.35)]" />
-      </div>
-      <p class="mt-2 text-left text-xs text-sand-muted">
-        Copy <span class="font-mono text-sand">{DISCOUNT_CODE}</span>, open the listing, then confirm the discount at checkout.
+      <p class="text-left text-sm text-sand-muted">
+        Estimated vial price {money(NET_PRICE)} if a {DISCOUNT_PCT}% discount applies. This is a pricing example, not a checkout offer.
       </p>
       <div class="mt-3 text-left">
         <MatchLotCallout compact />
@@ -201,7 +195,7 @@ export const lastReviewed = "2026-12-15";
   </section>
 
   <section aria-labelledby="offer" class="mt-8">
-    <SectionHeading title="Research vial offer" id="offer" subtitle="Copy the code before you leave this page. Confirm it still applies at Amino Club checkout." />
+    <SectionHeading title="Research vial price example" id="offer" subtitle="The figures below divide a 10 mg vial into nominal portions. Confirm any current supplier price separately." />
     <div class="mt-4">
       <PriceCard />
     </div>
@@ -228,10 +222,6 @@ export const lastReviewed = "2026-12-15";
   <SectionHeading title="What a research cycle tested" id="protocol" />
   <ProvenanceBlock />
   <p class="mt-4"><a class="underline" href="/protocol/#loading">Read the study methods and sources</a>.</p>
-  <div class="mt-6 flex justify-center">
-    <AffiliateCta source="protocol-home" label="Continue to the 10 mg listing" size="md" />
-  </div>
-
   <section aria-labelledby="questions" class="mt-8">
     <SectionHeading title="Four questions you might have" id="questions" />
     <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
@@ -252,7 +242,7 @@ export const lastReviewed = "2026-12-15";
     Sources: <a href="/side-effects/" class="text-hot underline underline-offset-2">MT-2 side effects and study sources</a>
   </p>
 
-  <a class="underline" href="#vial">Back to the vial offer</a>
+  <a class="underline" href="#vial">Back to the vial</a>
 
   <!-- Comparison -->
   <SectionHeading title="MT-1 vs MT-2" id="comparison" subtitle="Two melanocortin peptides, different receptor profiles." />
@@ -339,17 +329,13 @@ export const lastReviewed = "2026-12-15";
       <div>
         <h2 id="vial-listing" class="text-sand">Melanotan 2, 10 mg research vial</h2>
         <p class="mt-3 text-sand-muted">
-          Estimated <strong class="text-sand">{money(NET_PRICE)}</strong> if code{" "}
-          <span class="font-mono text-sand">{DISCOUNT_CODE}</span> applies.
-          Confirm the final price at checkout. Research use only.
+          Estimated <strong class="text-sand">{money(NET_PRICE)}</strong> if a {DISCOUNT_PCT}% discount applies.
+          Research use only.
         </p>
-        <div class="mt-4">
-          <CodeCopy code={DISCOUNT_CODE} price={money(NET_PRICE)} />
-        </div>
-        <p class="mt-3 text-sm"><a class="underline" href="#offer-steps">How to use the offer</a></p>
+        <p class="mt-3 text-sm"><a class="underline" href="/cost-per-dose/">See the cost-per-dose arithmetic</a></p>
       </div>
       <div>
-        <AffiliateCta source="final-cta" label="Open Amino Club with code ready" size="md" showSuffix={false} class="w-full" />
+        <a href="/testing-and-coa/" class="inline-flex w-full min-h-11 items-center justify-center rounded-md border-2 border-bronze px-5 py-2.5 text-base font-semibold text-bronze hover:bg-bronze hover:text-ink">Read a batch report</a>
       </div>
     </div>
   </section>
