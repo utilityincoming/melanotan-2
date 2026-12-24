@@ -16,4 +16,4 @@ Wire these four failure conditions to `npm run check:practice` and CI:
 1. A required Practice field is missing, empty after trimming, or contains “No figure established” where a figure is required. Keep an unsupported figure out of publication and report the missing source.
 2. A rendered Expectation stage has neither a digit nor a time word (day, week, minute or hour, including plurals). Check each stage separately.
 3. A rendered practice table under “What researchers commonly do” contains an empty data cell, including whitespace-only cells.
-4. The homepage hero lacks a visible “LOT PENDING” badge when `BATCH.lot` is null. Inspect the rendered hero so an unrelated footer or COA badge cannot satisfy the gate.
+4. The homepage hero shows a visible “LOT PENDING” badge, a “Read a batch report” CTA, or “Review” in the title. Inspect the rendered hero and title so leftover store framing cannot pass the gate.
