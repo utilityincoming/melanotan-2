@@ -37,7 +37,7 @@ not a medicine, and not medical advice."
 ### / (Home)
 
 Hero: identity, regulatory status, and the 1996 pilot finding. Research use only.
-LOT PENDING remains visible when the batch lot is null.
+Do not show a LOT PENDING badge. If a sample report remains, label it “SAMPLE REPORT · illustration only”.
 
 Sections (in order): RUO bar → nav → hero → trust bar → evidence classes →
 mechanism → trial-window notes → portion arithmetic → research timeline →
