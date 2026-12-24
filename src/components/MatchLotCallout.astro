@@ -7,7 +7,7 @@ const { compact = false } = Astro.props;
 <aside class:list={["rounded-md border border-bronze/30 bg-ink-soft", compact ? "px-3 py-2 text-xs" : "px-4 py-3 text-sm"]} aria-label="Match lot on vial to COA">
   <p class="text-sand font-medium">Match lot on vial to COA</p>
   <p class:list={["text-sand-muted", compact ? "mt-0.5" : "mt-1"]}>
-    Compare the lot identifier on the vial with the sample identifier on the certificate before reading any result.
+    Compare the lot identifier on the vial you have with the sample identifier on the certificate before reading any result.
     {" "}
     <a class="underline underline-offset-2" href="/testing-and-coa/#coa-contents">How to read a batch report</a>
   </p>
