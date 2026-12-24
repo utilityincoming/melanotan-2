@@ -3,7 +3,6 @@ import CoaExample from "../components/CoaExample.astro";
 import CoaLimits from "../components/CoaLimits.astro";
 import DiagramImage from "../components/DiagramImage.astro";
 import MatchLotCallout from "../components/MatchLotCallout.astro";
-import LotBadge from "../components/viz/LotBadge.astro";
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 
@@ -16,7 +15,7 @@ export const lastReviewed = "2026-12-24";
 <Base article={headline} articleType="TechArticle" lastReviewed={lastReviewed} title={title} description={description} ogSlug="testing-and-coa">
   <h1>{headline}</h1>
   <p class="mt-3 text-sand-muted text-lg max-w-2xl">
-    A certificate of analysis reports measurements for a particular sample. Start by matching the lot number on the report to the vial.
+    A certificate of analysis reports measurements for a particular sample. Start by matching the lot number on the report to the vial you have.
   </p>
   <div class="mt-4 max-w-xl">
     <MatchLotCallout />
@@ -26,14 +25,13 @@ export const lastReviewed = "2026-12-24";
       name="lot-match"
       alt="Illustration of a vial label and certificate of analysis sharing the same example lot identifier EX-042."
     />
-    <figcaption class="mt-2 text-sm text-sand-muted">Match the lot on the vial to the report before reading any result.</figcaption>
+    <figcaption class="mt-2 text-sm text-sand-muted">Match the lot on the vial you have to the report before reading any result.</figcaption>
   </figure>
 
   <SectionHeading title="Why Testing Matters" id="why" />
   <div class="text-sand-muted leading-relaxed space-y-4">
     <p>
-      A research peptide supplier ships a vial labeled "Melanotan 2 10 mg." Without analytical
-      verification, the vial could contain any of the following:
+      If you already have a vial labeled "Melanotan 2 10 mg," a batch report is how you check what a laboratory measured for that lot. Without those measurements, the vial could contain any of the following:
     </p>
     <ul class="list-disc ml-5 space-y-2">
       <li>Melanotan 2 at the stated purity and mass (the goal).</li>
@@ -43,7 +41,7 @@ export const lastReviewed = "2026-12-24";
       <li>Mannitol or other fillers inflating the visible powder mass without active peptide.</li>
     </ul>
     <p>
-      Read the methods and results together. A report for a different lot cannot establish the contents of this vial.
+      Read the methods and results together. A report for a different lot cannot establish the contents of the vial you have.
     </p>
   </div>
 
@@ -52,8 +50,7 @@ export const lastReviewed = "2026-12-24";
   </div>
 
   <SectionHeading title="How do you match a certificate of analysis to a vial?" id="coa-contents" />
-  <p class="mb-4 text-sand-muted">Compare the lot identifier on the vial with the identifier on the report. Then check the laboratory, test date, method and result for that sample.</p>
-  <LotBadge />
+  <p class="mb-4 text-sand-muted">Compare the lot identifier on the vial you have with the identifier on the report. Then check the laboratory, test date, method and result for that sample.</p>
   <CoaExample />
   <section aria-labelledby="purity" class="card mb-5">
     <h3 id="purity">What does purity tell you?</h3>
