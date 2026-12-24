@@ -6,7 +6,6 @@ import { sideEffectRows, uvStudy, erectionFinding } from "../content/study-findi
 import { REGULATORY, regulatoryRow, PMIDS } from "../content/claims";
 import ReceptorSchematic from "../components/viz/ReceptorSchematic.astro";
 import Base from "../layouts/Base.astro";
-import LotBadge from "../components/viz/LotBadge.astro";
 import MatchLotCallout from "../components/MatchLotCallout.astro";
 import DiagramImage from "../components/DiagramImage.astro";
 import PhotoSlot from "../components/viz/PhotoSlot.astro";
@@ -24,8 +23,8 @@ import { faqItems, overviewFaq, sexualDesireAnchor } from "../content/faq";
 import { expectationStages, stagesClosing } from "../content/stages";
 import { DOSES_PER_VIAL, DOSE_MCG } from "../config";
 
-const title = "Melanotan 2 Review: Studies, Limits, and Vial Checks";
-const description = "Melanotan 2 review of small human trials, case reports, and MT-2 COA limits. Research use only — not medical advice.";
+const title = "Melanotan 2: Studies, Limits, and Batch Checks";
+const description = "Independent briefing on small human trials, case reports, and MT-2 batch-report limits. Research use only, not medical advice.";
 
 const timingEvents = [
   {
@@ -70,10 +69,13 @@ const comparisonRows = [
 ];
 const homeFaq = overviewFaq.map(item => {
   if (item.id === "what-is-melanotan-2-mt-2") {
-    return { ...item, bullets: ["2 of 3 showed increased pigmentation at follow-up.", "The crossover study recorded erectile responses in 8 of 10 men."] };
+    return { ...item, bullets: ["Pigmentation was assessed at the week-3 check.", "The crossover study recorded erectile responses in 8 of 10 men."] };
   }
   if (item.answer === claims.trialSummary.text) {
     return { ...item, answer: "Compared with placebo, MT-2 led to more reports of nausea, reduced appetite, stretching and yawning in a trial of 10 men." };
+  }
+  if (item.id === "how-does-melanotan-2-work-in-the-body") {
+    return { ...item, answer: [claims.receptorProfile.text, claims.mechanism.text].join(" ") };
   }
   return item;
 });
@@ -89,14 +91,13 @@ export const lastReviewed = "2026-12-24";
   <!-- Hero -->
   <section id="vial" data-hero class="relative md:pr-[35%] pt-3 pb-6 max-md:text-center md:pt-10 md:pb-16 overflow-hidden">
     <p class="kicker relative max-md:mb-1">Research briefing</p>
-    <h1 class="text-balance relative">Melanotan 2, 10 mg vial: studies, limits, and batch checks</h1>
+    <h1 class="text-balance relative">Melanotan 2: what the human studies show, and where they stop.</h1>
     <div class="mx-auto w-full max-w-[184px] mt-3 md:mt-0 md:max-w-[320px] md:absolute md:right-0 md:top-6 md:w-1/3">
       <PhotoSlot />
-      <LotBadge />
     </div>
     <p class="mt-2 text-sand-muted text-base max-md:leading-snug md:mt-5 md:text-lg prose text-pretty max-md:mx-auto">
       <ClaimText id="structure" />{" "}
-      <ClaimText id="pilotDesign" />{" "}
+      <a class="underline" href="/protocol/#loading">See the 1996 pilot methods</a>.{" "}
       <ClaimText id="pilotPigment" />{" "}
       <a class="underline" href={claims.pilotPigment.sourceHref} target="_blank" rel="noopener">Read the pilot on PubMed</a>.
     </p>
@@ -107,12 +108,16 @@ export const lastReviewed = "2026-12-24";
       </div>
       <p class="mt-4 text-sm text-sand-muted">Read first</p>
       <div class="flex flex-wrap items-center justify-center gap-x-5 text-sm md:justify-start">
-        <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/testing-and-coa/">Read a batch report</a>
+        <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/testing-and-coa/">How to read a batch report</a>
         <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/protocol/">Study methods</a>
         <a class="inline-flex min-h-11 items-center underline underline-offset-4" href="/side-effects/">Trial findings</a>
       </div>
     </div>
   </section>
+
+  <p class="mt-4 text-sm text-sand-muted">
+    If you already have a vial, start at <a class="underline" href="#quality">batch checks</a>. If you do not, start at <a class="underline" href="#evidence-map">evidence classes</a>.
+  </p>
 
   <TrustBar />
 
@@ -131,7 +136,7 @@ export const lastReviewed = "2026-12-24";
   <SectionHeading title="How does MT-2 affect pigmentation?" id="mechanism" />
 
   <p class="mt-3 text-sand-muted"><ClaimText id="mechanism" cite /> <a class="underline" href="/how-melanotan-2-works/">Follow the signal from MC1R to melanin</a>.</p>
-  <p class="mb-5 text-sand-muted">Pigmentation rose in 2 of 3. <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`} target="_blank" rel="noopener">Dorr et al., 1996</a>.</p>
+  <p class="mb-5 text-sand-muted">The 1996 pilot assessed pigmentation one week after dosing ended. <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.dorr1996}/`} target="_blank" rel="noopener">Dorr et al., 1996</a>.</p>
   <figure class="mb-5">
     <DiagramImage
       name="mc1r-pathway"
@@ -197,15 +202,15 @@ export const lastReviewed = "2026-12-24";
   <p class="mt-4 text-sm"><a class="text-hot underline underline-offset-2" href="/about/#references">Browse the human study references</a></p>
 
   <!-- Protocol -->
-  <SectionHeading title="What a research cycle tested" id="protocol" />
-  <ProvenanceBlock />
+  <SectionHeading title="What the 1996 MT-2 pilot tested" id="protocol" />
+  <ProvenanceBlock brief />
   <p class="mt-4"><a class="underline" href="/protocol/#loading">Read the study methods and sources</a>.</p>
   <section aria-labelledby="questions" class="mt-8">
     <SectionHeading title="Four questions the studies can answer" id="questions" />
     <span class="inline-block rounded-full border hairline px-3 py-1 text-xs text-sand-muted">{expectation}</span>
     <dl class="grid gap-4 mt-3 sm:grid-cols-2">
       <div class="card"><dt class="font-semibold">What did the trials report about nausea?</dt><dd>Nausea was more frequent with MT-2 than placebo in a trial of 10 men. The crossover trial monitored participants for 6 hours.</dd></div>
-      <div class="card"><dt class="font-semibold">When was pigmentation assessed?</dt><dd>The week 3 result was a group finding in 2 of 3 volunteers. The <a class="underline" href="#changes">pilot timeline</a> shows the published 2-week dosing window and the week 3 check.</dd></div>
+      <div class="card"><dt class="font-semibold">When was pigmentation assessed?</dt><dd>The week 3 result was a group finding. The <a class="underline" href="#changes">pilot timeline</a> shows the published 2-week dosing window and the week 3 check.</dd></div>
       <div class="card"><dt class="font-semibold">What does a batch report prove?</dt><dd><ClaimText id="lotMatch" /> Match its lot number to the vial, then <a class="underline" href="/testing-and-coa/">check which tests the lab ran</a>. Human safety is a separate question.</dd></div>
       <div class="card"><dt class="font-semibold">What if a mole changes?</dt><dd><ClaimText id="moleReferral" cite /> A <a class="underline" href="/side-effects/">published case report</a> describes skin changes after MT-2 exposure.</dd></div>
     </dl>
@@ -223,7 +228,7 @@ export const lastReviewed = "2026-12-24";
   <a class="underline" href="#vial">Back to the briefing</a>
 
   <!-- Comparison -->
-  <SectionHeading title="MT-1 vs MT-2" id="comparison" subtitle="Two melanocortin peptides, different receptor profiles." />
+  <SectionHeading title="MT-1 vs MT-2" id="comparison" subtitle="Two melanocortin peptides, compared by study findings and regulatory status." />
   <ComparisonTable rows={comparisonRows} />
   <section aria-labelledby="readers" class="mt-8">
     <SectionHeading title="Where to read next" id="readers" />
@@ -305,9 +310,9 @@ export const lastReviewed = "2026-12-24";
   <section aria-labelledby="vial-listing" class="card mt-section border-bronze/30">
     <div class="grid items-start gap-6 md:grid-cols-2 md:gap-10">
       <div>
-        <h2 id="vial-listing" class="text-sand">Match the lot before reading a result</h2>
+        <h2 id="vial-listing" class="text-sand">Match the lot on the vial you have</h2>
         <p class="mt-3 text-sand-muted">
-          A batch report applies only when its lot identifier matches the vial.
+          A batch report applies only when its lot identifier matches the vial in your possession.
           Research use only.
         </p>
       </div>
@@ -317,7 +322,7 @@ export const lastReviewed = "2026-12-24";
           data-priority="primary"
           data-cta="primary"
           class="inline-flex w-full min-h-11 items-center justify-center rounded-md border-2 border-bronze px-5 py-2.5 text-base font-semibold text-bronze hover:bg-bronze hover:text-ink"
-        >Read a batch report</a>
+        >How to read a batch report</a>
       </div>
     </div>
   </section>
