@@ -22,7 +22,7 @@ function scan(dir) {
       continue;
     }
     if (!/\.(astro|mdx?|[cm]?[jt]sx?)$/.test(file) ||
-        ["src/content/claims.ts", "src/lib/format.ts"].includes(file)) continue;
+        ["src/content/claims.ts"].includes(file)) continue;
     const lines = readFileSync(file, "utf8").split("\n");
     for (const [index, line] of lines.entries()) {
       const terms = line.match(/\b(?:FDA|Scenesse|approved)\b|(?:\$|&#36;|&dollar;)\s*(?:\d[\d,.]*|\$\{)|["']\$["']\s*\+/gi);

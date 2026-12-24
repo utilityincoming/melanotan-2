@@ -18,11 +18,6 @@ export const regulatoryRow = {
   mt2: REGULATORY.mt2.status,
 };
 
-export const FORMAT_COST: { value: boolean | null; note: string } = {
-  value: null,
-  note: "The public catalog does not establish comparable 2 mg or 5 mg MT-2 vial prices.",
-};
-
 export const SUBJECT_COUNT: { value: number | null; verified: boolean } = {
   value: 3,
   verified: true,

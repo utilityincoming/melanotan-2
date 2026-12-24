@@ -7,7 +7,7 @@ async function violations(page: Page, route: string) {
     const issues: string[] = [];
     const primary = document.querySelectorAll('[data-priority="primary"]');
     if (route === "/") {
-      if (primary.length !== 1 || !primary[0]?.closest("[data-price-card]")) issues.push("primary CTA");
+      if (primary.length !== 1 || primary[0]?.getAttribute("href") !== "/testing-and-coa/") issues.push("primary CTA");
     } else if (primary.length) {
       issues.push("primary CTA");
     }
