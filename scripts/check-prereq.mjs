@@ -19,7 +19,7 @@ const labels = slots.map(([href, expected]) => {
 });
 const hero = html.match(/<section\b[^>]*\bdata-hero\b[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
 const checks = {
-  headline: text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "") === "Melanotan 2: what the human studies show, and where they stop.",
+  headline: text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "") === "Melanotan 2: what the human studies measured, the gaps, and how to check a vial",
   intro: !home.includes("Explore the research behind"),
   comparison: html.includes('href="/protocol/"') && html.includes("Melanotan II (MT-2) study methods") &&
     html.includes('href="/mt-1-vs-mt-2/"') && html.includes("Melanotan I (MT-1) comparison"),
