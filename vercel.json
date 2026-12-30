@@ -65,5 +65,7 @@
         }
       ]
     }
-  ]
+  ],
+  "installCommand": "npm ci",
+  "buildCommand": "npm audit --include=dev && npm audit --omit=dev && node verify-svg.mjs && npm run check:prereq && for t in practice stale claim-fixtures fragments spacing llms faq-schema expectation; do npm run check:$t || exit 1; done"
 }
