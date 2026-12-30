@@ -28,19 +28,19 @@
     "check:claim-fixtures": "node --test scripts/claims2-fixtures.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/mdx": "^8.2.1",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
-    "astro": "^7.5.2",
-    "satori": "^0.67.0",
+    "astro": "^7.5.5",
+    "satori": "^0.67.1",
     "tailwindcss": "^4.3.5",
     "upng-js": "^2.1.0",
     "web-vitals": "^5.3.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
-    "wrangler": "^4.175.0"
+    "@playwright/test": "^1.66.1",
+    "wrangler": "^4.177.0"
   }
 }
