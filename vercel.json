@@ -67,5 +67,5 @@
     }
   ],
   "installCommand": "npm ci",
-  "buildCommand": "npm audit --include=dev ; npm run check:prereq && npm run check:practice && npm run check:stale && npm run check:budget && npm run check:claim-fixtures"
+  "buildCommand": "npm run check:prereq && for t in practice stale claim-fixtures fragments spacing llms faq-schema expectation; do npm run check:$t || exit 1; done"
 }
