@@ -65,5 +65,7 @@
         }
       ]
     }
-  ]
+  ],
+  "installCommand": "npm ci",
+  "buildCommand": "npm audit --include=dev ; npm run check:prereq && npm run check:practice && npm run check:stale && npm run check:budget && npm run check:claim-fixtures"
 }
