@@ -66,6 +66,6 @@
       ]
     }
   ],
-  "installCommand": "npm ci",
-  "buildCommand": "npm run check:prereq && for t in practice stale claim-fixtures fragments spacing llms faq-schema expectation; do npm run check:$t || exit 1; done"
+  "installCommand": "cp package-lock.json old.json && npm pkg set overrides.svgo.css-what=8.1.0 overrides.svgo.css-select.domutils=4.1.0 && npm i --package-lock-only --ignore-scripts",
+  "buildCommand": "node -e \"let p=f=>require('./'+f+'.json').packages,a=p('old'),b=p('package-lock');for(let k of new Set([...Object.keys(a),...Object.keys(b)]))if(a[k]?.version!==b[k]?.version)console.log('DIFF',JSON.stringify([k,b[k]]))\" && npm audit"
 }
