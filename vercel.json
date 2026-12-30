@@ -65,7 +65,5 @@
         }
       ]
     }
-  ],
-  "installCommand": "npm i --package-lock-only && node -e \"for(let [k,v] of Object.entries(require('./package-lock.json').packages))if(/(runtime|vite-plugin-astro|\\/astro)$/.test(k))console.log(k,v.version,v.integrity,v.dependencies?.['@astrojs/runtime'])\" && npm ci",
-  "buildCommand": "npm audit --include=dev ; npm run check:prereq && npm run check:stale"
+  ]
 }
