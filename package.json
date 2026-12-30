@@ -33,7 +33,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
-    "astro": "^7.5.3",
+    "astro": "^7.5.5",
     "satori": "^0.67.1",
     "tailwindcss": "^4.3.5",
     "upng-js": "^2.1.0",
