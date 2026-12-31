@@ -73,7 +73,7 @@ const pages: Record<string, { title: string; subtitle: string }> = {
   },
   disclosure: {
     title: "Disclosure",
-    subtitle: "How this site is funded",
+    subtitle: "Commercial relationships and editorial independence",
   },
   privacy: {
     title: "Privacy Policy",

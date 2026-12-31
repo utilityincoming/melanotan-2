@@ -33,6 +33,13 @@ export const PMIDS = {
   wessells1998: "9679884",
   wessells2000: "11035391",
   mallory2021: "33460908",
+  nelson2012: "23121206",
+  kaski2013: "23648958",
+  hjuler2014: "24355990",
+  peters2020: "31953620",
+  yassin2025: "40210573",
+  vadner2026: "42328529",
+  elms2026: "43060386",
 } as const satisfies Record<keyof typeof references, string>;
 
 export const mt2ApprovalAnchor = "is-melanotan-2-fda-approved";

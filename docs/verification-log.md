@@ -67,6 +67,23 @@ H = homepage, P = protocol, S = side effects. Findings recur in the timeline, ex
 | offer-math, catalog-water, batch-state, reference-count · H/P shared commercial blocks | Separate product/operational data from clinical claims. The example is 10,000 mcg divided by 250 mcg = 40 nominal portions. The configured 20% discount on $29.95 yields $23.96, or $0.60 per nominal portion rounded. Catalog water, prices and discount eligibility belong to the catalog/config owner. Cart eligibility was not tested. A null lot and the bibliography count come from their respective records. Neither proves batch verification. |
 | evidence-classification · H evidence map and five checks | Editorial rules distinguish trial populations, case observations, different compounds and tested samples. Keep the rules intact. Point their examples to the reviewed claims above. Navigation, subscription cadence, disclosures, dates, CTA labels and illustrative catalog images are outside the biomedical registry. |
 
+## Serious case reports, reviewed 2026-12-31
+
+Searched PubMed for `melanotan` or `MT-II` with case-report, letter, toxicity, naevi, melanoma and priapism terms (47 records). Each published row names MT-2 as the compound. None estimates frequency or establishes cause.
+
+| ID | Passage read | Finding and limit |
+|---|---|---|
+| rhabdomyolysis | Nelson 2012, abstract | Injected substance matched an MT-2 standard by mass spectrometry. Urine screen was positive for opiates. [PMID 23121206](https://pubmed.ncbi.nlm.nih.gov/23121206/) |
+| renalInfarction | Peters 2020, full text | About 50% of the right kidney affected. A forensic lab confirmed MT-2 in the patient's sample. No embolic source found. Authors call MT-2 the most likely cause. [PMID 31953620](https://pubmed.ncbi.nlm.nih.gov/31953620/) |
+| priapism | Mallory 2021, full text | 30-hour erection, surgical decompression, erectile dysfunction at 15 weeks. Six years of earlier use. [PMID 33460908](https://pubmed.ncbi.nlm.nih.gov/33460908/) |
+| melanomaSkin | Hjuler 2014, abstract | Sunbed use alongside MT-2. [PMID 24355990](https://pubmed.ncbi.nlm.nih.gov/24355990/) |
+| melanomaSecond | Elms 2026, full text | Personal and family history of melanoma, frequent tanning bed use. [PMID 43060386](https://pubmed.ncbi.nlm.nih.gov/43060386/) |
+| melanomaInSitu | Vadner 2026, full text | MT-2 then MT-1, tanning beds, testosterone, family history. [PMID 42328529](https://pubmed.ncbi.nlm.nih.gov/42328529/) |
+| melanomaMouth | Yassin Alsabbagh 2025, abstract | Authors pose the association as a question. Full text not read. [PMID 40210573](https://pubmed.ncbi.nlm.nih.gov/40210573/) |
+| encephalopathy | Kaski 2013, title only | No indexed abstract. The title says “melanotan”. Needed: the full letter, to confirm the compound. [PMID 23648958](https://pubmed.ncbi.nlm.nih.gov/23648958/) |
+
+Held back because the passage read says only “melanotan”: Dreyer 2019 priapism (30796078), Dickson 2025 pyoderma gangrenosum (41487785), Ong 2012 melanoma in situ (22724573), Paurobally 2011 melanoma (21564053) and Mullins 2027 rhabdomyolysis with a synthetic cannabinoid (42981758). Bonchev 2026 oral pigmentation (41752902) names MT-2 and could be added as a non-serious effect. Devlin 2013 (23537392) names MT-2 and priapism in its title and has no abstract.
+
 ### Handoff
 
 The shared owners are `src/content/study-findings.ts` (all seven effect rows), `protocols.ts` (trial methods), `practice.ts` and `figures.ts` (eight public anchors), `claims.ts` and `references.ts` (identifiers and regulators), and `faq.ts` (the homepage overview answers). Inline consumers include the homepage timeline and expectation stages, both comparison graphics, the ruler and reconstitution strip, the protocol storage table and the urgent-care panel. Preserve these occurrences when mapping IDs. Do not count a repeated finding, a later review by the same investigators or a second rendering of a table as independent evidence.
