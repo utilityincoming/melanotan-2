@@ -4,12 +4,13 @@ import ClaimText from "./ClaimText.astro";
 interface Props {
   rows: ReadonlyArray<readonly [string, ClaimId]>;
   showStudyTypes?: boolean;
+  label?: string;
 }
-const { rows, showStudyTypes } = Astro.props;
+const { rows, showStudyTypes, label = "Reported effects and study findings" } = Astro.props;
 ---
 
-<div class="overflow-x-auto" tabindex="0" role="region" aria-label="Reported effects and study findings">
-  <table aria-label="Reported effects and study findings" class="max-sm:block w-full text-sm text-left">
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label={label}>
+  <table aria-label={label} class="max-sm:block w-full text-sm text-left">
     <thead class="max-sm:sr-only border-b hairline">
       <tr>
         <th scope="col" class="py-3 pr-4 text-sand-muted font-medium text-xs uppercase tracking-wider">Effect</th>

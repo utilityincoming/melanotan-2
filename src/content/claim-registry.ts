@@ -17,7 +17,7 @@ export const claimSchema = z.discriminatedUnion("status", [
   core.extend({ status: z.literal("unverified"), sourceHref: href.nullable(), needed: phrase }),
 ]);
 export type Claim = z.infer<typeof claimSchema>;
-type Entry = Omit<Claim, "id" | "checkedOn"> & { needed?: string };
+type Entry = Omit<Claim, "id" | "checkedOn"> & { needed?: string; checkedOn?: string };
 
 function study(key: keyof typeof PMIDS, source: string, text: string, kind: Claim["class"] = "trial finding"): Entry {
   return { text, class: kind, source, sourceHref: `https://pubmed.ncbi.nlm.nih.gov/${PMIDS[key]}/`, status: "verified" };
@@ -31,6 +31,8 @@ function missing(text: string, needed: string, figureLabel?: string): Entry {
 const pilot = (text: string) => study("dorr1996", "Dorr et al., 1996", text);
 const crossover = (text: string) => study("wessells1998", "Wessells et al., 1998", text);
 const caseReport = (text: string) => study("schulze2014", "Schulze et al., 2014", text, "case report");
+const seriousEvent = (key: keyof typeof PMIDS, source: string, text: string): Entry =>
+  ({ ...study(key, source, text, "case report"), checkedOn: "2026-12-31" });
 
 const entries = {
   startDose: missing("250 mcg", "An MT-2 use survey documenting starting amounts.", "Starting amount"),
@@ -58,6 +60,15 @@ const entries = {
   monitoring: crossover("The crossover trial monitored erections in men with psychogenic erectile dysfunction for six hours."),
   darkening: caseReport("A case report describes pre-existing moles becoming darker after MT-II exposure."),
   newMoles: caseReport("The same case report describes newly appearing moles. Its findings cannot establish how often these changes occur."),
+  rhabdomyolysis: seriousEvent("nelson2012", "Nelson et al., 2012", "A 39-year-old man developed a racing heart, tremors, muscle breakdown and impaired kidney function after a 6 mg injection. Laboratory testing identified the substance as MT-2."),
+  renalInfarction: seriousEvent("peters2020", "Peters et al., 2020", "A 45-year-old man lost blood supply to about half of one kidney three weeks after his latest MT-2 injection. The authors judged MT-2 the most likely cause."),
+  priapism: seriousEvent("mallory2021", "Mallory et al., 2021", "A 55-year-old man needed surgery for a painful erection that had lasted 30 hours after an MT-2 injection. He reported erectile dysfunction 15 weeks later."),
+  melanomaSkin: seriousEvent("hjuler2014", "Hjuler and Lorentzen, 2014", "A 20-year-old woman had a melanoma removed about three months after a course of MT-2 injections. She had also used sunbeds."),
+  melanomaSecond: seriousEvent("elms2026", "Elms et al., 2026", "A 46-year-old man with a previous melanoma was diagnosed with another after about five weeks of daily MT-2 injections. He had also used tanning beds often."),
+  melanomaInSitu: seriousEvent("vadner2026", "Vadner and Smith, 2026", "A 49-year-old man had five melanomas in situ removed after using MT-2, then MT-1, alongside tanning beds. His existing moles had darkened within about a week."),
+  melanomaMouth: seriousEvent("yassin2025", "Yassin Alsabbagh et al., 2025", "A 22-year-old woman was diagnosed with melanoma in the mouth after using an MT-2 nasal spray. The authors raise the spray as a possible risk factor."),
+  encephalopathy: seriousEvent("kaski2013", "Kaski et al., 2013", "A 2013 journal letter links “melanotan” with posterior reversible encephalopathy syndrome, a form of brain swelling. It has no public abstract, so we have not confirmed which melanotan was involved."),
+  muscleReferral: { ...secondary("MedlinePlus, Rhabdomyolysis", "https://medlineplus.gov/ency/article/000473.htm", "Dark, red or cola-coloured urine, passing less urine, and muscle pain or weakness can be signs of muscle breakdown. Contact a medical professional if they appear."), checkedOn: "2026-12-31" },
   moleReferral: secondary("American Academy of Dermatology", "https://www.aad.org/public/diseases/skin-cancer/abcdes-melanoma", "Have a clinician assess any new or changing mole, including a change in colour, shape or border."),
   emergency: secondary("Mayo Clinic, Priapism", "https://www.mayoclinic.org/diseases-conditions/priapism/symptoms-causes/syc-20352005", "Seek emergency care for an erection lasting four hours or longer."),
   mt1Trial: study("levine1991", "Levine et al., 1991", "In a trial of 28 men, skin darkened in participants who received NDP-α-MSH (MT-1). The placebo group showed no darkening."),
@@ -76,6 +87,6 @@ const entries = {
 
 export type ClaimId = keyof typeof entries;
 export const claims = Object.fromEntries(Object.entries(entries).map(([id, entry]) =>
-  [id, claimSchema.parse({ ...entry, id, checkedOn: "2026-12-07" })]
+  [id, claimSchema.parse({ checkedOn: "2026-12-07", ...entry, id })]
 )) as Record<ClaimId, Claim>;
 export const figureIds = (Object.keys(entries) as ClaimId[]).filter(id => claims[id].figureLabel);

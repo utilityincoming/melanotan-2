@@ -24,7 +24,7 @@ import { expectationStages, stagesClosing } from "../content/stages";
 import { DOSES_PER_VIAL, DOSE_MCG } from "../config";
 
 const title = "Melanotan 2: What the Human Studies Measured";
-const description = "A source-checked briefing on three small MT-2 studies and two case reports: what was measured, what stays open, and how to read a batch report.";
+const description = "A source-checked briefing on three small MT-2 studies and published case reports: what was measured, what stays open, and how to read a batch report.";
 
 const timingEvents = [
   {
@@ -80,7 +80,7 @@ const homeFaq = overviewFaq.map(item => {
   return item;
 });
 const expectation = "Expectation · practice, not trial data";
-export const lastReviewed = "2026-12-24";
+export const lastReviewed = "2026-12-31";
 ---
 
 <Base ogSlug="home" lastReviewed={lastReviewed}
@@ -96,7 +96,7 @@ export const lastReviewed = "2026-12-24";
       <PhotoSlot />
     </div>
     <p class="mt-2 text-sand-muted text-base max-md:leading-snug md:mt-5 md:text-lg prose text-pretty max-md:mx-auto">
-      MT-2 is a synthetic, lactam-bridged cyclic heptapeptide analogue of α-MSH. In a three-person placebo-controlled pilot, pigmentation rose in 2 of 3 volunteers at the week-3 check. This briefing cites three small MT-2 studies and two case reports.{" "}
+      MT-2 is a synthetic, lactam-bridged cyclic heptapeptide analogue of α-MSH. In a three-person placebo-controlled pilot, pigmentation rose in 2 of 3 volunteers at the week-3 check. This briefing cites three small MT-2 studies and published case reports.{" "}
       <a class="underline" href={claims.pilotPigment.sourceHref} target="_blank" rel="noopener">Read the pilot on PubMed →</a>
     </p>
     <p class="mt-4 text-sm text-sand-muted">
@@ -287,6 +287,10 @@ export const lastReviewed = "2026-12-24";
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">Moles change.</strong>
       <span class="block mt-0.5"><ClaimText id="moleReferral" /></span>
+    </div>
+    <div class="warning-card prose text-sand-muted text-sm">
+      <strong class="text-sand">Serious events have been reported.</strong>
+      <span class="block mt-0.5">Case reports describe melanoma, muscle breakdown and kidney damage after MT-2 use. They cannot show how often this happens or prove the cause. <a class="underline" href="/side-effects/#serious-events">Read the case reports</a>.</span>
     </div>
     <div class="warning-card prose text-sand-muted text-sm">
       <strong class="text-sand">Long-term safety remains uncertain.</strong>

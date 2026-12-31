@@ -12,6 +12,17 @@ export const sideEffectRows = [
   ["Drowsiness and fatigue", "fatigue"],
 ] as const satisfies ReadonlyArray<readonly [string, ClaimId]>;
 
+/** Single-patient reports. Shown apart from the trial findings because none can establish frequency or cause. */
+export const seriousEventRows = [
+  ["Muscle breakdown (rhabdomyolysis)", "rhabdomyolysis"],
+  ["Kidney damage from lost blood supply", "renalInfarction"],
+  ["Prolonged erection needing surgery", "priapism"],
+  ["Melanoma of the skin", "melanomaSkin"],
+  ["Another melanoma after an earlier one", "melanomaSecond"],
+  ["Five melanomas in situ", "melanomaInSitu"],
+  ["Melanoma in the mouth", "melanomaMouth"],
+] as const satisfies ReadonlyArray<readonly [string, ClaimId]>;
+
 export const protocolEvidence = {
   pilot: claims.pilotDesign.text,
   comparison: claims.mt1Trial.text,

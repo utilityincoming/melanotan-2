@@ -7,7 +7,7 @@ export const prerender = true;
 const pages: [path: string, title: string, summary: string][] = [
   ["/", "Melanotan 2 briefing", "Separates small human trials, case reports, studies of a different peptide, and batch-report limits."],
   ["/how-melanotan-2-works/", "How Melanotan 2 works", "Alpha-MSH, MC1R and melanin production, with evidence from human studies."],
-  ["/side-effects/", "Side effects", "What human trials and case reports describe about MT-2, with links to the original sources."],
+  ["/side-effects/", "Side effects", "What small trials and case reports describe about MT-2, including melanoma, muscle breakdown and kidney damage, with links to the original sources."],
   ["/mt-1-vs-mt-2/", "MT-1 vs MT-2", "Afamelanotide and Melanotan 2 compared by receptor activity, clinical research and regulatory status."],
   ["/protocol/", "Research protocols", "Concentration units, dilution arithmetic and the schedule used in the human pilot, and where that evidence ends."],
   ["/figures/", "Protocol figure sources", "Source status of the figures on the protocol page, including open questions about storage after mixing."],
@@ -15,7 +15,7 @@ const pages: [path: string, title: string, summary: string][] = [
   ["/cost-per-dose/", "Portion arithmetic", "Concentration and portion arithmetic for a 10 mg research vial. Not dosing advice."],
   ["/faq/", "FAQ", "Short answers on terminology, pigmentation research, testing and the limits of human safety data."],
   ["/about/", "About and sources", "How the site selects and cites studies."],
-  ["/disclosure/", "Disclosure", "How the site is funded and that it currently has no supplier affiliate links."],
+  ["/disclosure/", "Disclosure", "The site's commercial relationships: no supplier affiliate links and no vendor payments."],
 ];
 
 const txt = `# ${SITE_NAME}

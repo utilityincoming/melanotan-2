@@ -52,8 +52,8 @@ export const overviewFaq: FaqItem[] = [
     id: "what-are-the-documented-side-effects-and-risks-of-melanotan-2",
     question: "What are the documented side effects and risks of Melanotan-2?",
     answer: claims.trialSummary.text,
-    bullets: [claims.darkening.text, claims.newMoles.text, claims.moleReferral.text, claims.emergency.text],
-    sources: [paper("MT-2 crossover trial", PMIDS.wessells1998), paper("Dermatology case report", PMIDS.schulze2014), paper("Priapism case report", PMIDS.mallory2021)],
+    bullets: [claims.darkening.text, claims.newMoles.text, claims.moleReferral.text, claims.melanomaSkin.text, claims.rhabdomyolysis.text, claims.renalInfarction.text, claims.priapism.text, "Single case reports cannot show how often these events happen or prove that MT-2 caused them.", claims.emergency.text],
+    sources: [paper("MT-2 crossover trial", PMIDS.wessells1998), paper("Dermatology case report", PMIDS.schulze2014), paper("Melanoma case report", PMIDS.hjuler2014), paper("Muscle breakdown case report", PMIDS.nelson2012), paper("Kidney case report", PMIDS.peters2020), paper("Priapism case report", PMIDS.mallory2021), { label: "All serious case reports on this site", href: "/side-effects/#serious-events" }],
   },
 ];
 
@@ -112,7 +112,7 @@ export const faqItems: FaqItem[] = [
     id: "does-mt-2-cause-moles-or-freckles-to-appear",
     question: "Does MT-2 cause moles or freckles to appear?",
     answer:
-      "A case report describes new moles and darkening of existing moles after a single MT-2 injection. A case report cannot establish how often this happens. Have a clinician assess a new or changing mole.",
-    sources: [paper("Dermatology case report", PMIDS.schulze2014)],
+      "A case report describes new moles and darkening of existing moles after a single MT-2 injection. Separate reports describe melanoma after MT-2 use, often alongside sunbed use. Case reports cannot establish how often this happens or prove the cause. Have a clinician assess a new or changing mole.",
+    sources: [paper("Dermatology case report", PMIDS.schulze2014), { label: "Melanoma case reports", href: "/side-effects/#serious-events" }],
   },
 ];

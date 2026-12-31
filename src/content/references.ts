@@ -45,6 +45,34 @@ export const references = {
     key: "mallory2021",
     citation: 'Mallory CW, Lopategui DM, Cordon BH. "Melanotan Tanning Injection: A Rare Cause of Priapism." Sex Med. 2021;9(1):100298.',
   },
+  nelson2012: {
+    key: "nelson2012",
+    citation: 'Nelson ME, Bryant SM, Aks SE. "Melanotan II injection resulting in systemic toxicity and rhabdomyolysis." Clin Toxicol (Phila). 2012;50(10):1169-1173.',
+  },
+  kaski2013: {
+    key: "kaski2013",
+    citation: 'Kaski D, Stafford N, Mehta A, et al. "Melanotan and the posterior reversible encephalopathy syndrome." Ann Intern Med. 2013;158(9):707-708.',
+  },
+  hjuler2014: {
+    key: "hjuler2014",
+    citation: 'Hjuler KF, Lorentzen HF. "Melanoma associated with the use of melanotan-II." Dermatology. 2014;228(1):34-36.',
+  },
+  peters2020: {
+    key: "peters2020",
+    citation: 'Peters B, Hadimeri H, Wahlberg R, Afghahi H. "Melanotan II: a possible cause of renal infarction: review of the literature and case report." CEN Case Rep. 2020;9(2):159-161.',
+  },
+  yassin2025: {
+    key: "yassin2025",
+    citation: 'Yassin Alsabbagh A, Bhujel N, Singh RP. "Melanotan II nasal spray: a possible risk factor for oral mucosal malignant melanoma?" Int J Oral Maxillofac Surg. 2025;54(9):806-808.',
+  },
+  vadner2026: {
+    key: "vadner2026",
+    citation: 'Vadner DJ, Smith S. "Five primary melanomas in situ in a patient with recent tanning bed use, melanotan exposure, and anabolic hormone use." JAAD Case Rep. 2026;73:111-114.',
+  },
+  elms2026: {
+    key: "elms2026",
+    citation: 'Elms AM, Vaja S, Globerson J, Liggett J. "The dangers of social media misinformation: A case report on the risks of Melanotan II." JAAD Case Rep. 2026;78:139-141.',
+  },
 } satisfies Record<string, Reference>;
 
 export function cite(...keys: (keyof typeof references)[]): Reference[] {
