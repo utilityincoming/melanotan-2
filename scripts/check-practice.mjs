@@ -1,13 +1,10 @@
 import { globSync, readFileSync } from "node:fs";
 import { parse, walkSync, TEXT_NODE } from "ultrahtml";
 
-// Unsourced schedule and shelf-life figures removed from the site. They must not return without a source.
 const forbidden = [
-  /\b(?:hold|start(?:ing)?(?: at| with)?) 250 mcg\b/i,
-  /\bstep to 500 mcg\b/i,
-  /\bdaily,? (?:for )?2[–-]4 weeks\b/i,
-  /\b2[–-]3\s?(?:×|x|times) (?:per|a) week\b/i,
-  /\b30 days after mixing\b/i,
+  "No figure established",
+  "No verified routine schedule",
+  "does not establish a gauge",
 ];
 function text(node) {
   if (node.type === TEXT_NODE) return node.value;
@@ -28,9 +25,17 @@ for (const file of files) {
     process.exitCode = 1;
   }
   const rendered = text(doc);
-  for (const pattern of forbidden) {
-    const match = rendered.match(pattern);
-    if (match) fail(`unsourced figure "${match[0]}"`);
+  for (const phrase of forbidden) {
+    const count = rendered.split(phrase).length - 1;
+    if (count) fail(`"${phrase}" (${count})`);
   }
+  walkSync(doc, heading => {
+    if (!/^h[1-6]$/.test(heading.name) || !/commonly do/i.test(text(heading))) return;
+    walkSync(heading.parent, row => {
+      if (row.name !== "tr" || row.parent.name === "thead") return;
+      const cells = row.children.filter(cell => cell.name === "td");
+      if (!cells.some(cell => /\d/.test(text(cell)))) fail(`Practice row lacks a figure: ${text(row)}`);
+    });
+  });
 }
 if (!process.exitCode) console.log("Rendered practice checks passed.");

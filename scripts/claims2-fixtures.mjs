@@ -18,8 +18,8 @@ test("reject dead citation and retry unsupported HEAD as GET", async () => {
   assert.deepEqual(methods, ["HEAD", "GET"]);
 });
 test("reject a missing marker and missing figure wrapper independently", () => {
-  const errors = markerErrors('<span data-claim="needle">29–31G insulin syringe</span>', "/protocol/");
-  assert.ok(errors.some(error => error.includes("needle: missing")));
+  const errors = markerErrors('<span data-claim="startDose">250 mcg</span>', "/protocol/");
+  assert.ok(errors.some(error => error.includes("startDose: missing")));
   assert.ok(errors.some(error => error.includes("inventory differs")));
 });
 

@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { parse, walkSync, TEXT_NODE } from "ultrahtml";
 import { claims, claimSchema, figureIds } from "../src/content/claim-registry.ts";
 
-export const indexFigures = ["needle", "angle", "storageTemp"];
+export const indexFigures = ["startDose", "titration", "loading", "maintenance", "needle", "angle", "storageTemp", "storageLife"];
 export function expectedFigures(route) {
   if (route === "/figures/") return indexFigures;
   if (route === "/protocol/") return [...indexFigures, "storageTemp"];
