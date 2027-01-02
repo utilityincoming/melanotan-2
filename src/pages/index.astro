@@ -214,7 +214,7 @@ export const lastReviewed = "2027-01-02";
   </section>
 
   <!-- Side Effects -->
-  <SectionHeading title="What the trials reported" id="side-effects" subtitle="Findings from small clinical trials and a dermatology case report." />
+  <SectionHeading title="What the trials reported" id="side-effects" subtitle="Findings from small clinical trials and two case reports." />
   <SideEffectTable rows={sideEffectRows.map(row =>
     row[1] === "nausea" ? [row[0], "pilotNausea"] as const : row
   )} />

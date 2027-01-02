@@ -5,6 +5,7 @@ export const erectionFinding = claims.erections.text;
 export const sideEffectRows = [
   ["Darkening of existing naevi (moles)", "darkening"],
   ["New or changing naevi", "newMoles"],
+  ["Brown patches in the mouth", "oralPigment"],
   ["Nausea", "nausea"],
   ["Decreased appetite", "appetite"],
   ["Stretching and yawning", "yawning"],

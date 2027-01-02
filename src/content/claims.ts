@@ -39,6 +39,7 @@ export const PMIDS = {
   peters2020: "31953620",
   yassin2025: "40210573",
   vadner2026: "42328529",
+  bonchev2026: "41752902",
   elms2026: "43060386",
 } as const satisfies Record<keyof typeof references, string>;
 
