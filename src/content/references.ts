@@ -69,6 +69,10 @@ export const references = {
     key: "vadner2026",
     citation: 'Vadner DJ, Smith S. "Five primary melanomas in situ in a patient with recent tanning bed use, melanotan exposure, and anabolic hormone use." JAAD Case Rep. 2026;73:111-114.',
   },
+  bonchev2026: {
+    key: "bonchev2026",
+    citation: 'Bonchev A. "Changes in Oral Mucosa Associated with Melanotan II Injections: A Case Report." Life (Basel). 2026;16(2):265.',
+  },
   elms2026: {
     key: "elms2026",
     citation: 'Elms AM, Vaja S, Globerson J, Liggett J. "The dangers of social media misinformation: A case report on the risks of Melanotan II." JAAD Case Rep. 2026;78:139-141.',

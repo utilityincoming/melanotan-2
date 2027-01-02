@@ -60,6 +60,7 @@ const entries = {
   monitoring: crossover("The crossover trial monitored erections in men with psychogenic erectile dysfunction for six hours."),
   darkening: caseReport("A case report describes pre-existing moles becoming darker after MT-II exposure."),
   newMoles: caseReport("The same case report describes newly appearing moles. Its findings cannot establish how often these changes occur."),
+  oralPigment: { ...study("bonchev2026", "Bonchev, 2026", "A 42-year-old man had new and darker brown patches on his gums and inner cheeks while injecting MT-2. Three months after he stopped, the gums had faded but not cleared. He also smoked, used sunbeds and had slight gum pigmentation beforehand.", "case report"), checkedOn: "2027-01-02" },
   rhabdomyolysis: { ...seriousEvent("nelson2012", "Nelson et al., 2012", "A 39-year-old man developed a racing heart, tremors, muscle breakdown and impaired kidney function after a 6 mg injection. Laboratory testing identified the substance as MT-2. His urine drug screen was also positive for opiates."), checkedOn: "2027-01-02" },
   renalInfarction: seriousEvent("peters2020", "Peters et al., 2020", "A 45-year-old man lost blood supply to about half of one kidney three weeks after his latest MT-2 injection. The authors judged MT-2 the most likely cause."),
   priapism: seriousEvent("mallory2021", "Mallory et al., 2021", "A 55-year-old man needed surgery for a painful erection that had lasted 30 hours after an MT-2 injection. He reported erectile dysfunction 15 weeks later."),
