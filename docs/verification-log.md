@@ -82,7 +82,19 @@ Searched PubMed for `melanotan` or `MT-II` with case-report, letter, toxicity, n
 | melanomaMouth | Yassin Alsabbagh 2025, abstract | Authors pose the association as a question. Full text not read. [PMID 40210573](https://pubmed.ncbi.nlm.nih.gov/40210573/) |
 | encephalopathy | Kaski 2013, title and index record. Reactions Weekly 1455:24, public preview | **Secondary**, rechecked 2027-01-02. The letter has no indexed abstract and its title says “melanotan”. MeSH terms include “Peptides, Cyclic”. Reactions Weekly titles its summary “Melanotan II” and cites only this letter. Needed for verified status: the full letter. [Reactions Weekly](https://link.springer.com/article/10.1007/s40278-013-3652-2) · [PMID 23648958](https://pubmed.ncbi.nlm.nih.gov/23648958/) |
 
-Held back because the passage read says only “melanotan”: Dreyer 2019 priapism (30796078), Dickson 2025 pyoderma gangrenosum (41487785), Ong 2012 melanoma in situ (22724573), Paurobally 2011 melanoma (21564053) and Mullins 2027 rhabdomyolysis with a synthetic cannabinoid (42981758). Devlin 2013 (23537392) names MT-2 and priapism in its title and has no abstract.
+Devlin 2013 (23537392) names MT-2 and priapism in its title and has no abstract.
+
+## Held-back reports, rechecked 2027-01-02
+
+None was added. Each needs the authors' own statement that the patient used MT-2. PubMed lists “melanotan-II” as a substance for four of the five. That is an indexer's label, and the Dreyer full text shows it can go further than the paper does, so it does not settle the compound.
+
+| Report | Passage read | Finding and what is needed |
+|---|---|---|
+| Dreyer 2019, priapism | Full text | The patient's product is only “melanotan”, bought from a bodybuilding shop. “Melanotan II” appears in the discussion of other studies. No toxicology screen. The paper cannot identify the compound. [PMID 30796078](https://pubmed.ncbi.nlm.nih.gov/30796078/) |
+| Dickson 2025, pyoderma gangrenosum | Full text | Says only “melanotan” throughout. The authors cannot separate the product from injection trauma. PubMed lists no substance. The paper cannot identify the compound. [PMID 41487785](https://pubmed.ncbi.nlm.nih.gov/41487785/) |
+| Ong 2012, melanoma in situ | Abstract | Says “melanotan”. Publisher page returned HTTP 403. Needed: full text. [PMID 22724573](https://pubmed.ncbi.nlm.nih.gov/22724573/) |
+| Paurobally 2011, melanoma | Title | No abstract. Two errata exist. Publisher page returned HTTP 403. Needed: full text and both errata. [PMID 21564053](https://pubmed.ncbi.nlm.nih.gov/21564053/) |
+| Mullins 2027, rhabdomyolysis | Abstract | Says “melanotan”. A synthetic cannabinoid was confirmed by laboratory testing, and the authors discuss both substances. Needed: full text. [PMID 42981758](https://pubmed.ncbi.nlm.nih.gov/42981758/) |
 
 ## Non-serious case report, reviewed 2027-01-02
 
