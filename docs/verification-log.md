@@ -73,14 +73,14 @@ Searched PubMed for `melanotan` or `MT-II` with case-report, letter, toxicity, n
 
 | ID | Passage read | Finding and limit |
 |---|---|---|
-| rhabdomyolysis | Nelson 2012, abstract | Injected substance matched an MT-2 standard by mass spectrometry. Urine screen was positive for opiates. [PMID 23121206](https://pubmed.ncbi.nlm.nih.gov/23121206/) |
+| rhabdomyolysis | Nelson 2012, abstract | Injected substance matched an MT-2 standard by mass spectrometry. Urine screen was positive for opiates and negative for cocaine and amphetamine metabolites. The page states the opiate result since 2027-01-02. [PMID 23121206](https://pubmed.ncbi.nlm.nih.gov/23121206/) |
 | renalInfarction | Peters 2020, full text | About 50% of the right kidney affected. A forensic lab confirmed MT-2 in the patient's sample. No embolic source found. Authors call MT-2 the most likely cause. [PMID 31953620](https://pubmed.ncbi.nlm.nih.gov/31953620/) |
 | priapism | Mallory 2021, full text | 30-hour erection, surgical decompression, erectile dysfunction at 15 weeks. Six years of earlier use. [PMID 33460908](https://pubmed.ncbi.nlm.nih.gov/33460908/) |
 | melanomaSkin | Hjuler 2014, abstract | Sunbed use alongside MT-2. [PMID 24355990](https://pubmed.ncbi.nlm.nih.gov/24355990/) |
 | melanomaSecond | Elms 2026, full text | Personal and family history of melanoma, frequent tanning bed use. [PMID 43060386](https://pubmed.ncbi.nlm.nih.gov/43060386/) |
 | melanomaInSitu | Vadner 2026, full text | MT-2 then MT-1, tanning beds, testosterone, family history. [PMID 42328529](https://pubmed.ncbi.nlm.nih.gov/42328529/) |
 | melanomaMouth | Yassin Alsabbagh 2025, abstract | Authors pose the association as a question. Full text not read. [PMID 40210573](https://pubmed.ncbi.nlm.nih.gov/40210573/) |
-| encephalopathy | Kaski 2013, title only | No indexed abstract. The title says “melanotan”. Needed: the full letter, to confirm the compound. [PMID 23648958](https://pubmed.ncbi.nlm.nih.gov/23648958/) |
+| encephalopathy | Kaski 2013, title and index record. Reactions Weekly 1455:24, public preview | **Secondary**, rechecked 2027-01-02. The letter has no indexed abstract and its title says “melanotan”. MeSH terms include “Peptides, Cyclic”. Reactions Weekly titles its summary “Melanotan II” and cites only this letter. Needed for verified status: the full letter. [Reactions Weekly](https://link.springer.com/article/10.1007/s40278-013-3652-2) · [PMID 23648958](https://pubmed.ncbi.nlm.nih.gov/23648958/) |
 
 Held back because the passage read says only “melanotan”: Dreyer 2019 priapism (30796078), Dickson 2025 pyoderma gangrenosum (41487785), Ong 2012 melanoma in situ (22724573), Paurobally 2011 melanoma (21564053) and Mullins 2027 rhabdomyolysis with a synthetic cannabinoid (42981758). Bonchev 2026 oral pigmentation (41752902) names MT-2 and could be added as a non-serious effect. Devlin 2013 (23537392) names MT-2 and priapism in its title and has no abstract.
 
