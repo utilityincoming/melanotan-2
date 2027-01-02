@@ -16,6 +16,8 @@ Reviewed 2026-12-07 against `f41375f`. This is the evidence inventory for ADR 00
 
 ## All eight figures
 
+**Removed 2027-01-02:** startDose, titration, loading, maintenance and storageLife no longer appear on the site or in the registry, because no source was found. Their rows stay here as the search record. The needed evidence still applies before any of them returns.
+
 The keys preserve the existing /figures/ fragments. All appear in the public index and on /protocol/. Temperature also appears in step 5. “Needed” describes what would settle the claim as printed.
 
 | ID | Current figure | Source decision and needed evidence |

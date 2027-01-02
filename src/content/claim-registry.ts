@@ -35,14 +35,9 @@ const seriousEvent = (key: keyof typeof PMIDS, source: string, text: string): En
   ({ ...study(key, source, text, "case report"), checkedOn: "2026-12-31" });
 
 const entries = {
-  startDose: missing("250 mcg", "An MT-2 use survey documenting starting amounts.", "Starting amount"),
-  titration: missing("Hold 250 mcg for 3–5 days, then step to 500 mcg if tolerated", "Longitudinal schedules documenting both amounts, the interval and the tolerability criterion.", "Titration"),
-  loading: missing("Daily, 2–4 weeks", "Independent observations of active-drug frequency and duration.", "Loading"),
-  maintenance: missing("2–3× per week", "Independent follow-up schedules for MT-2.", "Maintenance"),
   needle: missing("29–31G insulin syringe, 0.5–1 mL", "Product-specific instructions specifying gauge and syringe capacity.", "Equipment"),
   angle: { ...secondary("MedlinePlus, Subcutaneous (SQ) injections", "https://medlineplus.gov/ency/patientinstructions/000430.htm", "90° or 45° when there is little fatty tissue"), class: "general technique", figureLabel: "Injection angle" },
   storageTemp: missing("2–8 °C", "A formulation-specific label or validated post-mixing stability data.", "Storage temperature"),
-  storageLife: missing("Discard 30 days after mixing", "A supplier in-use expiry covering the formulation, diluent and container.", "Shelf life"),
   structure: pilot("MT-2 is a synthetic, lactam-bridged cyclic heptapeptide analogue of α-MSH."),
   pilotDesign: pilot("Three male volunteers participated in the placebo-controlled MT-2 pilot. The starting dose was 0.01 mg/kg of body weight. Participants received MT-II and saline on alternating weekdays over two consecutive weeks."),
   pilotPigment: pilot("2 of the 3 volunteers showed increased pigmentation one week after MT-2 dosing ended."),

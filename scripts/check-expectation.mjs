@@ -11,7 +11,7 @@ function visibleText(node) {
 for (const route of ["index", "protocol/index"]) {
   const doc = parse(readFileSync(`dist/${route}.html`, "utf8"));
   let chips = 0;
-  let cells = 0;
+  let sections = 0;
   function fail(message) {
     console.error(`${route}: ${message}`);
     process.exitCode = 1;
@@ -25,16 +25,13 @@ for (const route of ["index", "protocol/index"]) {
       const body = section.children.filter(child => child !== node.parent && !/^h[1-6]$/.test(child.name));
       if (!figure.test(body.map(visibleText).join(" ").replace(/MT-[12]/gi, ""))) fail("Missing time or figure in expectation text");
     }
-    if (/^what researchers commonly do$/i.test(node.value.trim())) {
-      walkSync(node.parent.parent, cell => {
-        if (cell.name !== "td") return;
-        cells++;
-        const value = visibleText(cell);
-        if (!/\d/.test(value) && value !== "No figure established") fail("Missing practice figure or explicit fallback");
-      });
+    if (node.value.trim() === "What is documented about routine use") {
+      sections++;
+      const body = visibleText(node.parent.parent);
+      if (/\d+\s?(?:mcg|mg)\b|\b(?:daily|per week)\b/i.test(body)) fail("Dosing figure in the routine-use section");
     }
   });
   if (route === "index" && !chips) fail("Missing expectation sections");
-  if (route === "protocol/index" && !cells) fail("Missing practice table cells");
+  if (!sections) fail("Missing routine-use section");
 }
-if (!process.exitCode) console.log("Homepage expectations and protocol practice cells passed.");
+if (!process.exitCode) console.log("Homepage expectations and routine-use sections passed.");

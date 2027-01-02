@@ -46,9 +46,10 @@ study methods → reported findings → MT-1 vs MT-2 → batch reports → limit
 ### /protocol
 
 Lead with published pilot methods. Then concentration arithmetic labeled as a
-calculation. Practice figures stay in the typed registry, marked unverified, with
-the missing source named on `/figures/`. Storage and shelf life require
-formulation-specific evidence.
+calculation. Do not quote a starting amount, titration, loading or maintenance schedule,
+or a shelf life, unless a source documents it. The remaining practice figures stay
+in the typed registry, marked unverified, with the missing source named on
+`/figures/`. Storage and shelf life require formulation-specific evidence.
 
 ### /mt-1-vs-mt-2
 
