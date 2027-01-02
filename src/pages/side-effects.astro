@@ -11,7 +11,7 @@ const headline = "Melanotan 2 Side Effects";
 const title = "MT-2 Side Effects Research from Human Trials and Case Reports";
 const description = "MT-2 side effects from small trials and case reports: nausea, mole changes, prolonged erections, melanoma, and muscle and kidney injury. PubMed sources.";
 
-export const lastReviewed = "2026-12-31";
+export const lastReviewed = "2027-01-02";
 ---
 
 <Base article={headline} cites={["dorr1996", "wessells1998", "schulze2014", "nelson2012", "peters2020", "mallory2021", "hjuler2014", "elms2026", "vadner2026", "yassin2025", "kaski2013"]} lastReviewed={lastReviewed} title={title} description={description} ogSlug="side-effects">
@@ -54,7 +54,8 @@ export const lastReviewed = "2026-12-31";
     Three of the four melanoma reports also involved sunbeds or tanning beds.
   </p>
   <SideEffectTable rows={seriousEventRows} showStudyTypes label="Serious events in case reports" />
-  <p class="mt-4 text-sand-muted leading-relaxed"><strong>Brain swelling.</strong> <ClaimText id="encephalopathy" cite /></p>
+  <p class="mt-4 text-sand-muted leading-relaxed"><strong>Brain swelling.</strong> <ClaimText id="encephalopathy" cite />{" · "}
+    <a class="underline" href={`https://pubmed.ncbi.nlm.nih.gov/${PMIDS.kaski2013}/`} target="_blank" rel="noopener">Kaski et al., 2013</a>.</p>
   <p class="mt-2 text-sand-muted leading-relaxed">This list covers reports we could match to MT-2. Other published cases name only “melanotan”, and some may be missing.</p>
 
   <SectionHeading title="Case report: new and darkening moles" id="mole-changes" />
